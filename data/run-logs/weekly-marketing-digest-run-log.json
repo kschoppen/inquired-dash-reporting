@@ -6230,5 +6230,438 @@
       "GSC brand lift (Phase 2.5): script exited 0. Weeks upserted: 2026-11-09 (finalized, 241 clicks) and 2026-11-16 (provisional, 5/7 days settled, 163 clicks). Aligned 5-day WoW comparison: branded search clicks 149 vs 220 the prior week, -32% -- the sharpest drop since GSC tracking began in August -- called out as the week's watch item. YouTube and Instagram remain unavailable via the Search Analytics API (Search Console platform properties, not a credentials issue).",
       "PHASE 5 FAILED: chat.postMessage to #marketing-reporting (C0AMQ22F9UY) returned channel_not_found. DASH_BOT_TOKEN verified valid via auth.test (bot 'dash', team inquirED) -- the channel itself is unreachable (deleted, renamed, or private and the bot was never added). Per routine, did not fall back to any other posting method. slack_message_ts left blank. Kelsey DMed via Eddie bot with the narrative + checklist and a flag to check/recreate the channel or re-invite the Dash bot."
     ]
+  },
+  {
+    "run_date": "2026-11-30",
+    "period_label": "2026-W47",
+    "window_current": [
+      "2026-11-23",
+      "2026-11-29"
+    ],
+    "window_prior": [
+      "2026-11-16",
+      "2026-11-22"
+    ],
+    "slack_message_ts": "",
+    "totals": {
+      "hih_current": 6,
+      "hih_prior": 23,
+      "hih_wow_pct": -73.9,
+      "mql_current": 28,
+      "mql_prior": 75,
+      "mql_wow_pct": -62.7,
+      "sql_current": 6,
+      "sql_prior": 6,
+      "sql_wow_pct": 0.0,
+      "opp_current": 6,
+      "opp_prior": 6,
+      "opp_wow_pct": 0.0
+    },
+    "by_product": {
+      "ij": {
+        "hih": [
+          0,
+          4
+        ],
+        "mql": [
+          2,
+          14
+        ],
+        "sql": [
+          2,
+          3
+        ],
+        "opp": [
+          2,
+          3
+        ]
+      },
+      "inkwell": {
+        "hih": [
+          3,
+          8
+        ],
+        "mql": [
+          17,
+          44
+        ],
+        "sql": [
+          1,
+          0
+        ],
+        "opp": [
+          1,
+          0
+        ]
+      },
+      "wh": {
+        "hih": [
+          0,
+          0
+        ],
+        "mql": [
+          1,
+          0
+        ],
+        "sql": [
+          0,
+          0
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      },
+      "gf8": {
+        "hih": [
+          2,
+          9
+        ],
+        "mql": [
+          3,
+          9
+        ],
+        "sql": [
+          0,
+          0
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      }
+    },
+    "by_segment": {
+      "single_small": {
+        "hih": [
+          0,
+          7
+        ],
+        "mql": [
+          7,
+          24
+        ],
+        "sql": [
+          4,
+          3
+        ],
+        "opp": [
+          4,
+          3
+        ]
+      },
+      "medium": {
+        "hih": [
+          0,
+          1
+        ],
+        "mql": [
+          0,
+          8
+        ],
+        "sql": [
+          0,
+          1
+        ],
+        "opp": [
+          0,
+          1
+        ]
+      },
+      "large": {
+        "hih": [
+          0,
+          0
+        ],
+        "mql": [
+          0,
+          0
+        ],
+        "sql": [
+          0,
+          0
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      },
+      "enterprise": {
+        "hih": [
+          1,
+          1
+        ],
+        "mql": [
+          2,
+          7
+        ],
+        "sql": [
+          1,
+          2
+        ],
+        "opp": [
+          1,
+          2
+        ]
+      }
+    },
+    "coverage_pct": {
+      "product": {
+        "hih": 83.3,
+        "mql": 82.1,
+        "sql": 50.0,
+        "opp": 50.0
+      },
+      "segment": {
+        "hih": 16.7,
+        "mql": 32.1,
+        "sql": 83.3,
+        "opp": 83.3
+      }
+    },
+    "disposition": {
+      "disqualified_current": 643,
+      "disqualified_prior": 229,
+      "entered_nurture_current": 427,
+      "entered_nurture_prior": 128,
+      "by_product_current": {
+        "ij": {
+          "disqualified": 36,
+          "entered_nurture": 20
+        },
+        "inkwell": {
+          "disqualified": 28,
+          "entered_nurture": 9
+        },
+        "wh": {
+          "disqualified": 7,
+          "entered_nurture": 4
+        },
+        "gf8": {
+          "disqualified": 3,
+          "entered_nurture": 1
+        }
+      }
+    },
+    "pipeline": {
+      "new_business_open_deals": 181,
+      "account_growth_open_deals": 12,
+      "renewal_open_deals": 289,
+      "district_open_deals": 5,
+      "school_open_deals": 3,
+      "by_product": {
+        "ij": {
+          "count": 418,
+          "amount": 8766567.68
+        },
+        "inkwell": {
+          "count": 27,
+          "amount": 1004120.0
+        },
+        "wh": {
+          "count": 79,
+          "amount": 786506.93
+        },
+        "gf8": {
+          "count": 29,
+          "amount": 1718796.0
+        },
+        "untagged": {
+          "count": 20,
+          "amount": 514875.62
+        }
+      },
+      "by_stage": {
+        "new_business": [
+          {
+            "stage": "Sales Qualified",
+            "count": 11,
+            "amount": 3000.0
+          },
+          {
+            "stage": "Interest",
+            "count": 148,
+            "amount": 4151859.33
+          },
+          {
+            "stage": "Consideration",
+            "count": 18,
+            "amount": 1455737.0
+          },
+          {
+            "stage": "Conviction",
+            "count": 3,
+            "amount": 17120.0
+          },
+          {
+            "stage": "Validation/Approval",
+            "count": 1,
+            "amount": 0.0
+          }
+        ],
+        "account_growth": [
+          {
+            "stage": "Sales Qualified",
+            "count": 3,
+            "amount": 0.0
+          },
+          {
+            "stage": "Interest",
+            "count": 9,
+            "amount": 191500.0
+          }
+        ],
+        "renewal": [
+          {
+            "stage": "Nurture",
+            "count": 276,
+            "amount": 5771251.49
+          },
+          {
+            "stage": "Engaged",
+            "count": 8,
+            "amount": 116614.17
+          },
+          {
+            "stage": "Validation/Approval",
+            "count": 5,
+            "amount": 155582.44
+          }
+        ],
+        "district": [
+          {
+            "stage": "Sales Qualified",
+            "count": 1,
+            "amount": 0.0
+          },
+          {
+            "stage": "Interest",
+            "count": 1,
+            "amount": 10000.0
+          },
+          {
+            "stage": "Consideration",
+            "count": 2,
+            "amount": 6650.0
+          },
+          {
+            "stage": "Desire",
+            "count": 1,
+            "amount": 0.0
+          }
+        ],
+        "school": [
+          {
+            "stage": "Interest",
+            "count": 2,
+            "amount": 0.0
+          },
+          {
+            "stage": "Consideration",
+            "count": 1,
+            "amount": 1.0
+          }
+        ]
+      }
+    },
+    "hih_pool": 2603,
+    "closed_won_mtd": {
+      "deals": 8,
+      "amount": 4103.4,
+      "month": "2026-11"
+    },
+    "top_pieces": [
+      {
+        "offer": "Lit Talk with Dr. Nell K. Duke (webinar)",
+        "fills": 106
+      },
+      {
+        "offer": "Tote bag_26",
+        "fills": 36
+      },
+      {
+        "offer": "IJ-DL: Scope & Sequence",
+        "fills": 10
+      },
+      {
+        "offer": "ELA-DL: Inkwell PPC Lander",
+        "fills": 10
+      },
+      {
+        "offer": "Inkwell K-2 ELA Demo Request",
+        "fills": 7
+      },
+      {
+        "offer": "ELA-DL: Inkwell K2 Sample Lesson",
+        "fills": 4
+      },
+      {
+        "offer": "ELA-DL: Inkwell The Integrated Instructional Block",
+        "fills": 3
+      },
+      {
+        "offer": "Subscribe to newsletter (website)",
+        "fills": 3
+      },
+      {
+        "offer": "Lit Talk newsletter subscribe (website)",
+        "fills": 3
+      },
+      {
+        "offer": "SS-DL: V2 Curriculum Review Guide",
+        "fills": 3
+      }
+    ],
+    "dq_reasons": [
+      {
+        "reason": "Gmail",
+        "count": 14
+      },
+      {
+        "reason": "Non-Sellable Company",
+        "count": 1
+      }
+    ],
+    "nurture_reasons": [
+      {
+        "reason": "Did Not Engage",
+        "count": 418
+      },
+      {
+        "reason": "Open Opportunity",
+        "count": 3
+      },
+      {
+        "reason": "Not interested - no reason specified",
+        "count": 2
+      },
+      {
+        "reason": "Timing (>6 months)",
+        "count": 2
+      },
+      {
+        "reason": "Current Partner (No Upsell)",
+        "count": 1
+      },
+      {
+        "reason": "No Budget",
+        "count": 1
+      }
+    ],
+    "list_event_detected": true,
+    "acknowledged_events": [],
+    "data_flags": [
+      "List-event check tripped for a THIRD consecutive week: Disqualified (643) + Nurture (427) = 1070 > 2x this week's combined funnel (HIH+MQL+SQL+Opp=46, threshold 92). Neither of the prior two weeks' flags (Nov 9, Nov 16) was ever added to acknowledged_events. Historical context: DQ 643 is below two prior 8-week-window highs (868 and 892), and Nurture's 'Did Not Engage' reason (418 of 427) is the same dominant reason seen in normal weeks, so this doesn't look like a one-off list-cleanup event, but it has now tripped three weeks running unconfirmed and is worth a decision from Kelsey either way.",
+      "Nurture (427) exceeds 2.5x its rolling 8-week median (135.5, so threshold 338.75) -- the secondary high-volume trigger. Disqualified (643) does not exceed its 2.5x median threshold (708.75).",
+      "HIH, MQL, SQL and Opp all fell sharply WoW (-74%, -63%, 0%, 0%) and 65-75% below their 8-week averages. This week's window (Nov 23-29) includes Thanksgiving (Nov 26) and the day after, a US school-closure holiday -- a strong seasonal explanation for the funnel-top slowdown, not treated as a data error.",
+      "HIH exclusions this week: 0 internal, 0 higher_ed, 0 competitor, out of 6 total HIH list contacts pulled (6 of 6 returned, list-based method). Small sample this week (6) makes the exclusion counts low-signal.",
+      "HIH segment coverage 16.7% (1 of 6 HIH contacts had a segment) -- below the 30% flag threshold. Cross-checked against drill rows: only 1 of 6 drill rows carries a segment, consistent (not a missed-pull issue, just a small, mostly-unsegmented sample).",
+      "Product and segment coverage: MQL product coverage 82.1%, SQL/Opp product coverage 50% (small base, 6 each). Segment coverage for SQL/Opp (83.3%) and MQL (32.1%) all above 30%; only HIH segment coverage is flagged (see above).",
+      "DQ reasons pulled from the LEAD object (15 LEADs entered '7 - Disqualified' this week: 14 Gmail, 1 Non-Sellable Company) run far below the contact-level DQ count (643) -- same known gap as prior weeks (different funnel stage), not a data error.",
+      "Stage movement (New Business only; Account Growth and Renewal had zero stage entries this window, confirmed via per-stage aggregate queries, not omitted): 8 deals moved, all forward (2 new deals entered Sales Qualified, 4 moved Sales Qualified -> Interest, 1 moved Desire -> Validation/Approval, 1 moved Validation/Approval -> Closed Won at $0). Plus 2 Closed Lost exits (Green Hills AEA IA $0, Rock Island School District IL $16,000), classified as 'back' per the routine's convention. moved_deals carries all 10 rows (well under the 60-row cap); Closed Lost rows carry a null 'from' (pre-exit stage not pulled, a budget tradeoff, not a data error).",
+      "Closed-won MTD (Nov 1-30, all 5 pipelines): 8 deals / $4,103.40, up 1 deal (the $0 pilot expansion above) from last week's 7 deals at the same dollar total. Latest 3 closed-lost deals (Rock Island IL, Simsbury CT-SS [Awareness pipeline, not tracked], Green Hills AEA IA): none carry a reason mentioning a named competitor; Green Hills' reason was 'Agency - no purchasing power'.",
+      "Pipeline-vs-goal: by_segment for the District pipeline has a 1-deal reconciliation gap (41 vs the correct 40 total) from combining two separate segment x status queries run moments apart; dollar amounts reconcile exactly against last week's District figures (unchanged, as expected for a dormant pipeline), so the dollar totals are trusted despite the 1-count discrepancy.",
+      "GSC brand lift (Phase 2.5): script exited 0. Weeks upserted: 2026-11-16 (finalized) and 2026-11-23 (provisional, 5/7 days settled). Aligned 5-day comparison: branded search clicks down 61% WoW, the same Thanksgiving-week pattern seen across the HubSpot funnel metrics. YouTube and Instagram remain unavailable via the Search Analytics API (Search Console platform properties, not a credentials issue)."
+    ]
   }
 ]

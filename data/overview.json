@@ -26,24 +26,23 @@
     ]
   },
   "kpis": {
-    "hih_pool": 2587,
-    "mql_to_sql_pct": 8.0,
+    "hih_pool": 2603,
+    "mql_to_sql_pct": 21.4,
     "closed_won_mtd": "$4,103"
   },
   "brand_lift": {
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "status": "live",
-    "note": "These are Google Search numbers, not social engagement \u2014 how often our brand and channels surface when people search. YouTube and Instagram are Search Console platform properties, visible in the Search Console UI but not exposed by the Search Analytics API, so those tiles stay blank rather than showing a fabricated zero. LinkedIn has no GSC connector \u2014 it's owned by Microsoft and isn't integrated with Google. \u23f3 The week of Nov 16 is still provisional: Google has finalized only 5 of its 7 days, so its full-week total (163 branded clicks) is understated and will revise upward on the next run. The WoW figure shown compares the same 5 settled days in each week, which is the like-for-like read; the full-week comparison would be misleading until the week settles.",
+    "note": "These are Google Search numbers, not social engagement — how often our brand and channels surface when people search. YouTube and Instagram are Search Console platform properties, visible in the Search Console UI but not exposed by the Search Analytics API, so those tiles stay blank rather than showing a fabricated zero. LinkedIn has no GSC connector — it's owned by Microsoft and isn't integrated with Google. ⏳ The week of Nov 23 is still provisional: Google has finalized only 5 of its 7 days, so its full-week total (76 branded clicks) is understated and will revise upward on the next run. The WoW figure shown compares the same 5 settled days in each week, which is the like-for-like read; the full-week comparison would be misleading until the week settles.",
     "metrics": [
       {
         "key": "branded_search",
         "label": "Branded Search Clicks",
-        "sub": "Organic clicks on branded queries \u00b7 inquired.com property",
-        "value": 163,
-        "delta": "-32% WoW \ud83d\udea8",
+        "sub": "Organic clicks on branded queries · inquired.com property",
+        "value": 76,
+        "delta": "-61% WoW 🚨",
         "delta_dir": "down",
         "spark": [
-          240,
           307,
           510,
           441,
@@ -55,7 +54,8 @@
           401,
           305,
           241,
-          163
+          163,
+          76
         ],
         "delta_basis": "first 5 days of each week",
         "provisional": true,
@@ -94,37 +94,37 @@
   },
   "weekly_signal": {
     "current": {
+      "week_label": "Week of Nov 23",
+      "updated": "2026-11-30",
+      "narrative": "Thanksgiving week slowed new-lead generation across the board: HIH fell to 6 and MQL to 28, each down roughly 70% from their 8-week averages, while SQL and Opp held flat at 6. Disqualified (643) and Nurture (427) both ran well above typical weekly volume, tripping the list-event check for a third straight unconfirmed week, though similar spikes happened twice before this quarter. Open pipeline sits at $11.86M across the three active pipelines, up slightly on the week, with one new $0 pilot deal reaching Closed Won."
+    },
+    "previous": {
       "week_label": "Week of Nov 16",
       "updated": "2026-11-23",
       "narrative": "HIH held steady this week at 23, right at its 8-week average, with Inkwell again contributing over a third of High Intent Handraisers and more than half of this week's 75 MQLs. SQL and Opportunity each recovered to 6 from last week's unusually thin 2, but both remain roughly 70% below their 8-week norms, marking a second straight week of soft lower-funnel movement with no clear cause identified. Disqualified and Nurture activity (229 and 128) again outweighed the week's combined funnel by more than 2x, tripping the list-event check for a second week running, though both sit near their own 8-week medians -- a thin-funnel pattern rather than a list cleanup. Sixteen new-business deals entered Interest this week worth about $190,800, branded search clicks fell 32% week over week on an aligned basis, and November's closed-won total holds at $4,103 across 7 deals."
-    },
-    "previous": {
-      "week_label": "Week of Nov 9",
-      "updated": "2026-11-16",
-      "narrative": "The funnel split hard this week: HIH climbed 33% to 20, with Inkwell again contributing nearly half of it, while SQL and Opportunity each fell to just 2, down from 14 and 13 last week and about 92% under their 8-week averages. MQL held roughly flat at 64. Disqualified (309) and Nurture (127) together outweighed this week's thin funnel by more than 2x, tripping the list-event check, though both sit close to their own 8-week norms, so this looks like a soft week rather than a list cleanup. November's closed-won total stands at $4,103 across 7 deals so far, with 7 new-business deals entering Interest this week worth about $428K."
     }
   },
   "pipeline_goal": {
     "school_year": "SY27-28",
-    "as_of": "2026-11-23",
+    "as_of": "2026-11-30",
     "goal": {
       "generated": 10000000,
       "closed_won": 2000000
     },
     "actual": {
-      "open": 4214667.33,
-      "lost": 2484547.5,
+      "open": 4320659.33,
+      "lost": 2500547.5,
       "won": 72521.91
     },
     "by_segment": {
       "single_small": {
-        "open": 436050.0,
+        "open": 438550.0,
         "lost": 61000.0,
         "won": 2583.0
       },
       "medium": {
-        "open": 1362154.0,
-        "lost": 664730.5,
+        "open": 1435646.0,
+        "lost": 680730.5,
         "won": 0.0
       },
       "large": {
@@ -140,12 +140,12 @@
     },
     "by_product": {
       "ij": {
-        "open": 2823571.33,
-        "lost": 2375847.5,
+        "open": 2826363.33,
+        "lost": 2391847.5,
         "won": 72521.91
       },
       "inkwell": {
-        "open": 222500.0,
+        "open": 252500.0,
         "lost": 0.0,
         "won": 0.0
       },
@@ -155,7 +155,7 @@
         "won": 0.0
       },
       "gf8": {
-        "open": 1228596.0,
+        "open": 1331796.0,
         "lost": 103700.0,
         "won": 0.0
       },
@@ -177,8 +177,8 @@
         "won": 0.0
       },
       "new_business": {
-        "open": 4214667.33,
-        "lost": 1156876.5,
+        "open": 4320659.33,
+        "lost": 1172876.5,
         "won": 69938.91
       }
     },
