@@ -1,19 +1,19 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "stale_after_days": 8,
  "universe": "Medium, Large and Enterprise districts (HubSpot company Segment)",
  "source_line": "HubSpot portal 4451852 · company records",
  "backfill_date": "2025-11-17",
  "tiles": {
-  "mqa_total": 120,
-  "engaged_total": 528,
+  "mqa_total": 119,
+  "engaged_total": 527,
   "opportunity_total": 66,
-  "new_mqa_7d": 1,
-  "new_engaged_7d": 2,
-  "new_opp_7d": 1,
-  "mqa_cold_60d": 33,
-  "stale_mqa": 78,
-  "pass_to_sales": 42,
+  "new_mqa_7d": 0,
+  "new_engaged_7d": 0,
+  "new_opp_7d": 0,
+  "mqa_cold_60d": 39,
+  "stale_mqa": 82,
+  "pass_to_sales": 37,
   "starbridge_accounts": 5,
   "warmed_share": {
    "pct": 0.516,
@@ -22,7 +22,7 @@
    "since": "2025-11-17",
    "last_90d": {
     "warmed": 4,
-    "of": 9
+    "of": 8
    }
   }
  },
@@ -134,6 +134,18 @@
    "mqa_cold_60d": 33,
    "stale_mqa": 78,
    "warmed_share": 0.516
+  },
+  {
+   "date": "2026-11-30",
+   "mqa_total": 119,
+   "engaged_total": 527,
+   "opportunity_total": 66,
+   "new_mqa_7d": 0,
+   "new_engaged_7d": 0,
+   "new_opp_7d": 0,
+   "mqa_cold_60d": 39,
+   "stale_mqa": 82,
+   "warmed_share": 0.516
   }
  ],
  "pass_to_sales": {
@@ -150,13 +162,13 @@
     ],
     "recent_mqa_date": "2026-11-06",
     "first_mqa_date": "2026-11-06",
-    "days_mqa": 17,
+    "days_mqa": 24,
     "last_contacted": "2025-11-03",
-    "days_since_contact": 385,
+    "days_since_contact": 392,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976265745",
-    "score": 91,
+    "score": 93,
     "breakdown": {
-     "signal": 46,
+     "signal": 48,
      "recency": 30,
      "contact": 15
     }
@@ -172,13 +184,13 @@
     ],
     "recent_mqa_date": "2026-11-06",
     "first_mqa_date": "2026-11-06",
-    "days_mqa": 17,
+    "days_mqa": 24,
     "last_contacted": "2025-11-12",
-    "days_since_contact": 376,
+    "days_since_contact": 383,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/46663965043",
-    "score": 91,
+    "score": 93,
     "breakdown": {
-     "signal": 46,
+     "signal": 48,
      "recency": 30,
      "contact": 15
     }
@@ -195,15 +207,108 @@
     ],
     "recent_mqa_date": "2026-10-07",
     "first_mqa_date": "2026-10-07",
-    "days_mqa": 47,
+    "days_mqa": 54,
     "last_contacted": "2025-10-23",
-    "days_since_contact": 396,
+    "days_since_contact": 403,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976314154",
     "score": 90,
     "breakdown": {
      "signal": 50,
      "recency": 25,
      "contact": 15
+    }
+   },
+   {
+    "id": "2360780410",
+    "name": "Jackson Public Schools",
+    "segment": "Large",
+    "state": "MS",
+    "owner": "Anne Matz",
+    "signals": [
+     "2+ Leads Created Last 90 days",
+     "Upcoming Adoption"
+    ],
+    "recent_mqa_date": "2026-11-05",
+    "first_mqa_date": "2026-11-05",
+    "days_mqa": 25,
+    "last_contacted": "2026-10-28",
+    "days_since_contact": 33,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2360780410",
+    "score": 88,
+    "breakdown": {
+     "signal": 50,
+     "recency": 30,
+     "contact": 8
+    }
+   },
+   {
+    "id": "5135113865",
+    "name": "Davison Community Schools",
+    "segment": "Medium",
+    "state": "MI",
+    "owner": "Anne Matz",
+    "signals": [
+     "2+ DL form fills",
+     "Clicked email / 5+ clicks"
+    ],
+    "recent_mqa_date": "2026-11-03",
+    "first_mqa_date": "2026-11-03",
+    "days_mqa": 27,
+    "last_contacted": "2026-10-28",
+    "days_since_contact": 33,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5135113865",
+    "score": 88,
+    "breakdown": {
+     "signal": 50,
+     "recency": 30,
+     "contact": 8
+    }
+   },
+   {
+    "id": "5278106712",
+    "name": "Newark Public Schools",
+    "segment": "Enterprise",
+    "state": "NJ",
+    "owner": "Jason Long",
+    "signals": [
+     "2+ Leads Created Last 90 days",
+     "Yes, Reviewing"
+    ],
+    "recent_mqa_date": "2026-11-05",
+    "first_mqa_date": "2026-11-05",
+    "days_mqa": 25,
+    "last_contacted": "2026-10-28",
+    "days_since_contact": 33,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5278106712",
+    "score": 83,
+    "breakdown": {
+     "signal": 45,
+     "recency": 30,
+     "contact": 8
+    }
+   },
+   {
+    "id": "3857800724",
+    "name": "Rutherford School District",
+    "segment": "Medium",
+    "state": "NJ",
+    "owner": "Anne Matz",
+    "signals": [
+     "2+ DL form fills",
+     "2+ Leads Created Last 90 days",
+     "High Intent DL"
+    ],
+    "recent_mqa_date": "2026-10-29",
+    "first_mqa_date": "2026-10-29",
+    "days_mqa": 32,
+    "last_contacted": "2026-10-27",
+    "days_since_contact": 34,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3857800724",
+    "score": 83,
+    "breakdown": {
+     "signal": 50,
+     "recency": 25,
+     "contact": 8
     }
    },
    {
@@ -218,10 +323,33 @@
     ],
     "recent_mqa_date": "2026-10-09",
     "first_mqa_date": "2026-10-09",
-    "days_mqa": 45,
+    "days_mqa": 52,
     "last_contacted": "2026-10-22",
-    "days_since_contact": 32,
+    "days_since_contact": 39,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8341670453",
+    "score": 83,
+    "breakdown": {
+     "signal": 50,
+     "recency": 25,
+     "contact": 8
+    }
+   },
+   {
+    "id": "1043098196",
+    "name": "Milford Public Schools",
+    "segment": "Medium",
+    "state": "CT",
+    "owner": "Anne Matz",
+    "signals": [
+     "2+ DL form fills",
+     "Clicked email / 5+ clicks"
+    ],
+    "recent_mqa_date": "2026-10-08",
+    "first_mqa_date": "2026-10-08",
+    "days_mqa": 53,
+    "last_contacted": "2026-10-28",
+    "days_since_contact": 33,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1043098196",
     "score": 83,
     "breakdown": {
      "signal": 50,
@@ -241,9 +369,9 @@
     ],
     "recent_mqa_date": "2026-10-07",
     "first_mqa_date": "2026-10-07",
-    "days_mqa": 47,
+    "days_mqa": 54,
     "last_contacted": "2026-10-06",
-    "days_since_contact": 48,
+    "days_since_contact": 55,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976103084",
     "score": 83,
     "breakdown": {
@@ -253,26 +381,49 @@
     }
    },
    {
-    "id": "8342075753",
-    "name": "Canon-mcmillan School District",
+    "id": "1399231824",
+    "name": "Pekin School District",
     "segment": "Medium",
-    "state": "PA",
-    "owner": "Gianna Miller",
+    "state": "IL",
+    "owner": "Anne Matz",
     "signals": [
-     "High Intent DL",
-     "Upcoming Adoption"
+     "2+ Leads Created Last 90 days",
+     "High Intent DL"
     ],
-    "recent_mqa_date": "2026-09-30",
-    "first_mqa_date": "2026-09-30",
-    "days_mqa": 54,
-    "last_contacted": "2026-10-06",
-    "days_since_contact": 48,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8342075753",
-    "score": 83,
+    "recent_mqa_date": "2026-11-05",
+    "first_mqa_date": "2026-11-05",
+    "days_mqa": 25,
+    "last_contacted": "2026-09-01",
+    "days_since_contact": 90,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1399231824",
+    "score": 81,
     "breakdown": {
-     "signal": 50,
-     "recency": 25,
-     "contact": 8
+     "signal": 36,
+     "recency": 30,
+     "contact": 15
+    }
+   },
+   {
+    "id": "2636171883",
+    "name": "North Palos School District 117",
+    "segment": "Medium",
+    "state": "IL",
+    "owner": "Anne Matz",
+    "signals": [
+     "2+ Leads Created Last 90 days",
+     "High Intent DL"
+    ],
+    "recent_mqa_date": "2026-11-05",
+    "first_mqa_date": "2026-11-05",
+    "days_mqa": 25,
+    "last_contacted": "2026-08-25",
+    "days_since_contact": 97,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2636171883",
+    "score": 81,
+    "breakdown": {
+     "signal": 36,
+     "recency": 30,
+     "contact": 15
     }
    },
    {
@@ -288,8 +439,8 @@
     ],
     "recent_mqa_date": "2026-11-16",
     "first_mqa_date": "2026-11-16",
-    "days_mqa": 7,
-    "last_contacted": "2026-11-20",
+    "days_mqa": 14,
+    "last_contacted": "2026-11-27",
     "days_since_contact": 3,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2054258045",
     "score": 80,
@@ -311,84 +462,15 @@
     ],
     "recent_mqa_date": "2026-11-05",
     "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
+    "days_mqa": 25,
     "last_contacted": "2026-11-09",
-    "days_since_contact": 14,
+    "days_since_contact": 21,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1088118936",
     "score": 80,
     "breakdown": {
      "signal": 50,
      "recency": 30,
      "contact": 0
-    }
-   },
-   {
-    "id": "1399231824",
-    "name": "Pekin School District",
-    "segment": "Medium",
-    "state": "IL",
-    "owner": "Anne Matz",
-    "signals": [
-     "2+ Leads Created Last 90 days",
-     "High Intent DL"
-    ],
-    "recent_mqa_date": "2026-11-05",
-    "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
-    "last_contacted": "2026-09-01",
-    "days_since_contact": 83,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1399231824",
-    "score": 80,
-    "breakdown": {
-     "signal": 35,
-     "recency": 30,
-     "contact": 15
-    }
-   },
-   {
-    "id": "2360780410",
-    "name": "Jackson Public Schools",
-    "segment": "Large",
-    "state": "MS",
-    "owner": "Anne Matz",
-    "signals": [
-     "2+ Leads Created Last 90 days",
-     "Upcoming Adoption"
-    ],
-    "recent_mqa_date": "2026-11-05",
-    "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
-    "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2360780410",
-    "score": 80,
-    "breakdown": {
-     "signal": 50,
-     "recency": 30,
-     "contact": 0
-    }
-   },
-   {
-    "id": "2636171883",
-    "name": "North Palos School District 117",
-    "segment": "Medium",
-    "state": "IL",
-    "owner": "Anne Matz",
-    "signals": [
-     "2+ Leads Created Last 90 days",
-     "High Intent DL"
-    ],
-    "recent_mqa_date": "2026-11-05",
-    "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
-    "last_contacted": "2026-08-25",
-    "days_since_contact": 90,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2636171883",
-    "score": 80,
-    "breakdown": {
-     "signal": 35,
-     "recency": 30,
-     "contact": 15
     }
    },
    {
@@ -403,9 +485,9 @@
     ],
     "recent_mqa_date": "2026-11-05",
     "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
+    "days_mqa": 25,
     "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_since_contact": 11,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5135113847",
     "score": 80,
     "breakdown": {
@@ -426,9 +508,9 @@
     ],
     "recent_mqa_date": "2026-11-05",
     "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
+    "days_mqa": 25,
     "last_contacted": "2026-11-09",
-    "days_since_contact": 14,
+    "days_since_contact": 21,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/30950009135",
     "score": 80,
     "breakdown": {
@@ -449,9 +531,9 @@
     ],
     "recent_mqa_date": "2026-11-05",
     "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
+    "days_mqa": 25,
     "last_contacted": "2026-11-09",
-    "days_since_contact": 14,
+    "days_since_contact": 21,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/60930208101",
     "score": 80,
     "breakdown": {
@@ -472,80 +554,10 @@
     ],
     "recent_mqa_date": "2026-11-04",
     "first_mqa_date": "2026-11-04",
-    "days_mqa": 19,
+    "days_mqa": 26,
     "last_contacted": "2026-11-09",
-    "days_since_contact": 14,
+    "days_since_contact": 21,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4639781283",
-    "score": 80,
-    "breakdown": {
-     "signal": 50,
-     "recency": 30,
-     "contact": 0
-    }
-   },
-   {
-    "id": "5135113865",
-    "name": "Davison Community Schools",
-    "segment": "Medium",
-    "state": "MI",
-    "owner": "Anne Matz",
-    "signals": [
-     "2+ DL form fills",
-     "Clicked email / 5+ clicks"
-    ],
-    "recent_mqa_date": "2026-11-03",
-    "first_mqa_date": "2026-11-03",
-    "days_mqa": 20,
-    "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5135113865",
-    "score": 80,
-    "breakdown": {
-     "signal": 50,
-     "recency": 30,
-     "contact": 0
-    }
-   },
-   {
-    "id": "8976041592",
-    "name": "Cheney School District",
-    "segment": "Medium",
-    "state": "WA",
-    "owner": "Gianna Miller",
-    "signals": [
-     "2+ DL form fills",
-     "Yes, Reviewing"
-    ],
-    "recent_mqa_date": "2026-10-30",
-    "first_mqa_date": "2026-10-30",
-    "days_mqa": 24,
-    "last_contacted": "2026-11-20",
-    "days_since_contact": 3,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976041592",
-    "score": 80,
-    "breakdown": {
-     "signal": 50,
-     "recency": 30,
-     "contact": 0
-    }
-   },
-   {
-    "id": "3857800724",
-    "name": "Rutherford School District",
-    "segment": "Medium",
-    "state": "NJ",
-    "owner": "Anne Matz",
-    "signals": [
-     "2+ DL form fills",
-     "2+ Leads Created Last 90 days",
-     "High Intent DL"
-    ],
-    "recent_mqa_date": "2026-10-29",
-    "first_mqa_date": "2026-10-29",
-    "days_mqa": 25,
-    "last_contacted": "2026-10-27",
-    "days_since_contact": 27,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3857800724",
     "score": 80,
     "breakdown": {
      "signal": 50,
@@ -565,15 +577,73 @@
     ],
     "recent_mqa_date": "2026-11-05",
     "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
+    "days_mqa": 25,
     "last_contacted": "2026-09-17",
-    "days_since_contact": 67,
+    "days_since_contact": 74,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2919059559",
-    "score": 76,
+    "score": 78,
     "breakdown": {
-     "signal": 31,
+     "signal": 33,
      "recency": 30,
      "contact": 15
+    }
+   },
+   {
+    "id": "7137796179",
+    "name": "Haverhill High School",
+    "segment": "Medium",
+    "state": "MA",
+    "owner": "Anne Matz",
+    "signals": [
+     "High Intent DL",
+     "Yes, Reviewing"
+    ],
+    "recent_mqa_date": "2026-11-13",
+    "first_mqa_date": "2026-11-13",
+    "days_mqa": 17,
+    "last_contacted": "2026-11-19",
+    "days_since_contact": 11,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/7137796179",
+    "starbridge": {
+     "warm": [
+      {
+       "type": "warm",
+       "product": "inkwell",
+       "score": 10,
+       "title": "Haverhill Public Schools K–2 Foundational Reading Curriculum Review",
+       "added": "2026-11-14"
+      }
+     ],
+     "rfp": []
+    },
+    "score": 75,
+    "breakdown": {
+     "signal": 45,
+     "recency": 30,
+     "contact": 0
+    }
+   },
+   {
+    "id": "8976041592",
+    "name": "Cheney School District",
+    "segment": "Medium",
+    "state": "WA",
+    "owner": "Gianna Miller",
+    "signals": [
+     "2+ DL form fills",
+     "Yes, Reviewing"
+    ],
+    "recent_mqa_date": "2026-10-30",
+    "first_mqa_date": "2026-10-30",
+    "days_mqa": 31,
+    "last_contacted": "2026-11-20",
+    "days_since_contact": 10,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976041592",
+    "score": 75,
+    "breakdown": {
+     "signal": 50,
+     "recency": 25,
+     "contact": 0
     }
    },
    {
@@ -588,9 +658,9 @@
     ],
     "recent_mqa_date": "2026-10-22",
     "first_mqa_date": "2026-10-22",
-    "days_mqa": 32,
+    "days_mqa": 39,
     "last_contacted": "2026-11-16",
-    "days_since_contact": 7,
+    "days_since_contact": 14,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/48256069971",
     "score": 75,
     "breakdown": {
@@ -611,9 +681,9 @@
     ],
     "recent_mqa_date": "2026-10-17",
     "first_mqa_date": "2026-10-17",
-    "days_mqa": 37,
+    "days_mqa": 44,
     "last_contacted": "2026-11-20",
-    "days_since_contact": 3,
+    "days_since_contact": 10,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246856966",
     "score": 75,
     "breakdown": {
@@ -634,33 +704,10 @@
     ],
     "recent_mqa_date": "2026-10-16",
     "first_mqa_date": "2026-10-16",
-    "days_mqa": 38,
-    "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_mqa": 45,
+    "last_contacted": "2026-11-24",
+    "days_since_contact": 6,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2967224857",
-    "score": 75,
-    "breakdown": {
-     "signal": 50,
-     "recency": 25,
-     "contact": 0
-    }
-   },
-   {
-    "id": "1043098196",
-    "name": "Milford Public Schools",
-    "segment": "Medium",
-    "state": "CT",
-    "owner": "Anne Matz",
-    "signals": [
-     "2+ DL form fills",
-     "Clicked email / 5+ clicks"
-    ],
-    "recent_mqa_date": "2026-10-08",
-    "first_mqa_date": "2026-10-08",
-    "days_mqa": 46,
-    "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1043098196",
     "score": 75,
     "breakdown": {
      "signal": 50,
@@ -680,9 +727,9 @@
     ],
     "recent_mqa_date": "2026-10-07",
     "first_mqa_date": "2026-10-07",
-    "days_mqa": 47,
+    "days_mqa": 54,
     "last_contacted": "2026-11-10",
-    "days_since_contact": 13,
+    "days_since_contact": 20,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2620757060",
     "starbridge": {
      "warm": [],
@@ -692,7 +739,7 @@
        "product": "ij",
        "due": "2026-12-01",
        "title": "Katy ISD Districtwide Software And Online Subscriptions RFP",
-       "summary": "Provide districtwide software and online subscriptions. ",
+       "summary": "Provide districtwide software and online subscriptions.",
        "url": "https://procurement.opengov.com/portal/katyisd/projects/308158/addenda"
       },
       {
@@ -700,7 +747,7 @@
        "product": "gf8",
        "due": "2026-12-01",
        "title": "Katy ISD Districtwide Instructional Software And Online Learning RFP",
-       "summary": "Provide districtwide software and online subscriptions. ",
+       "summary": "Provide districtwide software and online subscriptions.",
        "url": "https://procurement.opengov.com/portal/katyisd/projects/308158/addenda"
       }
      ]
@@ -725,9 +772,9 @@
     ],
     "recent_mqa_date": "2026-10-06",
     "first_mqa_date": "2026-10-06",
-    "days_mqa": 48,
+    "days_mqa": 55,
     "last_contacted": "2026-11-16",
-    "days_since_contact": 7,
+    "days_since_contact": 14,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1111536423",
     "score": 75,
     "breakdown": {
@@ -737,81 +784,70 @@
     }
    },
    {
-    "id": "7137796179",
-    "name": "Haverhill High School",
+    "id": "8976058552",
+    "name": "Forest Lake Public School District",
     "segment": "Medium",
-    "state": "MA",
+    "state": "MN",
+    "owner": "Gianna Miller",
+    "signals": [
+     "High Intent DL",
+     "Yes, Reviewing"
+    ],
+    "recent_mqa_date": "2026-09-21",
+    "first_mqa_date": "2026-09-21",
+    "days_mqa": 70,
+    "last_contacted": "2026-09-25",
+    "days_since_contact": 66,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976058552",
+    "score": 75,
+    "breakdown": {
+     "signal": 45,
+     "recency": 15,
+     "contact": 15
+    }
+   },
+   {
+    "id": "8342075753",
+    "name": "Canon-mcmillan School District",
+    "segment": "Medium",
+    "state": "PA",
+    "owner": "Gianna Miller",
+    "signals": [
+     "High Intent DL",
+     "Upcoming Adoption"
+    ],
+    "recent_mqa_date": "2026-09-30",
+    "first_mqa_date": "2026-09-30",
+    "days_mqa": 61,
+    "last_contacted": "2026-10-06",
+    "days_since_contact": 55,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8342075753",
+    "score": 73,
+    "breakdown": {
+     "signal": 50,
+     "recency": 15,
+     "contact": 8
+    }
+   },
+   {
+    "id": "48510675461",
+    "name": "Montgomery Township School District",
+    "segment": "Medium",
+    "state": "NJ",
     "owner": "Anne Matz",
     "signals": [
      "High Intent DL",
      "Yes, Reviewing"
     ],
-    "recent_mqa_date": "2026-11-13",
-    "first_mqa_date": "2026-11-13",
-    "days_mqa": 10,
-    "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/7137796179",
-    "starbridge": {
-     "warm": [
-      {
-       "type": "warm",
-       "product": "inkwell",
-       "score": 10,
-       "title": "Haverhill Public Schools K–2 Foundational Reading Curriculum Review",
-       "added": "2026-11-14"
-      }
-     ],
-     "rfp": []
-    },
-    "score": 71,
+    "recent_mqa_date": "2026-10-23",
+    "first_mqa_date": "2026-10-23",
+    "days_mqa": 38,
+    "last_contacted": "2026-11-06",
+    "days_since_contact": 24,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/48510675461",
+    "score": 70,
     "breakdown": {
-     "signal": 41,
-     "recency": 30,
-     "contact": 0
-    }
-   },
-   {
-    "id": "5278106712",
-    "name": "Newark Public Schools",
-    "segment": "Enterprise",
-    "state": "NJ",
-    "owner": "Jason Long",
-    "signals": [
-     "2+ Leads Created Last 90 days",
-     "Yes, Reviewing"
-    ],
-    "recent_mqa_date": "2026-11-05",
-    "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
-    "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5278106712",
-    "score": 71,
-    "breakdown": {
-     "signal": 41,
-     "recency": 30,
-     "contact": 0
-    }
-   },
-   {
-    "id": "16948527530",
-    "name": "Portsmouth City Public Schools",
-    "segment": "Large",
-    "state": "VA",
-    "owner": "Anne Matz",
-    "signals": [
-     "Upcoming Adoption"
-    ],
-    "recent_mqa_date": "2026-09-25",
-    "first_mqa_date": "2026-09-25",
-    "days_mqa": 59,
-    "last_contacted": "2026-11-09",
-    "days_since_contact": 14,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/16948527530",
-    "score": 71,
-    "breakdown": {
-     "signal": 46,
+     "signal": 45,
      "recency": 25,
      "contact": 0
     }
@@ -828,38 +864,15 @@
     ],
     "recent_mqa_date": "2026-08-05",
     "first_mqa_date": "2026-08-05",
-    "days_mqa": 110,
+    "days_mqa": 117,
     "last_contacted": "2026-08-28",
-    "days_since_contact": 87,
+    "days_since_contact": 94,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1399085013",
     "score": 70,
     "breakdown": {
      "signal": 50,
      "recency": 5,
      "contact": 15
-    }
-   },
-   {
-    "id": "48510675461",
-    "name": "Montgomery Township School District",
-    "segment": "Medium",
-    "state": "NJ",
-    "owner": "Anne Matz",
-    "signals": [
-     "High Intent DL",
-     "Yes, Reviewing"
-    ],
-    "recent_mqa_date": "2026-10-23",
-    "first_mqa_date": "2026-10-23",
-    "days_mqa": 31,
-    "last_contacted": "2026-11-06",
-    "days_since_contact": 17,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/48510675461",
-    "score": 66,
-    "breakdown": {
-     "signal": 41,
-     "recency": 25,
-     "contact": 0
     }
    },
    {
@@ -874,8 +887,8 @@
     ],
     "recent_mqa_date": "2026-09-14",
     "first_mqa_date": "2026-09-14",
-    "days_mqa": 70,
-    "last_contacted": "2026-11-20",
+    "days_mqa": 77,
+    "last_contacted": "2026-11-27",
     "days_since_contact": 3,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4821446791",
     "score": 65,
@@ -883,52 +896,6 @@
      "signal": 50,
      "recency": 15,
      "contact": 0
-    }
-   },
-   {
-    "id": "8976058552",
-    "name": "Forest Lake Public School District",
-    "segment": "Medium",
-    "state": "MN",
-    "owner": "Gianna Miller",
-    "signals": [
-     "High Intent DL",
-     "Yes, Reviewing"
-    ],
-    "recent_mqa_date": "2026-09-21",
-    "first_mqa_date": "2026-09-21",
-    "days_mqa": 63,
-    "last_contacted": "2026-09-25",
-    "days_since_contact": 59,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976058552",
-    "score": 64,
-    "breakdown": {
-     "signal": 41,
-     "recency": 15,
-     "contact": 8
-    }
-   },
-   {
-    "id": "1030942973",
-    "name": "Central School District 301",
-    "segment": "Medium",
-    "state": "IL",
-    "owner": "Anne Matz",
-    "signals": [
-     "Yes, Reviewing",
-     "Upcoming Adoption"
-    ],
-    "recent_mqa_date": "2026-07-31",
-    "first_mqa_date": "2026-07-31",
-    "days_mqa": 115,
-    "last_contacted": "2026-10-05",
-    "days_since_contact": 49,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1030942973",
-    "score": 63,
-    "breakdown": {
-     "signal": 50,
-     "recency": 5,
-     "contact": 8
     }
    },
    {
@@ -943,14 +910,36 @@
     ],
     "recent_mqa_date": "2026-11-05",
     "first_mqa_date": "2026-11-05",
-    "days_mqa": 18,
+    "days_mqa": 25,
     "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_since_contact": 11,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976253766",
-    "score": 61,
+    "score": 63,
     "breakdown": {
-     "signal": 31,
+     "signal": 33,
      "recency": 30,
+     "contact": 0
+    }
+   },
+   {
+    "id": "16948527530",
+    "name": "Portsmouth City Public Schools",
+    "segment": "Large",
+    "state": "VA",
+    "owner": "Anne Matz",
+    "signals": [
+     "Upcoming Adoption"
+    ],
+    "recent_mqa_date": "2026-09-25",
+    "first_mqa_date": "2026-09-25",
+    "days_mqa": 66,
+    "last_contacted": "2026-11-09",
+    "days_since_contact": 21,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/16948527530",
+    "score": 63,
+    "breakdown": {
+     "signal": 48,
+     "recency": 15,
      "contact": 0
     }
    },
@@ -966,84 +955,14 @@
     ],
     "recent_mqa_date": "2026-10-13",
     "first_mqa_date": "2026-10-13",
-    "days_mqa": 41,
+    "days_mqa": 48,
     "last_contacted": "2026-11-20",
-    "days_since_contact": 3,
+    "days_since_contact": 10,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8975973804",
-    "score": 60,
+    "score": 61,
     "breakdown": {
-     "signal": 35,
+     "signal": 36,
      "recency": 25,
-     "contact": 0
-    }
-   },
-   {
-    "id": "8976313860",
-    "name": "Aptakisic-tripp School District 102",
-    "segment": "Medium",
-    "state": "IL",
-    "owner": "Anne Matz",
-    "signals": [
-     "2+ Leads Created Last 90 days",
-     "Upcoming Adoption"
-    ],
-    "recent_mqa_date": "2026-07-31",
-    "first_mqa_date": "2026-07-31",
-    "days_mqa": 115,
-    "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976313860",
-    "score": 55,
-    "breakdown": {
-     "signal": 50,
-     "recency": 5,
-     "contact": 0
-    }
-   },
-   {
-    "id": "8976084771",
-    "name": "Olympia School District",
-    "segment": "Medium",
-    "state": "WA",
-    "owner": "Gianna Miller",
-    "signals": [
-     "2+ DL form fills",
-     "Yes, Reviewing",
-     "Upcoming Adoption"
-    ],
-    "recent_mqa_date": "2026-07-29",
-    "first_mqa_date": "2026-07-29",
-    "days_mqa": 117,
-    "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976084771",
-    "score": 55,
-    "breakdown": {
-     "signal": 50,
-     "recency": 5,
-     "contact": 0
-    }
-   },
-   {
-    "id": "5942781624",
-    "name": "Wayzata Public Schools",
-    "segment": "Large",
-    "state": "MN",
-    "owner": "Gianna Miller",
-    "signals": [
-     "2+ Leads Created Last 90 days",
-     "Clicked email / 5+ clicks"
-    ],
-    "recent_mqa_date": "2026-08-16",
-    "first_mqa_date": "2026-08-16",
-    "days_mqa": 99,
-    "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5942781624",
-    "score": 46,
-    "breakdown": {
-     "signal": 31,
-     "recency": 15,
      "contact": 0
     }
    },
@@ -1058,37 +977,14 @@
     ],
     "recent_mqa_date": "2026-08-26",
     "first_mqa_date": "2026-08-26",
-    "days_mqa": 89,
-    "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_mqa": 96,
+    "last_contacted": "2026-11-24",
+    "days_since_contact": 6,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/61435054344",
-    "score": 45,
+    "score": 46,
     "breakdown": {
-     "signal": 30,
+     "signal": 31,
      "recency": 15,
-     "contact": 0
-    }
-   },
-   {
-    "id": "36417239419",
-    "name": "School District U-46",
-    "segment": "Enterprise",
-    "state": "IL",
-    "owner": "Jason Long",
-    "signals": [
-     "Clicked email / 5+ clicks",
-     "High Intent DL"
-    ],
-    "recent_mqa_date": "2026-07-29",
-    "first_mqa_date": "2026-07-29",
-    "days_mqa": 117,
-    "last_contacted": "2026-11-16",
-    "days_since_contact": 7,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/36417239419",
-    "score": 40,
-    "breakdown": {
-     "signal": 35,
-     "recency": 5,
      "contact": 0
     }
    },
@@ -1103,35 +999,38 @@
     ],
     "recent_mqa_date": "2026-08-13",
     "first_mqa_date": "2026-08-13",
-    "days_mqa": 102,
+    "days_mqa": 109,
     "last_contacted": "2026-10-14",
-    "days_since_contact": 40,
+    "days_since_contact": 47,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8342101924",
-    "score": 39,
+    "score": 41,
     "breakdown": {
-     "signal": 26,
+     "signal": 28,
      "recency": 5,
      "contact": 8
     }
    },
    {
-    "id": "8976260676",
-    "name": "Woodford County Schools",
-    "segment": "Medium",
-    "state": "KY",
+    "id": "5942781624",
+    "name": "Wayzata Public Schools",
+    "segment": "Large",
+    "state": "MN",
     "owner": "Gianna Miller",
-    "signals": [],
-    "recent_mqa_date": "2026-07-31",
-    "first_mqa_date": "2026-07-31",
-    "days_mqa": 115,
-    "last_contacted": "2026-05-13",
-    "days_since_contact": 194,
-    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976260676",
-    "score": 25,
+    "signals": [
+     "2+ Leads Created Last 90 days",
+     "Clicked email / 5+ clicks"
+    ],
+    "recent_mqa_date": "2026-08-16",
+    "first_mqa_date": "2026-08-16",
+    "days_mqa": 106,
+    "last_contacted": "2026-11-24",
+    "days_since_contact": 6,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5942781624",
+    "score": 38,
     "breakdown": {
-     "signal": 5,
+     "signal": 33,
      "recency": 5,
-     "contact": 15
+     "contact": 0
     }
    }
   ],
@@ -1140,43 +1039,43 @@
     {
      "signal": "2+ DL form fills",
      "points": 50,
-     "rate": 0.269,
-     "mqa": 26,
+     "rate": 0.259,
+     "mqa": 27,
      "small_sample": false
     },
     {
      "signal": "Upcoming Adoption",
-     "points": 46,
+     "points": 48,
      "rate": 0.247,
      "mqa": 166,
      "small_sample": false
     },
     {
      "signal": "Yes, Reviewing",
-     "points": 36,
-     "rate": 0.194,
-     "mqa": 31,
+     "points": 40,
+     "rate": 0.207,
+     "mqa": 29,
      "small_sample": false
     },
     {
      "signal": "High Intent DL",
-     "points": 30,
-     "rate": 0.16,
-     "mqa": 75,
+     "points": 31,
+     "rate": 0.162,
+     "mqa": 74,
      "small_sample": false
     },
     {
      "signal": "Clicked email / 5+ clicks",
-     "points": 26,
-     "rate": 0.138,
-     "mqa": 58,
+     "points": 28,
+     "rate": 0.145,
+     "mqa": 55,
      "small_sample": false
     },
     {
      "signal": "2+ Leads Created Last 90 days",
-     "points": 19,
-     "rate": 0.102,
-     "mqa": 49,
+     "points": 20,
+     "rate": 0.106,
+     "mqa": 47,
      "small_sample": false
     },
     {
@@ -1272,9 +1171,9 @@
    {
     "signal": "2+ DL form fills",
     "raw": "2+ DL's w Form Submissions",
-    "mqa": 26,
+    "mqa": 27,
     "opp": 7,
-    "rate": 0.269,
+    "rate": 0.259,
     "small_sample": false,
     "points": 50
    },
@@ -1285,52 +1184,52 @@
     "opp": 41,
     "rate": 0.247,
     "small_sample": false,
-    "points": 46
-   },
-   {
-    "signal": "No signal recorded",
-    "raw": "No signal recorded",
-    "mqa": 44,
-    "opp": 9,
-    "rate": 0.205,
-    "small_sample": false,
-    "points": 10
+    "points": 48
    },
    {
     "signal": "Yes, Reviewing",
     "raw": "Marked \"Yes, Reviewing\"",
-    "mqa": 31,
+    "mqa": 29,
     "opp": 6,
-    "rate": 0.194,
+    "rate": 0.207,
     "small_sample": false,
-    "points": 36
+    "points": 40
+   },
+   {
+    "signal": "No signal recorded",
+    "raw": "No signal recorded",
+    "mqa": 46,
+    "opp": 9,
+    "rate": 0.196,
+    "small_sample": false,
+    "points": 10
    },
    {
     "signal": "High Intent DL",
     "raw": "High Intent DL",
-    "mqa": 75,
+    "mqa": 74,
     "opp": 12,
-    "rate": 0.16,
+    "rate": 0.162,
     "small_sample": false,
-    "points": 30
+    "points": 31
    },
    {
     "signal": "Clicked email / 5+ clicks",
     "raw": "Clicked Email or 5+ Clicks",
-    "mqa": 58,
+    "mqa": 55,
     "opp": 8,
-    "rate": 0.138,
+    "rate": 0.145,
     "small_sample": false,
-    "points": 26
+    "points": 28
    },
    {
     "signal": "2+ Leads Created Last 90 days",
     "raw": "2+ Leads Created Last 90 days",
-    "mqa": 49,
+    "mqa": 47,
     "opp": 5,
-    "rate": 0.102,
+    "rate": 0.106,
     "small_sample": false,
-    "points": 19
+    "points": 20
    },
    {
     "signal": "DL attended webinar",
@@ -1351,10 +1250,10 @@
    "ambiguous": 18,
    "last_90d": {
     "window_days": 90,
-    "total": 9,
+    "total": 8,
     "mqa_first": 2,
     "engaged_first": 2,
-    "no_stage": 4,
+    "no_stage": 3,
     "ambiguous": 1
    }
   },
@@ -1366,52 +1265,7 @@
    "mqa_within_100": 19
   }
  },
- "moved": [
-  {
-   "id": "61434743404",
-   "name": "Corvallis School District 509J",
-   "segment": "Medium",
-   "state": "OR",
-   "owner": "Anne Matz",
-   "move": "New Opportunity",
-   "date": "2026-11-18",
-   "signal": "",
-   "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/61434743404"
-  },
-  {
-   "id": "2054258045",
-   "name": "Fond Du Lac School District, Wi",
-   "segment": "Medium",
-   "state": "WI",
-   "owner": "Gianna Miller",
-   "move": "New MQA",
-   "date": "2026-11-16",
-   "signal": "2+ DL form fills, 2+ Leads Created Last 90 days, Yes, Reviewing",
-   "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2054258045"
-  },
-  {
-   "id": "42249615524",
-   "name": "Lowell Public Schools",
-   "segment": "Large",
-   "state": "MA",
-   "owner": "Anne Matz",
-   "move": "New Engaged",
-   "date": "2026-11-19",
-   "signal": "2+ Leads Created Last 90 days",
-   "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/42249615524"
-  },
-  {
-   "id": "20156875915",
-   "name": "Hawaii DOE Public Schools - Parent District",
-   "segment": "Enterprise",
-   "state": "HI",
-   "owner": "Jason Long",
-   "move": "New Engaged",
-   "date": "2026-11-16",
-   "signal": "Yes, Reviewing",
-   "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/20156875915"
-  }
- ],
+ "moved": [],
  "stale": {
   "threshold_days": 120,
   "rows": [
@@ -1427,9 +1281,9 @@
     ],
     "recent_mqa_date": "2025-11-17",
     "first_mqa_date": "2025-11-17",
-    "days_mqa": 371,
-    "last_contacted": "2026-11-20",
-    "days_since_contact": 3,
+    "days_mqa": 378,
+    "last_contacted": "2026-11-25",
+    "days_since_contact": 5,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1108148703",
     "backfill": true
    },
@@ -1441,16 +1295,15 @@
     "owner": "Anne Matz",
     "signals": [
      "2+ DL form fills",
-     "2+ Leads Created Last 90 days",
      "Clicked email / 5+ clicks",
      "High Intent DL",
      "Upcoming Adoption"
     ],
     "recent_mqa_date": "2025-11-17",
     "first_mqa_date": "2025-11-17",
-    "days_mqa": 371,
+    "days_mqa": 378,
     "last_contacted": "2026-11-10",
-    "days_since_contact": 13,
+    "days_since_contact": 20,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3206708915",
     "backfill": true
    },
@@ -1466,9 +1319,9 @@
     ],
     "recent_mqa_date": "2025-11-17",
     "first_mqa_date": "2025-11-17",
-    "days_mqa": 371,
+    "days_mqa": 378,
     "last_contacted": "2026-10-29",
-    "days_since_contact": 25,
+    "days_since_contact": 32,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5788416437",
     "backfill": true
    },
@@ -1484,9 +1337,9 @@
     ],
     "recent_mqa_date": "2025-11-17",
     "first_mqa_date": "2025-11-17",
-    "days_mqa": 371,
+    "days_mqa": 378,
     "last_contacted": "2025-10-01",
-    "days_since_contact": 418,
+    "days_since_contact": 425,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8975995514",
     "backfill": true
    },
@@ -1499,9 +1352,9 @@
     "signals": [],
     "recent_mqa_date": "2025-11-17",
     "first_mqa_date": "2025-11-17",
-    "days_mqa": 371,
+    "days_mqa": 378,
     "last_contacted": "2026-10-12",
-    "days_since_contact": 42,
+    "days_since_contact": 49,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/43314007566",
     "backfill": true
    },
@@ -1517,9 +1370,9 @@
     ],
     "recent_mqa_date": "2025-11-17",
     "first_mqa_date": "2025-11-17",
-    "days_mqa": 371,
+    "days_mqa": 378,
     "last_contacted": "2026-11-05",
-    "days_since_contact": 18,
+    "days_since_contact": 25,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/44417821804",
     "backfill": true
    },
@@ -1536,9 +1389,9 @@
     ],
     "recent_mqa_date": "2025-11-20",
     "first_mqa_date": "2025-11-20",
-    "days_mqa": 368,
+    "days_mqa": 375,
     "last_contacted": "2026-11-09",
-    "days_since_contact": 14,
+    "days_since_contact": 21,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/30902104873"
    },
    {
@@ -1553,9 +1406,9 @@
     ],
     "recent_mqa_date": "2025-12-02",
     "first_mqa_date": "2025-12-02",
-    "days_mqa": 356,
+    "days_mqa": 363,
     "last_contacted": "2026-10-16",
-    "days_since_contact": 38,
+    "days_since_contact": 45,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976271911"
    },
    {
@@ -1569,9 +1422,9 @@
     ],
     "recent_mqa_date": "2025-12-03",
     "first_mqa_date": "2025-12-03",
-    "days_mqa": 355,
+    "days_mqa": 362,
     "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
+    "days_since_contact": 33,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/920587935"
    },
    {
@@ -1583,9 +1436,9 @@
     "signals": [],
     "recent_mqa_date": "2025-12-03",
     "first_mqa_date": "2025-12-03",
-    "days_mqa": 355,
+    "days_mqa": 362,
     "last_contacted": "2026-10-21",
-    "days_since_contact": 33,
+    "days_since_contact": 40,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1000966386"
    },
    {
@@ -1599,9 +1452,9 @@
     ],
     "recent_mqa_date": "2025-12-03",
     "first_mqa_date": "2025-12-03",
-    "days_mqa": 355,
+    "days_mqa": 362,
     "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
+    "days_since_contact": 33,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3973256288"
    },
    {
@@ -1615,9 +1468,9 @@
     ],
     "recent_mqa_date": "2025-12-03",
     "first_mqa_date": "2025-12-03",
-    "days_mqa": 355,
+    "days_mqa": 362,
     "last_contacted": "2026-10-29",
-    "days_since_contact": 25,
+    "days_since_contact": 32,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976798800"
    },
    {
@@ -1631,9 +1484,9 @@
     ],
     "recent_mqa_date": "2025-12-03",
     "first_mqa_date": "2025-12-03",
-    "days_mqa": 355,
+    "days_mqa": 362,
     "last_contacted": "2026-10-27",
-    "days_since_contact": 27,
+    "days_since_contact": 34,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/42350036875"
    },
    {
@@ -1643,15 +1496,17 @@
     "state": "MN",
     "owner": "Gianna Miller",
     "signals": [
+     "2+ DL form fills",
      "2+ Leads Created Last 90 days",
      "High Intent DL",
+     "Yes, Reviewing",
      "Upcoming Adoption"
     ],
     "recent_mqa_date": "2025-12-09",
     "first_mqa_date": "2025-12-09",
-    "days_mqa": 349,
-    "last_contacted": "2026-11-20",
-    "days_since_contact": 3,
+    "days_mqa": 356,
+    "last_contacted": "2026-11-28",
+    "days_since_contact": 2,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976014135"
    },
    {
@@ -1665,9 +1520,9 @@
     ],
     "recent_mqa_date": "2025-12-09",
     "first_mqa_date": "2025-12-09",
-    "days_mqa": 349,
+    "days_mqa": 356,
     "last_contacted": "2026-02-11",
-    "days_since_contact": 285,
+    "days_since_contact": 292,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976190089"
    },
    {
@@ -1681,9 +1536,9 @@
     ],
     "recent_mqa_date": "2025-12-09",
     "first_mqa_date": "2025-12-09",
-    "days_mqa": 349,
+    "days_mqa": 356,
     "last_contacted": "2026-01-20",
-    "days_since_contact": 307,
+    "days_since_contact": 314,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976285261"
    },
    {
@@ -1697,9 +1552,9 @@
     ],
     "recent_mqa_date": "2025-12-09",
     "first_mqa_date": "2025-12-09",
-    "days_mqa": 349,
+    "days_mqa": 356,
     "last_contacted": "2026-03-20",
-    "days_since_contact": 248,
+    "days_since_contact": 255,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/33131390873"
    },
    {
@@ -1714,9 +1569,9 @@
     ],
     "recent_mqa_date": "2025-12-11",
     "first_mqa_date": "2025-12-11",
-    "days_mqa": 347,
+    "days_mqa": 354,
     "last_contacted": "2026-05-27",
-    "days_since_contact": 180,
+    "days_since_contact": 187,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246856971"
    },
    {
@@ -1732,9 +1587,9 @@
     ],
     "recent_mqa_date": "2026-01-06",
     "first_mqa_date": "2026-01-06",
-    "days_mqa": 321,
+    "days_mqa": 328,
     "last_contacted": "2026-05-06",
-    "days_since_contact": 201,
+    "days_since_contact": 208,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976260754"
    },
    {
@@ -1748,9 +1603,9 @@
     ],
     "recent_mqa_date": "2026-01-06",
     "first_mqa_date": "2026-01-06",
-    "days_mqa": 321,
+    "days_mqa": 328,
     "last_contacted": "2026-01-12",
-    "days_since_contact": 315,
+    "days_since_contact": 322,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976290481"
    },
    {
@@ -1766,9 +1621,9 @@
     ],
     "recent_mqa_date": "2026-01-07",
     "first_mqa_date": "2026-01-07",
-    "days_mqa": 320,
+    "days_mqa": 327,
     "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_since_contact": 11,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246869609"
    },
    {
@@ -1783,9 +1638,9 @@
     ],
     "recent_mqa_date": "2026-01-09",
     "first_mqa_date": "2026-01-09",
-    "days_mqa": 318,
+    "days_mqa": 325,
     "last_contacted": "2026-09-08",
-    "days_since_contact": 76,
+    "days_since_contact": 83,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/40865257367"
    },
    {
@@ -1799,9 +1654,9 @@
     ],
     "recent_mqa_date": "2026-01-14",
     "first_mqa_date": "2026-01-14",
-    "days_mqa": 313,
+    "days_mqa": 320,
     "last_contacted": "2026-09-24",
-    "days_since_contact": 60,
+    "days_since_contact": 67,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5384874399"
    },
    {
@@ -1815,9 +1670,9 @@
     ],
     "recent_mqa_date": "2026-01-15",
     "first_mqa_date": "2026-01-15",
-    "days_mqa": 312,
+    "days_mqa": 319,
     "last_contacted": "2026-09-17",
-    "days_since_contact": 67,
+    "days_since_contact": 74,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5788398745"
    },
    {
@@ -1832,9 +1687,9 @@
     ],
     "recent_mqa_date": "2026-01-17",
     "first_mqa_date": "2026-01-17",
-    "days_mqa": 310,
+    "days_mqa": 317,
     "last_contacted": "2026-09-25",
-    "days_since_contact": 59,
+    "days_since_contact": 66,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/6103450996"
    },
    {
@@ -1846,9 +1701,9 @@
     "signals": [],
     "recent_mqa_date": "2026-01-22",
     "first_mqa_date": "2026-01-22",
-    "days_mqa": 305,
+    "days_mqa": 312,
     "last_contacted": "2026-02-09",
-    "days_since_contact": 287,
+    "days_since_contact": 294,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2866973855"
    },
    {
@@ -1860,9 +1715,9 @@
     "signals": [],
     "recent_mqa_date": "2026-01-23",
     "first_mqa_date": "2026-01-23",
-    "days_mqa": 304,
+    "days_mqa": 311,
     "last_contacted": "2026-10-19",
-    "days_since_contact": 35,
+    "days_since_contact": 42,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4027963703"
    },
    {
@@ -1876,9 +1731,9 @@
     ],
     "recent_mqa_date": "2026-01-28",
     "first_mqa_date": "2026-01-28",
-    "days_mqa": 299,
+    "days_mqa": 306,
     "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_since_contact": 11,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5135116364"
    },
    {
@@ -1893,9 +1748,9 @@
     ],
     "recent_mqa_date": "2026-01-29",
     "first_mqa_date": "2026-01-29",
-    "days_mqa": 298,
+    "days_mqa": 305,
     "last_contacted": "2026-10-22",
-    "days_since_contact": 32,
+    "days_since_contact": 39,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/43141981096"
    },
    {
@@ -1907,9 +1762,9 @@
     "signals": [],
     "recent_mqa_date": "2026-02-05",
     "first_mqa_date": "2026-02-05",
-    "days_mqa": 291,
+    "days_mqa": 298,
     "last_contacted": "2026-11-10",
-    "days_since_contact": 13,
+    "days_since_contact": 20,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3012787756"
    },
    {
@@ -1921,9 +1776,9 @@
     "signals": [],
     "recent_mqa_date": "2026-02-05",
     "first_mqa_date": "2026-02-05",
-    "days_mqa": 291,
+    "days_mqa": 298,
     "last_contacted": "2026-10-20",
-    "days_since_contact": 34,
+    "days_since_contact": 41,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5660604937"
    },
    {
@@ -1937,9 +1792,9 @@
     ],
     "recent_mqa_date": "2026-02-06",
     "first_mqa_date": "2026-02-06",
-    "days_mqa": 290,
+    "days_mqa": 297,
     "last_contacted": "2024-01-09",
-    "days_since_contact": 1049,
+    "days_since_contact": 1056,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/6010621870"
    },
    {
@@ -1953,9 +1808,9 @@
     ],
     "recent_mqa_date": "2026-02-10",
     "first_mqa_date": "2026-02-10",
-    "days_mqa": 286,
+    "days_mqa": 293,
     "last_contacted": "2026-11-10",
-    "days_since_contact": 13,
+    "days_since_contact": 20,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5135944785"
    },
    {
@@ -1969,9 +1824,9 @@
     ],
     "recent_mqa_date": "2026-02-10",
     "first_mqa_date": "2026-02-10",
-    "days_mqa": 286,
+    "days_mqa": 293,
     "last_contacted": "2026-10-20",
-    "days_since_contact": 34,
+    "days_since_contact": 41,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5384874398"
    },
    {
@@ -1986,9 +1841,9 @@
     ],
     "recent_mqa_date": "2026-02-12",
     "first_mqa_date": "2026-02-12",
-    "days_mqa": 284,
+    "days_mqa": 291,
     "last_contacted": "2026-03-10",
-    "days_since_contact": 258,
+    "days_since_contact": 265,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2346507844",
     "starbridge": {
      "warm": [
@@ -2015,9 +1870,9 @@
     ],
     "recent_mqa_date": "2026-02-14",
     "first_mqa_date": "2026-02-14",
-    "days_mqa": 282,
+    "days_mqa": 289,
     "last_contacted": "2026-10-08",
-    "days_since_contact": 46,
+    "days_since_contact": 53,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8162393117"
    },
    {
@@ -2032,9 +1887,9 @@
     ],
     "recent_mqa_date": "2026-02-18",
     "first_mqa_date": "2026-02-18",
-    "days_mqa": 278,
+    "days_mqa": 285,
     "last_contacted": "2026-08-26",
-    "days_since_contact": 89,
+    "days_since_contact": 96,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2549743846"
    },
    {
@@ -2050,9 +1905,9 @@
     ],
     "recent_mqa_date": "2026-02-18",
     "first_mqa_date": "2026-02-18",
-    "days_mqa": 278,
+    "days_mqa": 285,
     "last_contacted": "2026-08-21",
-    "days_since_contact": 94,
+    "days_since_contact": 101,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4271165010"
    },
    {
@@ -2067,9 +1922,9 @@
     ],
     "recent_mqa_date": "2026-02-18",
     "first_mqa_date": "2026-02-18",
-    "days_mqa": 278,
+    "days_mqa": 285,
     "last_contacted": "2026-08-21",
-    "days_since_contact": 94,
+    "days_since_contact": 101,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976096911"
    },
    {
@@ -2084,9 +1939,9 @@
     ],
     "recent_mqa_date": "2026-02-18",
     "first_mqa_date": "2026-02-18",
-    "days_mqa": 278,
+    "days_mqa": 285,
     "last_contacted": "2026-08-24",
-    "days_since_contact": 91,
+    "days_since_contact": 98,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976236430"
    },
    {
@@ -2103,9 +1958,9 @@
     ],
     "recent_mqa_date": "2026-02-19",
     "first_mqa_date": "2026-02-19",
-    "days_mqa": 277,
+    "days_mqa": 284,
     "last_contacted": "2026-11-18",
-    "days_since_contact": 5,
+    "days_since_contact": 12,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2023866003"
    },
    {
@@ -2120,9 +1975,9 @@
     ],
     "recent_mqa_date": "2026-02-19",
     "first_mqa_date": "2026-02-19",
-    "days_mqa": 277,
+    "days_mqa": 284,
     "last_contacted": "2026-09-23",
-    "days_since_contact": 61,
+    "days_since_contact": 68,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976247654"
    },
    {
@@ -2136,9 +1991,9 @@
     ],
     "recent_mqa_date": "2026-02-24",
     "first_mqa_date": "2026-02-24",
-    "days_mqa": 272,
+    "days_mqa": 279,
     "last_contacted": "2026-11-10",
-    "days_since_contact": 13,
+    "days_since_contact": 20,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976314443",
     "starbridge": {
      "warm": [],
@@ -2156,7 +2011,7 @@
        "product": "ij",
        "due": "2027-01-05",
        "title": "Humble ISD Software, Subscription, And Web-Based Application Solicitation",
-       "summary": "Humble ISD is accepting proposals for RFP# 2026-101F SOFTWARE, SUBSCRIPTIONS AND WEB-BASED APPLICATIONS on a recurring basis. This is a rolling proposal. Vendors will be reviewed and awarded throughout the term of the RFP. July 17, 2028 will be the last date to respond to be considered for award under this RFP. Vendors should submit responses to the proposal immediately to be considered for the approved vendor list. This proposal will be effective from award date through September 30, 2028. Bid documents may be obtained through the District online bidding System at https://humbleisd.ionwave.net. RFP 2024-102 SOFTWARE, SUBSCRIPTION AND WEB BASED APPLICATIONS expired on September 30, 2025. To be considered for continued inclusion on Humble ISD’s approved vendor list, please review the guidelines and specifications and submit a response to RFP 2026-101E SOFTWARE, SUBSCRIPTION AND WEB BASED APPLICATIONS",
+       "summary": "Humble ISD accepting proposals for RFP# 2026-101F Software, Subscriptions and Web-Based Applications, rolling proposal through Sept 30 2028.",
        "url": "https://humbleisd.ionwave.net/PublicDetail.aspx?SourceType=1&bidID=1423"
       }
      ]
@@ -2173,9 +2028,9 @@
     ],
     "recent_mqa_date": "2026-02-27",
     "first_mqa_date": "2026-02-27",
-    "days_mqa": 269,
-    "last_contacted": "2026-11-20",
-    "days_since_contact": 3,
+    "days_mqa": 276,
+    "last_contacted": "2026-11-30",
+    "days_since_contact": 0,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4689373657"
    },
    {
@@ -2189,9 +2044,9 @@
     ],
     "recent_mqa_date": "2026-03-02",
     "first_mqa_date": "2026-03-02",
-    "days_mqa": 266,
+    "days_mqa": 273,
     "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_since_contact": 11,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5135931896"
    },
    {
@@ -2206,9 +2061,9 @@
     ],
     "recent_mqa_date": "2026-03-02",
     "first_mqa_date": "2026-03-02",
-    "days_mqa": 266,
+    "days_mqa": 273,
     "last_contacted": "2026-10-30",
-    "days_since_contact": 24,
+    "days_since_contact": 31,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5667579041"
    },
    {
@@ -2222,9 +2077,9 @@
     ],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
+    "days_mqa": 271,
     "last_contacted": "2026-11-18",
-    "days_since_contact": 5,
+    "days_since_contact": 12,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1019427314"
    },
    {
@@ -2238,9 +2093,9 @@
     ],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
+    "days_mqa": 271,
     "last_contacted": "2026-08-26",
-    "days_since_contact": 89,
+    "days_since_contact": 96,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3007829880"
    },
    {
@@ -2252,9 +2107,9 @@
     "signals": [],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
+    "days_mqa": 271,
     "last_contacted": "2026-08-31",
-    "days_since_contact": 84,
+    "days_since_contact": 91,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4511862017"
    },
    {
@@ -2268,9 +2123,9 @@
     ],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
+    "days_mqa": 271,
     "last_contacted": "2026-11-17",
-    "days_since_contact": 6,
+    "days_since_contact": 13,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5175351976"
    },
    {
@@ -2285,9 +2140,9 @@
     ],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
-    "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_mqa": 271,
+    "last_contacted": "2026-11-24",
+    "days_since_contact": 6,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5868535411"
    },
    {
@@ -2301,9 +2156,9 @@
     ],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
+    "days_mqa": 271,
     "last_contacted": "2026-09-25",
-    "days_since_contact": 59,
+    "days_since_contact": 66,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8457899020"
    },
    {
@@ -2318,9 +2173,9 @@
     ],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
+    "days_mqa": 271,
     "last_contacted": "2025-09-05",
-    "days_since_contact": 444,
+    "days_since_contact": 451,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8975961624"
    },
    {
@@ -2334,9 +2189,9 @@
     ],
     "recent_mqa_date": "2026-03-04",
     "first_mqa_date": "2026-03-04",
-    "days_mqa": 264,
-    "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_mqa": 271,
+    "last_contacted": "2026-11-24",
+    "days_since_contact": 6,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/40788701796"
    },
    {
@@ -2350,9 +2205,9 @@
     ],
     "recent_mqa_date": "2026-03-06",
     "first_mqa_date": "2026-03-06",
-    "days_mqa": 262,
+    "days_mqa": 269,
     "last_contacted": "2026-11-19",
-    "days_since_contact": 4,
+    "days_since_contact": 11,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/44444375560"
    },
    {
@@ -2366,9 +2221,9 @@
     ],
     "recent_mqa_date": "2026-03-10",
     "first_mqa_date": "2026-03-10",
-    "days_mqa": 258,
+    "days_mqa": 265,
     "last_contacted": "2024-01-10",
-    "days_since_contact": 1048,
+    "days_since_contact": 1055,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976241038"
    },
    {
@@ -2382,9 +2237,9 @@
     ],
     "recent_mqa_date": "2026-03-14",
     "first_mqa_date": "2026-03-14",
-    "days_mqa": 254,
-    "last_contacted": "2026-11-18",
-    "days_since_contact": 5,
+    "days_mqa": 261,
+    "last_contacted": "2026-11-24",
+    "days_since_contact": 6,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/61097639337"
    },
    {
@@ -2396,9 +2251,9 @@
     "signals": [],
     "recent_mqa_date": "2026-03-19",
     "first_mqa_date": "2026-03-19",
-    "days_mqa": 249,
+    "days_mqa": 256,
     "last_contacted": "2026-10-06",
-    "days_since_contact": 48,
+    "days_since_contact": 55,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8975995146"
    },
    {
@@ -2412,9 +2267,9 @@
     ],
     "recent_mqa_date": "2026-03-31",
     "first_mqa_date": "2026-03-31",
-    "days_mqa": 237,
+    "days_mqa": 244,
     "last_contacted": "2026-09-30",
-    "days_since_contact": 54,
+    "days_since_contact": 61,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3306720912",
     "starbridge": {
      "warm": [],
@@ -2432,7 +2287,7 @@
        "product": "ij",
        "due": "2026-12-10",
        "title": "Schenectady City School District K-5 Social Studies Curriculum RFP",
-       "summary": "The Schenectady City School District is soliciting proposals from qualified providers to deliver K-5 Social Studies Curriculum Products and Services. The contract period is July 1, 2027, through June 30, 2028. Proposals may be submitted electronically or physically by December 10, 2026, at 10:00 AM EST.",
+       "summary": "Schenectady City School District soliciting K-5 Social Studies Curriculum Products and Services, contract period July 2027-June 2028.",
        "url": "https://www.bidnetdirect.com/new-york/solicitations/open-bids/K-5-Social-Studies-Curriculum-RFP/0000441996?purchasingGroupId=8411151&origin=2"
       }
      ]
@@ -2450,9 +2305,9 @@
     ],
     "recent_mqa_date": "2026-04-01",
     "first_mqa_date": "2026-04-01",
-    "days_mqa": 236,
+    "days_mqa": 243,
     "last_contacted": "2026-10-29",
-    "days_since_contact": 25,
+    "days_since_contact": 32,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1000850779"
    },
    {
@@ -2466,9 +2321,9 @@
     ],
     "recent_mqa_date": "2026-04-01",
     "first_mqa_date": "2026-04-01",
-    "days_mqa": 236,
+    "days_mqa": 243,
     "last_contacted": "2026-08-10",
-    "days_since_contact": 105,
+    "days_since_contact": 112,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976230166"
    },
    {
@@ -2482,9 +2337,9 @@
     ],
     "recent_mqa_date": "2026-04-08",
     "first_mqa_date": "2026-04-08",
-    "days_mqa": 229,
+    "days_mqa": 236,
     "last_contacted": "2026-10-29",
-    "days_since_contact": 25,
+    "days_since_contact": 32,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2548975319"
    },
    {
@@ -2498,9 +2353,9 @@
     ],
     "recent_mqa_date": "2026-04-08",
     "first_mqa_date": "2026-04-08",
-    "days_mqa": 229,
+    "days_mqa": 236,
     "last_contacted": "2026-09-28",
-    "days_since_contact": 56,
+    "days_since_contact": 63,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976025215"
    },
    {
@@ -2515,9 +2370,9 @@
     ],
     "recent_mqa_date": "2026-04-13",
     "first_mqa_date": "2026-04-13",
-    "days_mqa": 224,
+    "days_mqa": 231,
     "last_contacted": "2026-09-08",
-    "days_since_contact": 76,
+    "days_since_contact": 83,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3358988108"
    },
    {
@@ -2529,9 +2384,9 @@
     "signals": [],
     "recent_mqa_date": "2026-04-23",
     "first_mqa_date": "2026-04-23",
-    "days_mqa": 214,
+    "days_mqa": 221,
     "last_contacted": "2026-10-30",
-    "days_since_contact": 24,
+    "days_since_contact": 31,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976043054"
    },
    {
@@ -2546,9 +2401,9 @@
     ],
     "recent_mqa_date": "2026-04-29",
     "first_mqa_date": "2026-04-29",
-    "days_mqa": 208,
+    "days_mqa": 215,
     "last_contacted": "2026-10-28",
-    "days_since_contact": 26,
+    "days_since_contact": 33,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/46730942847"
    },
    {
@@ -2562,9 +2417,9 @@
     ],
     "recent_mqa_date": "2026-04-30",
     "first_mqa_date": "2026-04-30",
-    "days_mqa": 207,
+    "days_mqa": 214,
     "last_contacted": "2026-11-21",
-    "days_since_contact": 2,
+    "days_since_contact": 9,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/2690412663"
    },
    {
@@ -2578,9 +2433,9 @@
     ],
     "recent_mqa_date": "2026-04-30",
     "first_mqa_date": "2026-04-30",
-    "days_mqa": 207,
+    "days_mqa": 214,
     "last_contacted": "2026-10-29",
-    "days_since_contact": 25,
+    "days_since_contact": 32,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/42249813600"
    },
    {
@@ -2595,9 +2450,9 @@
     ],
     "recent_mqa_date": "2026-05-06",
     "first_mqa_date": "2026-05-06",
-    "days_mqa": 201,
+    "days_mqa": 208,
     "last_contacted": "2026-10-06",
-    "days_since_contact": 48,
+    "days_since_contact": 55,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8162359634"
    },
    {
@@ -2612,9 +2467,9 @@
     ],
     "recent_mqa_date": "2026-05-06",
     "first_mqa_date": "2026-05-06",
-    "days_mqa": 201,
+    "days_mqa": 208,
     "last_contacted": "2026-07-10",
-    "days_since_contact": 136,
+    "days_since_contact": 143,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/60530291846"
    },
    {
@@ -2628,9 +2483,9 @@
     ],
     "recent_mqa_date": "2026-05-12",
     "first_mqa_date": "2026-05-12",
-    "days_mqa": 195,
+    "days_mqa": 202,
     "last_contacted": "2026-05-29",
-    "days_since_contact": 178,
+    "days_since_contact": 185,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4994703998"
    },
    {
@@ -2642,9 +2497,9 @@
     "signals": [],
     "recent_mqa_date": "2026-05-12",
     "first_mqa_date": "2026-05-12",
-    "days_mqa": 195,
+    "days_mqa": 202,
     "last_contacted": "2026-11-20",
-    "days_since_contact": 3,
+    "days_since_contact": 10,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246875001"
    },
    {
@@ -2659,9 +2514,9 @@
     ],
     "recent_mqa_date": "2026-05-21",
     "first_mqa_date": "2026-05-21",
-    "days_mqa": 186,
+    "days_mqa": 193,
     "last_contacted": "2026-10-19",
-    "days_since_contact": 35,
+    "days_since_contact": 42,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/52817606156"
    },
    {
@@ -2673,9 +2528,9 @@
     "signals": [],
     "recent_mqa_date": "2026-05-28",
     "first_mqa_date": "2026-05-28",
-    "days_mqa": 179,
+    "days_mqa": 186,
     "last_contacted": "2026-11-09",
-    "days_since_contact": 14,
+    "days_since_contact": 21,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5898025504"
    },
    {
@@ -2689,9 +2544,9 @@
     ],
     "recent_mqa_date": "2026-05-29",
     "first_mqa_date": "2026-05-29",
-    "days_mqa": 178,
+    "days_mqa": 185,
     "last_contacted": "2026-11-10",
-    "days_since_contact": 13,
+    "days_since_contact": 20,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1084227890"
    },
    {
@@ -2706,9 +2561,9 @@
     ],
     "recent_mqa_date": "2026-06-02",
     "first_mqa_date": "2026-06-02",
-    "days_mqa": 174,
+    "days_mqa": 181,
     "last_contacted": "2026-11-04",
-    "days_since_contact": 19,
+    "days_since_contact": 26,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5135111155"
    },
    {
@@ -2722,9 +2577,9 @@
     ],
     "recent_mqa_date": "2026-06-02",
     "first_mqa_date": "2026-06-02",
-    "days_mqa": 174,
+    "days_mqa": 181,
     "last_contacted": "2026-10-07",
-    "days_since_contact": 47,
+    "days_since_contact": 54,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976321034"
    },
    {
@@ -2739,10 +2594,75 @@
     ],
     "recent_mqa_date": "2026-06-23",
     "first_mqa_date": "2026-06-23",
-    "days_mqa": 153,
+    "days_mqa": 160,
     "last_contacted": "2026-10-27",
-    "days_since_contact": 27,
+    "days_since_contact": 34,
     "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976084363"
+   },
+   {
+    "id": "8976084771",
+    "name": "Olympia School District",
+    "segment": "Medium",
+    "state": "WA",
+    "owner": "Gianna Miller",
+    "signals": [
+     "2+ DL form fills",
+     "Upcoming Adoption"
+    ],
+    "recent_mqa_date": "2026-07-29",
+    "first_mqa_date": "2026-07-29",
+    "days_mqa": 124,
+    "last_contacted": "2026-11-19",
+    "days_since_contact": 11,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976084771"
+   },
+   {
+    "id": "36417239419",
+    "name": "School District U-46",
+    "segment": "Enterprise",
+    "state": "IL",
+    "owner": "Jason Long",
+    "signals": [
+     "Clicked email / 5+ clicks",
+     "High Intent DL"
+    ],
+    "recent_mqa_date": "2026-07-29",
+    "first_mqa_date": "2026-07-29",
+    "days_mqa": 124,
+    "last_contacted": "2026-11-16",
+    "days_since_contact": 14,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/36417239419"
+   },
+   {
+    "id": "8976260676",
+    "name": "Woodford County Schools",
+    "segment": "Medium",
+    "state": "KY",
+    "owner": "Gianna Miller",
+    "signals": [],
+    "recent_mqa_date": "2026-07-31",
+    "first_mqa_date": "2026-07-31",
+    "days_mqa": 122,
+    "last_contacted": "2026-05-13",
+    "days_since_contact": 201,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976260676"
+   },
+   {
+    "id": "8976313860",
+    "name": "Aptakisic-tripp School District 102",
+    "segment": "Medium",
+    "state": "IL",
+    "owner": "Anne Matz",
+    "signals": [
+     "2+ Leads Created Last 90 days",
+     "Upcoming Adoption"
+    ],
+    "recent_mqa_date": "2026-07-31",
+    "first_mqa_date": "2026-07-31",
+    "days_mqa": 122,
+    "last_contacted": "2026-10-28",
+    "days_since_contact": 33,
+    "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976313860"
    }
   ]
  },
@@ -2756,7 +2676,7 @@
  },
  "decisions_snapshot": {
   "entries": 0,
-  "as_of": "2026-11-23"
+  "as_of": "2026-11-30"
  },
  "unknown_owner_ids": []
 }
