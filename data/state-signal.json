@@ -1,12 +1,12 @@
 {
   "skill": "state-signal",
   "title": "State Signal (MQA)",
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "universe": "Companies at MQA or Engaged stage (mqa_lifecycle_stage) · Source: HubSpot",
   "actionability_rule": "actionable = no logged call/email/meeting (notes_last_contacted) in the last 60 days, or never contacted.",
   "cadence": "Weekly · Mondays (HubSpot numbers + Warm Signals via SIGNALS_ROUTINE.md PHASE A, Mondays 8am ET); policy research + Starbridge RFP refresh on request or ~monthly (state-signal-refresh skill)",
   "data_flags": [
-    "286 of 1919 MQA/Engaged companies (15%) have no state_st value set — shown as 'Unassigned', excluded from ranking.",
+    "292 of 1930 MQA/Engaged companies (15%) have no state_st value set — shown as 'Unassigned', excluded from ranking.",
     "Product tag is a STATE POLICY / PROCUREMENT signal (which inquirED product that state's real legislation, adoption cycle, or open RFP relates to) — NOT yet which product a specific warm HubSpot account is interested in. Asked Tim (RevOps) for a company-level `primary_product_signal` rollup on 2026-09-16 — pending.",
     "All 50 states + DC now have real, WebSearch-verified policy research (2 rounds: 10 top-actionable states + a full 40-state sweep of the rest). Every claim has a real, checkable source URL — none fabricated. A handful of states (e.g. WY, VT on some dimensions) came back with an honest 'no verifiable signal found' rather than a stretched claim.",
     "Starbridge (inquirED's buyer-intelligence tool) is now wired in: `starbridge_open_rfps` per watch state, and `top` RFP detail, come from live Starbridge Bridges (ELA RFPs, GF8 RFPs, IJ RFPs — 622 total rows scanned, 51 currently open/New or Saved). This is a real, concrete procurement signal, distinct from and stronger than state legislative policy alone.",
@@ -15,13 +15,14 @@
     "Warm Signals refresh (2026-11-09): SKIPPED this run — Starbridge requires an OAuth authorization this unattended session could not start. warm_signals_by_state, warm_signals_90d_total (32), warm_signals_audit, and each account's warm_signal field are left at last week's values. Needs a session with Starbridge authorized to retry.",
     "Warm Signals refresh (2026-11-11): live-pulled via listBridgeRows from the 3 [MASTER] Warm Signals bridges (GFE/IJ/Inkwell), scoped by Status (New/Saved) and the 90-day cutoff (>= 2026-08-13) applied via a triggeredAt server-side filter (the op:added_date filter remains broken, confirmed again this run) -- 2942 rows scanned in that window (818 GFE, 668 IJ, 1456 Inkwell), of which 33 clear the Meeting_Score >= 10 quality bar (10 GFE, 8 IJ, 15 Inkwell). The 90-day window is a display-scope decision for the warm_signals_90d_total KPI only -- the per-account match (HubSpot starbridge_id = Starbridge buyerId) is NOT time-boxed and covers full bridge history; of the 100 starbridge_ids resolved across this run's 10 top_states (72 of 100 drilled-down accounts had a starbridge_id set), only 1 (Byram Hills High School / NY) currently clears the score>=10 bar, same as the last completed run (2026-10-26).",
     "Warm Signals refresh (2026-11-16): live-pulled via listBridgeRows from the 3 [MASTER] Warm Signals bridges (GFE/IJ/Inkwell), scoped by Status (New/Saved) and the 90-day cutoff (>= 2026-08-18) applied via a triggeredAt server-side filter (the op:added_date filter was not retried this run; triggeredAt worked) -- 2956 rows scanned in that window (779 GFE, 682 IJ, 1495 Inkwell), of which 35 clear the Meeting_Score >= 10 quality bar (9 GFE, 9 IJ, 17 Inkwell). The 90-day window is a display-scope decision for the warm_signals_90d_total KPI only -- the per-account match (HubSpot starbridge_id = Starbridge buyerId) is NOT time-boxed and covers full bridge history; of the 100 starbridge_ids resolved across this run's 10 top_states (71 of 100 drilled-down accounts had a starbridge_id set), only 1 (Byram Hills High School / NY) currently clears the score>=10 bar, same as the last several completed runs.",
-    "Warm Signals refresh (2026-11-23): live-pulled via listBridgeRows from the 3 [MASTER] Warm Signals bridges (GFE/IJ/Inkwell), scoped by Status (New/Saved) and the 90-day cutoff (>= 2026-08-25) applied via a triggeredAt server-side filter (the op:added_date filter was not retried this run; triggeredAt worked) -- 3285 rows scanned in that window (860 GFE, 773 IJ, 1652 Inkwell), of which 45 clear the Meeting_Score >= 10 quality bar (10 GFE, 12 IJ, 23 Inkwell). The 90-day window is a display-scope decision for the warm_signals_90d_total KPI only -- the per-account match (HubSpot starbridge_id = Starbridge buyerId) is NOT time-boxed and covers full bridge history; of the 100 starbridge_ids resolved across this run's 10 top_states (71 of 100 drilled-down accounts had a starbridge_id set), only 1 (Byram Hills High School / NY) currently clears the score>=10 bar, same as the last several completed runs."
+    "Warm Signals refresh (2026-11-23): live-pulled via listBridgeRows from the 3 [MASTER] Warm Signals bridges (GFE/IJ/Inkwell), scoped by Status (New/Saved) and the 90-day cutoff (>= 2026-08-25) applied via a triggeredAt server-side filter (the op:added_date filter was not retried this run; triggeredAt worked) -- 3285 rows scanned in that window (860 GFE, 773 IJ, 1652 Inkwell), of which 45 clear the Meeting_Score >= 10 quality bar (10 GFE, 12 IJ, 23 Inkwell). The 90-day window is a display-scope decision for the warm_signals_90d_total KPI only -- the per-account match (HubSpot starbridge_id = Starbridge buyerId) is NOT time-boxed and covers full bridge history; of the 100 starbridge_ids resolved across this run's 10 top_states (71 of 100 drilled-down accounts had a starbridge_id set), only 1 (Byram Hills High School / NY) currently clears the score>=10 bar, same as the last several completed runs.",
+    "Warm Signals refresh (2026-11-30): live-pulled via listBridgeRows from the 3 [MASTER] Warm Signals bridges (GFE/IJ/Inkwell), scoped by Status (New/Saved) and the 90-day cutoff (>= 2026-09-01) applied via a triggeredAt server-side filter (the op:added_date filter was not retried this run; triggeredAt worked) -- 3385 rows scanned in that window (799 GFE, 818 IJ, 1768 Inkwell), of which 53 clear the Meeting_Score >= 10 quality bar (11 GFE, 12 IJ, 30 Inkwell). The 90-day window is a display-scope decision for the warm_signals_90d_total KPI only -- the per-account match (HubSpot starbridge_id = Starbridge buyerId) is NOT time-boxed and covers full bridge history; of the 100 starbridge_ids resolved across this run's 10 top_states (72 of 100 drilled-down accounts had a starbridge_id set), only 1 (Byram Hills High School / NY) currently clears the score>=10 bar, same as the last several completed runs."
   ],
   "national_totals": {
-    "qualified": 1919,
-    "actionable": 1301,
-    "unassigned_qualified": 286,
-    "unassigned_actionable": 273,
+    "qualified": 1930,
+    "actionable": 1349,
+    "unassigned_qualified": 292,
+    "unassigned_actionable": 279,
     "states_with_signal": 54,
     "watch_states": 41
   },
@@ -3057,31 +3058,306 @@
           "actionable": 0
         }
       ]
+    },
+    {
+      "period": "2026-11-30",
+      "states": [
+        {
+          "state": "AK",
+          "qualified": 6,
+          "actionable": 6
+        },
+        {
+          "state": "AL",
+          "qualified": 10,
+          "actionable": 8
+        },
+        {
+          "state": "AR",
+          "qualified": 8,
+          "actionable": 6
+        },
+        {
+          "state": "AS",
+          "qualified": 1,
+          "actionable": 0
+        },
+        {
+          "state": "AZ",
+          "qualified": 39,
+          "actionable": 28
+        },
+        {
+          "state": "CA",
+          "qualified": 121,
+          "actionable": 89
+        },
+        {
+          "state": "CO",
+          "qualified": 27,
+          "actionable": 21
+        },
+        {
+          "state": "CT",
+          "qualified": 40,
+          "actionable": 29
+        },
+        {
+          "state": "DC",
+          "qualified": 5,
+          "actionable": 4
+        },
+        {
+          "state": "DE",
+          "qualified": 4,
+          "actionable": 4
+        },
+        {
+          "state": "FL",
+          "qualified": 23,
+          "actionable": 17
+        },
+        {
+          "state": "GA",
+          "qualified": 24,
+          "actionable": 13
+        },
+        {
+          "state": "HI",
+          "qualified": 10,
+          "actionable": 6
+        },
+        {
+          "state": "IA",
+          "qualified": 47,
+          "actionable": 37
+        },
+        {
+          "state": "ID",
+          "qualified": 8,
+          "actionable": 4
+        },
+        {
+          "state": "IL",
+          "qualified": 133,
+          "actionable": 98
+        },
+        {
+          "state": "IN",
+          "qualified": 12,
+          "actionable": 8
+        },
+        {
+          "state": "International",
+          "qualified": 18,
+          "actionable": 15
+        },
+        {
+          "state": "KS",
+          "qualified": 31,
+          "actionable": 27
+        },
+        {
+          "state": "KY",
+          "qualified": 54,
+          "actionable": 49
+        },
+        {
+          "state": "LA",
+          "qualified": 9,
+          "actionable": 7
+        },
+        {
+          "state": "MA",
+          "qualified": 71,
+          "actionable": 38
+        },
+        {
+          "state": "MD",
+          "qualified": 21,
+          "actionable": 12
+        },
+        {
+          "state": "ME",
+          "qualified": 19,
+          "actionable": 11
+        },
+        {
+          "state": "MI",
+          "qualified": 60,
+          "actionable": 24
+        },
+        {
+          "state": "MN",
+          "qualified": 60,
+          "actionable": 40
+        },
+        {
+          "state": "MO",
+          "qualified": 27,
+          "actionable": 24
+        },
+        {
+          "state": "MS",
+          "qualified": 3,
+          "actionable": 2
+        },
+        {
+          "state": "MT",
+          "qualified": 6,
+          "actionable": 6
+        },
+        {
+          "state": "NC",
+          "qualified": 28,
+          "actionable": 16
+        },
+        {
+          "state": "ND",
+          "qualified": 5,
+          "actionable": 3
+        },
+        {
+          "state": "NE",
+          "qualified": 11,
+          "actionable": 8
+        },
+        {
+          "state": "NH",
+          "qualified": 12,
+          "actionable": 11
+        },
+        {
+          "state": "NJ",
+          "qualified": 129,
+          "actionable": 43
+        },
+        {
+          "state": "NM",
+          "qualified": 3,
+          "actionable": 3
+        },
+        {
+          "state": "NV",
+          "qualified": 12,
+          "actionable": 9
+        },
+        {
+          "state": "NY",
+          "qualified": 121,
+          "actionable": 82
+        },
+        {
+          "state": "OH",
+          "qualified": 37,
+          "actionable": 27
+        },
+        {
+          "state": "OK",
+          "qualified": 14,
+          "actionable": 12
+        },
+        {
+          "state": "OR",
+          "qualified": 47,
+          "actionable": 25
+        },
+        {
+          "state": "PA",
+          "qualified": 64,
+          "actionable": 42
+        },
+        {
+          "state": "RI",
+          "qualified": 5,
+          "actionable": 5
+        },
+        {
+          "state": "SC",
+          "qualified": 14,
+          "actionable": 10
+        },
+        {
+          "state": "SD",
+          "qualified": 4,
+          "actionable": 3
+        },
+        {
+          "state": "TN",
+          "qualified": 18,
+          "actionable": 15
+        },
+        {
+          "state": "TX",
+          "qualified": 50,
+          "actionable": 30
+        },
+        {
+          "state": "UT",
+          "qualified": 8,
+          "actionable": 4
+        },
+        {
+          "state": "Unassigned",
+          "qualified": 292,
+          "actionable": 279
+        },
+        {
+          "state": "VA",
+          "qualified": 28,
+          "actionable": 17
+        },
+        {
+          "state": "VT",
+          "qualified": 6,
+          "actionable": 5
+        },
+        {
+          "state": "WA",
+          "qualified": 52,
+          "actionable": 21
+        },
+        {
+          "state": "WI",
+          "qualified": 67,
+          "actionable": 44
+        },
+        {
+          "state": "WV",
+          "qualified": 4,
+          "actionable": 2
+        },
+        {
+          "state": "WY",
+          "qualified": 2,
+          "actionable": 0
+        }
+      ]
     }
   ],
   "top_states": [
     {
       "state": "IL",
-      "qualified": 134,
-      "actionable": 97,
+      "qualified": 133,
+      "actionable": 98,
       "rank": 1
     },
     {
       "state": "CA",
-      "qualified": 120,
-      "actionable": 86,
+      "qualified": 121,
+      "actionable": 89,
       "rank": 2
     },
     {
       "state": "NY",
-      "qualified": 119,
-      "actionable": 75,
+      "qualified": 121,
+      "actionable": 82,
       "rank": 3
     },
     {
       "state": "KY",
-      "qualified": 53,
-      "actionable": 48,
+      "qualified": 54,
+      "actionable": 49,
       "rank": 4
     },
     {
@@ -3093,31 +3369,31 @@
     {
       "state": "NJ",
       "qualified": 129,
-      "actionable": 40,
+      "actionable": 43,
       "rank": 6
     },
     {
       "state": "PA",
       "qualified": 64,
-      "actionable": 40,
+      "actionable": 42,
       "rank": 7
+    },
+    {
+      "state": "MN",
+      "qualified": 60,
+      "actionable": 40,
+      "rank": 8
+    },
+    {
+      "state": "MA",
+      "qualified": 71,
+      "actionable": 38,
+      "rank": 9
     },
     {
       "state": "IA",
       "qualified": 47,
       "actionable": 37,
-      "rank": 8
-    },
-    {
-      "state": "MA",
-      "qualified": 68,
-      "actionable": 36,
-      "rank": 9
-    },
-    {
-      "state": "MN",
-      "qualified": 60,
-      "actionable": 36,
       "rank": 10
     }
   ],
@@ -3184,15 +3460,39 @@
       "qualified": 39,
       "actionable": 27,
       "starbridge_open_rfps": 1,
-      "priority_score": 50,
-      "priority_tier": "watch",
+      "priority_score": 56,
+      "priority_tier": "act_now",
       "priority_breakdown": {
         "open_rfp": 0,
-        "warm_signal": 18,
+        "warm_signal": 24,
         "policy_recency": 12,
         "hubspot_footprint": 20
       },
       "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "GA",
+      "product": "inkwell",
+      "since": "2023-03",
+      "headline": "Georgia's Early Literacy Act (HB 538, 2023) requires every K-3 classroom to use only State-Board-approved, science-of-reading-aligned materials by July 1, 2027; K-3 teacher training required by August 2025.",
+      "sources": [
+        {
+          "title": "Georgia Early Literacy Changes: What Districts Need to Know",
+          "url": "https://progresslearning.com/news-blog/georgia-early-literacy-changes/"
+        }
+      ],
+      "qualified": 24,
+      "actionable": 13,
+      "starbridge_open_rfps": 1,
+      "priority_score": 55,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_rfp": 18,
+        "warm_signal": 18,
+        "policy_recency": 4,
+        "hubspot_footprint": 15
+      },
+      "starbridge_open_rfps_product": 1
     },
     {
       "state": "WA",
@@ -3339,30 +3639,6 @@
       ],
       "qualified": 23,
       "actionable": 16,
-      "starbridge_open_rfps": 1,
-      "priority_score": 37,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 15
-      },
-      "starbridge_open_rfps_product": 1
-    },
-    {
-      "state": "GA",
-      "product": "inkwell",
-      "since": "2023-03",
-      "headline": "Georgia's Early Literacy Act (HB 538, 2023) requires every K-3 classroom to use only State-Board-approved, science-of-reading-aligned materials by July 1, 2027; K-3 teacher training required by August 2025.",
-      "sources": [
-        {
-          "title": "Georgia Early Literacy Changes: What Districts Need to Know",
-          "url": "https://progresslearning.com/news-blog/georgia-early-literacy-changes/"
-        }
-      ],
-      "qualified": 24,
-      "actionable": 13,
       "starbridge_open_rfps": 1,
       "priority_score": 37,
       "priority_tier": "watch",
@@ -4198,7 +4474,7 @@
         "name": "Riverton Community Unit School District 14",
         "segment": "Small District",
         "stage": "MQA",
-        "signal": "Upcoming Adoption",
+        "signal": null,
         "owner": "LJ Grab",
         "last_contacted": "2026-08-27",
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976007325"
@@ -4228,7 +4504,7 @@
         "name": "Athens Senior High School",
         "segment": "Small District",
         "stage": "MQA",
-        "signal": "Upcoming Adoption",
+        "signal": null,
         "owner": "LJ Grab",
         "last_contacted": "2026-04-14",
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246857165"
@@ -4240,7 +4516,7 @@
         "name": "MAS Sacramento",
         "segment": "Single Site",
         "stage": "MQA",
-        "signal": "Marked \"Yes, Reviewing\";Upcoming Adoption",
+        "signal": "Upcoming Adoption",
         "owner": "LJ Grab",
         "last_contacted": "2026-08-14",
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/57099197860"
@@ -4277,7 +4553,7 @@
       },
       {
         "id": 55218375690,
-        "name": "55218375690",
+        "name": "Roavc.com",
         "segment": "Single Site",
         "stage": "MQA",
         "signal": "High Intent DL",
@@ -4300,7 +4576,7 @@
         "name": "Cabrillo Point Academy District",
         "segment": "Medium District",
         "stage": "Engaged",
-        "signal": "Marked \"Yes, Reviewing\";Upcoming Adoption",
+        "signal": "Upcoming Adoption",
         "owner": "Gianna Miller",
         "last_contacted": "2026-08-27",
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/27071493636"
@@ -4368,6 +4644,16 @@
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4996659579"
       },
       {
+        "id": 3306720912,
+        "name": "Schenectady City School District",
+        "segment": "Medium District",
+        "stage": "MQA",
+        "signal": "High Intent DL",
+        "owner": "Anne Matz",
+        "last_contacted": "2026-09-30",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/3306720912"
+      },
+      {
         "id": 5173275713,
         "name": "Byram Hills High School",
         "segment": "Single Site",
@@ -4387,7 +4673,7 @@
       {
         "id": 30357262519,
         "name": "Uncommon Schools",
-        "segment": "Other",
+        "segment": "Medium District",
         "stage": "MQA",
         "signal": "Upcoming Adoption",
         "owner": "LJ Grab",
@@ -4433,16 +4719,6 @@
         "owner": "LJ Grab",
         "last_contacted": "2026-02-23",
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/16948034970"
-      },
-      {
-        "id": 1743400290,
-        "name": "Solvay Union Free School District",
-        "segment": "Small District",
-        "stage": "Engaged",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2025-08-14",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1743400290"
       }
     ],
     "KY": [
@@ -4711,6 +4987,16 @@
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976308801"
       },
       {
+        "id": 4996475584,
+        "name": "Northern Highlands Regional",
+        "segment": "Medium District",
+        "stage": "Engaged",
+        "signal": "High Intent DL",
+        "owner": "Anne Matz",
+        "last_contacted": "2026-09-25",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4996475584"
+      },
+      {
         "id": 4996573882,
         "name": "Rumson-fair Haven Regional High School",
         "segment": "Medium District",
@@ -4739,16 +5025,6 @@
         "owner": "LJ Grab",
         "last_contacted": "2026-03-25",
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976771446"
-      },
-      {
-        "id": 18896512053,
-        "name": "Yavneh Academy",
-        "segment": "Single Site",
-        "stage": "Engaged",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2024-03-11",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/18896512053"
       }
     ],
     "PA": [
@@ -4813,6 +5089,16 @@
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4355185179"
       },
       {
+        "id": 8341655476,
+        "name": "Urban Pathways Charter School",
+        "segment": "Single Site",
+        "stage": "Engaged",
+        "signal": null,
+        "owner": "LJ Grab",
+        "last_contacted": "2026-09-25",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8341655476"
+      },
+      {
         "id": 8341692052,
         "name": "Bear Creek Community School",
         "segment": "Single Site",
@@ -4841,118 +5127,108 @@
         "owner": "LJ Grab",
         "last_contacted": "2026-04-08",
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8975961197"
-      },
-      {
-        "id": 8976232024,
-        "name": "Bear Creek Community Charter School (District)",
-        "segment": "Small District",
-        "stage": "Engaged",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2025-08-28",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976232024"
       }
     ],
-    "IA": [
+    "MN": [
       {
-        "id": 8976317595,
-        "name": "West Burlington Independent School District",
-        "segment": "Small District",
-        "stage": "MQA",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-03-02",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976317595"
-      },
-      {
-        "id": 1088593052,
-        "name": "Svjags.org",
-        "segment": "Other",
-        "stage": "MQA",
-        "signal": "2+ Leads Created Last 90 days;Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2022-03-10",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1088593052"
-      },
-      {
-        "id": 5246928840,
-        "name": "Postville Community School District Veba Trust",
-        "segment": "Small District",
-        "stage": "MQA",
-        "signal": "Marked \"Yes, Reviewing\";Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-08-12",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246928840"
-      },
-      {
-        "id": 5246869615,
-        "name": "Centralsprings",
-        "segment": "Small District",
-        "stage": "Engaged",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-03-02",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246869615"
-      },
-      {
-        "id": 5246858088,
-        "name": "Bettendorf Community School District",
+        "id": 8976058552,
+        "name": "Forest Lake Public School District",
         "segment": "Medium District",
-        "stage": "Engaged",
+        "stage": "MQA",
+        "signal": "High Intent DL;Marked \"Yes, Reviewing\"",
+        "owner": "Gianna Miller",
+        "last_contacted": "2026-09-25",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976058552"
+      },
+      {
+        "id": 54308489996,
+        "name": "Smith Jewish Academy",
+        "segment": "Single Site",
+        "stage": "MQA",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-05-18",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/54308489996"
+      },
+      {
+        "id": 53113498746,
+        "name": "St. Anne's School",
+        "segment": "Single Site",
+        "stage": "MQA",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-04-20",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/53113498746"
+      },
+      {
+        "id": 8457899020,
+        "name": "Stillwater Area Public Schools",
+        "segment": "Medium District",
+        "stage": "MQA",
+        "signal": "High Intent DL",
+        "owner": "Gianna Miller",
+        "last_contacted": "2026-09-25",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8457899020"
+      },
+      {
+        "id": 8975961624,
+        "name": "Big Lake Public School District",
+        "segment": "Medium District",
+        "stage": "MQA",
+        "signal": "High Intent DL;Upcoming Adoption",
+        "owner": "Gianna Miller",
+        "last_contacted": "2025-09-05",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8975961624"
+      },
+      {
+        "id": 8977052672,
+        "name": "Groveland Elementary School",
+        "segment": "Single Site",
+        "stage": "MQA",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-02-09",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8977052672"
+      },
+      {
+        "id": 40865257367,
+        "name": "New Prague Area Schools",
+        "segment": "Medium District",
+        "stage": "MQA",
+        "signal": "High Intent DL;Upcoming Adoption",
+        "owner": "Gianna Miller",
+        "last_contacted": "2026-09-08",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/40865257367"
+      },
+      {
+        "id": 33131390873,
+        "name": "St. Michael-albertville School District",
+        "segment": "Medium District",
+        "stage": "MQA",
         "signal": "Upcoming Adoption",
         "owner": "Gianna Miller",
-        "last_contacted": "2026-07-23",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246858088"
+        "last_contacted": "2026-03-20",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/33131390873"
       },
       {
-        "id": 8976277921,
-        "name": "Belmond-klemme Community School District",
+        "id": 8976242221,
+        "name": "Skyline Math And Science Academy (District)",
         "segment": "Small District",
-        "stage": "Engaged",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-08-12",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976277921"
-      },
-      {
-        "id": 5246858123,
-        "name": "Algona Community School District",
-        "segment": "Small District",
-        "stage": "MQA",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-08-25",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246858123"
-      },
-      {
-        "id": 7400258885,
-        "name": "Dordt University",
-        "segment": "Other",
         "stage": "Engaged",
         "signal": "Upcoming Adoption",
         "owner": "LJ Grab",
         "last_contacted": null,
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/7400258885"
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976242221"
       },
       {
-        "id": 5246858125,
-        "name": "English-valleys.k12.ia.us",
-        "segment": "Other",
-        "stage": "MQA",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-03-27",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246858125"
-      },
-      {
-        "id": 1133887821,
-        "name": "Mount Pleasant Community School District",
+        "id": 8976261523,
+        "name": "Albany Public School District",
         "segment": "Small District",
-        "stage": "MQA",
+        "stage": "Engaged",
         "signal": "Upcoming Adoption",
         "owner": "LJ Grab",
-        "last_contacted": "2026-08-24",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1133887821"
+        "last_contacted": "2025-04-23",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976261523"
       }
     ],
     "MA": [
@@ -5057,106 +5333,106 @@
         "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/4137408467"
       }
     ],
-    "MN": [
+    "IA": [
       {
-        "id": 54308489996,
-        "name": "Smith Jewish Academy",
-        "segment": "Single Site",
-        "stage": "MQA",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-05-18",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/54308489996"
-      },
-      {
-        "id": 53113498746,
-        "name": "St. Anne's School",
-        "segment": "Single Site",
-        "stage": "MQA",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-04-20",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/53113498746"
-      },
-      {
-        "id": 8975961624,
-        "name": "Big Lake Public School District",
-        "segment": "Medium District",
-        "stage": "MQA",
-        "signal": "High Intent DL;Upcoming Adoption",
-        "owner": "Gianna Miller",
-        "last_contacted": "2025-09-05",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8975961624"
-      },
-      {
-        "id": 8977052672,
-        "name": "Groveland Elementary School",
-        "segment": "Single Site",
-        "stage": "MQA",
-        "signal": "Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-02-09",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8977052672"
-      },
-      {
-        "id": 40865257367,
-        "name": "New Prague Area Schools",
-        "segment": "Medium District",
-        "stage": "MQA",
-        "signal": "High Intent DL;Upcoming Adoption",
-        "owner": "Gianna Miller",
-        "last_contacted": "2026-09-08",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/40865257367"
-      },
-      {
-        "id": 33131390873,
-        "name": "St. Michael-albertville School District",
-        "segment": "Medium District",
-        "stage": "MQA",
-        "signal": "Upcoming Adoption",
-        "owner": "Gianna Miller",
-        "last_contacted": "2026-03-20",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/33131390873"
-      },
-      {
-        "id": 8976242221,
-        "name": "Skyline Math And Science Academy (District)",
+        "id": 8976317595,
+        "name": "West Burlington Independent School District",
         "segment": "Small District",
+        "stage": "MQA",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-03-02",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976317595"
+      },
+      {
+        "id": 1088593052,
+        "name": "Svjags.org",
+        "segment": "Other",
+        "stage": "MQA",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2022-03-10",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1088593052"
+      },
+      {
+        "id": 5246928840,
+        "name": "Postville Community School District Veba Trust",
+        "segment": "Small District",
+        "stage": "MQA",
+        "signal": "Marked \"Yes, Reviewing\";Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-08-12",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246928840"
+      },
+      {
+        "id": 5246869615,
+        "name": "Centralsprings",
+        "segment": "Small District",
+        "stage": "Engaged",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-03-02",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246869615"
+      },
+      {
+        "id": 5246858088,
+        "name": "Bettendorf Community School District",
+        "segment": "Medium District",
+        "stage": "Engaged",
+        "signal": "Upcoming Adoption",
+        "owner": "Gianna Miller",
+        "last_contacted": "2026-07-23",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246858088"
+      },
+      {
+        "id": 8976277921,
+        "name": "Belmond-klemme Community School District",
+        "segment": "Small District",
+        "stage": "Engaged",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-08-12",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976277921"
+      },
+      {
+        "id": 5246858123,
+        "name": "Algona Community School District",
+        "segment": "Small District",
+        "stage": "MQA",
+        "signal": "Upcoming Adoption",
+        "owner": "LJ Grab",
+        "last_contacted": "2026-08-25",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246858123"
+      },
+      {
+        "id": 7400258885,
+        "name": "Dordt University",
+        "segment": "Other",
         "stage": "Engaged",
         "signal": "Upcoming Adoption",
         "owner": "LJ Grab",
         "last_contacted": null,
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976242221"
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/7400258885"
       },
       {
-        "id": 8976261523,
-        "name": "Albany Public School District",
-        "segment": "Small District",
-        "stage": "Engaged",
+        "id": 5246858125,
+        "name": "English-valleys.k12.ia.us",
+        "segment": "Other",
+        "stage": "MQA",
         "signal": "Upcoming Adoption",
         "owner": "LJ Grab",
-        "last_contacted": "2025-04-23",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976261523"
+        "last_contacted": "2026-03-27",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/5246858125"
       },
       {
-        "id": 8976265600,
-        "name": "Isle Public School District",
+        "id": 1133887821,
+        "name": "Mount Pleasant Community School District",
         "segment": "Small District",
-        "stage": "Engaged",
-        "signal": "High Intent DL;Upcoming Adoption",
-        "owner": "LJ Grab",
-        "last_contacted": "2026-06-12",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976265600"
-      },
-      {
-        "id": 8976273162,
-        "name": "Blooming Prairie Public School District",
-        "segment": "Small District",
-        "stage": "Engaged",
+        "stage": "MQA",
         "signal": "Upcoming Adoption",
         "owner": "LJ Grab",
-        "last_contacted": "2025-09-17",
-        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/8976273162"
+        "last_contacted": "2026-08-24",
+        "hs_url": "https://app.hubspot.com/contacts/4451852/record/0-2/1133887821"
       }
     ]
   },
@@ -6949,86 +7225,57 @@
     "For a cold-start watch-state with no existing footprint, plan for a longer ramp — there's no warm relationship to open the door."
   ],
   "warm_signals_by_state": {
-    "AZ": {
-      "count": 2,
+    "MA": {
+      "count": 8,
       "by_product": {
-        "gf8": 0,
-        "ij": 1,
-        "inkwell": 1
+        "gf8": 2,
+        "ij": 0,
+        "inkwell": 6
       },
       "top": [
         {
-          "buyer": "Blue Ridge Unified School District 32",
-          "meeting": "Blue Ridge USD 32 Social Studies Curriculum Committee",
-          "posted_date": "2026-11-17",
-          "product": "ij",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Tanque Verde Unified School District 13",
-          "meeting": "Tanque Verde Unified School District K-6 ELA Curriculum Adoption Timeline",
-          "posted_date": "2026-09-16",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
-        }
-      ]
-    },
-    "CA": {
-      "count": 3,
-      "by_product": {
-        "gf8": 1,
-        "ij": 2,
-        "inkwell": 0
-      },
-      "top": [
-        {
-          "buyer": "Moreno Valley Unified School District",
-          "meeting": "Moreno Valley Unified School District Elementary Social Studies Curriculum Adoption",
-          "posted_date": "2026-08-25",
-          "product": "ij",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Azusa Unified School District",
-          "meeting": "Azusa SD Plans $1.5M for Transitional Kindergarten Expansion & K–3 Alignment in 2026-2027 Plan",
-          "posted_date": "2026-06-23",
+          "buyer": "Holyoke Public School District",
+          "meeting": "Holyoke Public Schools: PreK Expansion And Early Literacy Priorities",
+          "posted_date": "2026-11-01",
           "product": "gf8",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
           "status": "New"
         },
         {
-          "buyer": "Glendale Unified School District",
-          "meeting": "Glendale Unified School District: K-8 Social Science Curriculum Adoption And Review",
-          "posted_date": "2026-06-23",
-          "product": "ij",
+          "buyer": "Brookline Public School District",
+          "meeting": "Brookline Public Schools: BEEP Early Literacy Curriculum Selection",
+          "posted_date": "2026-10-14",
+          "product": "gf8",
           "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
           "status": "New"
-        }
-      ]
-    },
-    "CO": {
-      "count": 1,
-      "by_product": {
-        "gf8": 0,
-        "ij": 1,
-        "inkwell": 0
-      },
-      "top": [
+        },
         {
-          "buyer": "Bennett School District 29-J",
-          "meeting": "Bennett School District 29J Begins K-12 Social Studies Adoption",
-          "posted_date": "2026-10-21",
-          "product": "ij",
+          "buyer": "Marlborough Public Schools",
+          "meeting": "Marlborough Public Schools: Early Literacy Foundations And Instructional Materials",
+          "posted_date": "2026-11-10",
+          "product": "inkwell",
           "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Haverhill Public Schools",
+          "meeting": "Haverhill Public Schools K–2 Foundational Reading Curriculum Review",
+          "posted_date": "2026-11-09",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Westwood Public School District",
+          "meeting": "Westwood Public School District Literacy Pilot And K-2 Social Studies Curriculum",
+          "posted_date": "2026-09-15",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
           "status": "New"
         }
       ]
@@ -7061,37 +7308,54 @@
         }
       ]
     },
-    "FL": {
-      "count": 1,
+    "NY": {
+      "count": 5,
       "by_product": {
-        "gf8": 0,
+        "gf8": 3,
         "ij": 0,
-        "inkwell": 1
+        "inkwell": 2
       },
       "top": [
         {
-          "buyer": "Columbia County School District",
-          "meeting": "Columbia County School District K-12 ELA Core Materials Adoption",
+          "buyer": "West Islip School District",
+          "meeting": "West Islip School District PreK Capacity Planning Ahead Of 2028-29 Mandate",
+          "posted_date": "2026-11-05",
+          "product": "gf8",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Byram Hills Central School District",
+          "meeting": "Byram Hills Central School District PreK Curriculum And Screening Evaluation",
           "posted_date": "2026-10-13",
+          "product": "gf8",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Byram Hills Central School District",
+          "meeting": "Byram Hills Central School District Plans Prekindergarten Launch for 2028",
+          "posted_date": "2026-09-15",
+          "product": "gf8",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Niagara-Wheatfield Central School District",
+          "meeting": "Niagara-Wheatfield K-2 ELA Science Of Reading Review",
+          "posted_date": "2026-11-18",
           "product": "inkwell",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
           "status": "New"
-        }
-      ]
-    },
-    "ID": {
-      "count": 1,
-      "by_product": {
-        "gf8": 0,
-        "ij": 0,
-        "inkwell": 1
-      },
-      "top": [
+        },
         {
-          "buyer": "Moscow School District 281",
-          "meeting": "Moscow School District 281 English Language Arts Curriculum Adoption",
-          "posted_date": "2026-11-18",
+          "buyer": "Port Washington Union Free School District",
+          "meeting": "Port Washington Union Free School District K-2 Literacy Program Pilot",
+          "posted_date": "2026-09-17",
           "product": "inkwell",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
@@ -7100,29 +7364,20 @@
       ]
     },
     "IL": {
-      "count": 5,
+      "count": 6,
       "by_product": {
         "gf8": 3,
         "ij": 1,
-        "inkwell": 1
+        "inkwell": 2
       },
       "top": [
         {
-          "buyer": "Community Consolidated School District 59",
-          "meeting": "Community Consolidated School District 59 K-5 ELA Curriculum Consolidation",
-          "posted_date": "2026-11-10",
-          "product": "inkwell",
+          "buyer": "Cary Community Consolidated School District 26",
+          "meeting": "Cary 26 Early Childhood Curriculum Review",
+          "posted_date": "2026-08-24",
+          "product": "gf8",
           "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Kinnikinnick Community Consolidated School District 131",
-          "meeting": "Kinnikinnick CCSD 131 Social Studies Curriculum Review",
-          "posted_date": "2026-10-27",
-          "product": "ij",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
           "status": "New"
         },
         {
@@ -7135,159 +7390,27 @@
           "status": "New"
         },
         {
-          "buyer": "Cary Community Consolidated School District 26",
-          "meeting": "Cary 26 Early Childhood Curriculum Review",
-          "posted_date": "2026-08-24",
+          "buyer": "Oak Park Elementary School District 97",
+          "meeting": "Oak Park SD 97 Early Childhood Curriculum Pilots & Core Instruction Updates at Board Meeting",
+          "posted_date": "2026-08-11",
           "product": "gf8",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
           "status": "New"
-        }
-      ]
-    },
-    "IN": {
-      "count": 1,
-      "by_product": {
-        "gf8": 0,
-        "ij": 1,
-        "inkwell": 0
-      },
-      "top": [
+        },
         {
-          "buyer": "Metropolitan School District of Wayne Township",
-          "meeting": "MSD of Wayne Township Plans Elementary Social Studies Adoption for 2027-2028",
-          "posted_date": "2026-08-24",
+          "buyer": "Kinnikinnick Community Consolidated School District 131",
+          "meeting": "Kinnikinnick CCSD 131 Social Studies Curriculum Review",
+          "posted_date": "2026-10-27",
           "product": "ij",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
           "status": "New"
-        }
-      ]
-    },
-    "MA": {
-      "count": 7,
-      "by_product": {
-        "gf8": 1,
-        "ij": 0,
-        "inkwell": 6
-      },
-      "top": [
-        {
-          "buyer": "Marlborough Public Schools",
-          "meeting": "Marlborough Public Schools: Early Literacy Foundations And Instructional Materials",
-          "posted_date": "2026-11-10",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
         },
         {
-          "buyer": "Haverhill Public Schools",
-          "meeting": "Haverhill Public Schools K–2 Foundational Reading Curriculum Review",
+          "buyer": "Homewood School District 153",
+          "meeting": "Homewood SD 153 K-2 Reading Language Arts Curriculum Update",
           "posted_date": "2026-11-09",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Hopkinton Public School District",
-          "meeting": "Hopkinton Public School District K-5 ELA Curriculum Pilot",
-          "posted_date": "2026-10-15",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Brookline Public School District",
-          "meeting": "Brookline Public Schools: BEEP Early Literacy Curriculum Selection",
-          "posted_date": "2026-10-14",
-          "product": "gf8",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
-          "status": "New"
-        }
-      ]
-    },
-    "MN": {
-      "count": 1,
-      "by_product": {
-        "gf8": 0,
-        "ij": 0,
-        "inkwell": 1
-      },
-      "top": [
-        {
-          "buyer": "Red Wing Public Schools",
-          "meeting": "Red Wing Public Schools K-5 Literacy Pilot And February Adoption Decision",
-          "posted_date": "2026-09-22",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
-        }
-      ]
-    },
-    "NC": {
-      "count": 2,
-      "by_product": {
-        "gf8": 0,
-        "ij": 0,
-        "inkwell": 2
-      },
-      "top": [
-        {
-          "buyer": "Edgecombe County Public School District",
-          "meeting": "Stocks Elementary New K-5 Reading Curriculum Adoption",
-          "posted_date": "2026-10-19",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Chapel Hill-Carrboro City School District",
-          "meeting": "Chapel Hill-Carrboro City Schools ELA Curriculum Adoption",
-          "posted_date": "2026-10-15",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "Saved"
-        }
-      ]
-    },
-    "NH": {
-      "count": 1,
-      "by_product": {
-        "gf8": 0,
-        "ij": 0,
-        "inkwell": 1
-      },
-      "top": [
-        {
-          "buyer": "Pelham School District",
-          "meeting": "Pelham School District Plans FY29 Elementary Reading Program Selection",
-          "posted_date": "2026-09-02",
-          "product": "inkwell",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
-          "status": "New"
-        }
-      ]
-    },
-    "NJ": {
-      "count": 1,
-      "by_product": {
-        "gf8": 0,
-        "ij": 0,
-        "inkwell": 1
-      },
-      "top": [
-        {
-          "buyer": "Plainfield Public School District",
-          "meeting": "Plainfield Public Schools ELA Curriculum Adoption Process",
-          "posted_date": "2026-10-13",
           "product": "inkwell",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
@@ -7314,48 +7437,132 @@
         }
       ]
     },
-    "NY": {
-      "count": 5,
+    "CA": {
+      "count": 4,
       "by_product": {
-        "gf8": 3,
-        "ij": 0,
+        "gf8": 1,
+        "ij": 2,
+        "inkwell": 1
+      },
+      "top": [
+        {
+          "buyer": "Azusa Unified School District",
+          "meeting": "Azusa SD Plans $1.5M for Transitional Kindergarten Expansion & K–3 Alignment in 2026-2027 Plan",
+          "posted_date": "2026-06-23",
+          "product": "gf8",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Moreno Valley Unified School District",
+          "meeting": "Moreno Valley Unified School District Elementary Social Studies Curriculum Adoption",
+          "posted_date": "2026-08-25",
+          "product": "ij",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Glendale Unified School District",
+          "meeting": "Glendale Unified School District: K-8 Social Science Curriculum Adoption And Review",
+          "posted_date": "2026-06-23",
+          "product": "ij",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Capistrano Unified School District",
+          "meeting": "Capistrano Unified Elementary ELA Curriculum Adoption And Pilot",
+          "posted_date": "2026-11-19",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "AZ": {
+      "count": 3,
+      "by_product": {
+        "gf8": 0,
+        "ij": 1,
         "inkwell": 2
       },
       "top": [
         {
-          "buyer": "Niagara-Wheatfield Central School District",
-          "meeting": "Niagara-Wheatfield K-2 ELA Science Of Reading Review",
-          "posted_date": "2026-11-18",
+          "buyer": "Blue Ridge Unified School District 32",
+          "meeting": "Blue Ridge USD 32 Social Studies Curriculum Committee",
+          "posted_date": "2026-11-17",
+          "product": "ij",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Bullhead City School District 15",
+          "meeting": "Bullhead City School District 15 Curriculum Program Review",
+          "posted_date": "2026-11-16",
           "product": "inkwell",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
           "status": "New"
         },
         {
-          "buyer": "West Islip School District",
-          "meeting": "West Islip School District PreK Capacity Planning Ahead Of 2028-29 Mandate",
-          "posted_date": "2026-11-05",
-          "product": "gf8",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Byram Hills Central School District",
-          "meeting": "Byram Hills Central School District PreK Curriculum And Screening Evaluation",
-          "posted_date": "2026-10-13",
-          "product": "gf8",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (GFE) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Port Washington Union Free School District",
-          "meeting": "Port Washington Union Free School District K-2 Literacy Program Pilot",
-          "posted_date": "2026-09-17",
+          "buyer": "Tanque Verde Unified School District 13",
+          "meeting": "Tanque Verde Unified School District K-6 ELA Curriculum Adoption Timeline",
+          "posted_date": "2026-09-16",
           "product": "inkwell",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "TN": {
+      "count": 2,
+      "by_product": {
+        "gf8": 0,
+        "ij": 2,
+        "inkwell": 0
+      },
+      "top": [
+        {
+          "buyer": "Arlington Community Schools",
+          "meeting": "Arlington Community Schools Social Studies Textbook Adoption For 2027-28",
+          "posted_date": "2026-11-17",
+          "product": "ij",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Franklin Special School District",
+          "meeting": "Franklin Special School District Begins 2027-28 Social Studies Textbook Adoption",
+          "posted_date": "2026-10-20",
+          "product": "ij",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "CO": {
+      "count": 1,
+      "by_product": {
+        "gf8": 0,
+        "ij": 1,
+        "inkwell": 0
+      },
+      "top": [
+        {
+          "buyer": "Bennett School District 29-J",
+          "meeting": "Bennett School District 29J Begins K-12 Social Studies Adoption",
+          "posted_date": "2026-10-21",
+          "product": "ij",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
           "status": "New"
         }
       ]
@@ -7397,6 +7604,15 @@
       },
       "top": [
         {
+          "buyer": "Southern Lehigh School District",
+          "meeting": "Southern Lehigh School District K-5 Social Studies Curriculum Review",
+          "posted_date": "2026-09-14",
+          "product": "ij",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "status": "New"
+        },
+        {
           "buyer": "Lampeter-Strasburg School District",
           "meeting": "Lampeter-Strasburg School District K–5 Literacy Resource Adoption",
           "posted_date": "2026-10-05",
@@ -7413,11 +7629,21 @@
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
           "status": "New"
-        },
+        }
+      ]
+    },
+    "WA": {
+      "count": 1,
+      "by_product": {
+        "gf8": 0,
+        "ij": 1,
+        "inkwell": 0
+      },
+      "top": [
         {
-          "buyer": "Southern Lehigh School District",
-          "meeting": "Southern Lehigh School District K-5 Social Studies Curriculum Review",
-          "posted_date": "2026-09-14",
+          "buyer": "Washougal School District 112-6",
+          "meeting": "Washougal School District Social Studies Curriculum Adoption Planning",
+          "posted_date": "2026-10-13",
           "product": "ij",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
@@ -7425,27 +7651,18 @@
         }
       ]
     },
-    "TN": {
-      "count": 2,
+    "IN": {
+      "count": 1,
       "by_product": {
         "gf8": 0,
-        "ij": 2,
+        "ij": 1,
         "inkwell": 0
       },
       "top": [
         {
-          "buyer": "Arlington Community Schools",
-          "meeting": "Arlington Community Schools Social Studies Textbook Adoption For 2027-28",
-          "posted_date": "2026-11-17",
-          "product": "ij",
-          "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
-          "status": "New"
-        },
-        {
-          "buyer": "Franklin Special School District",
-          "meeting": "Franklin Special School District Begins 2027-28 Social Studies Textbook Adoption",
-          "posted_date": "2026-10-20",
+          "buyer": "Metropolitan School District of Wayne Township",
+          "meeting": "MSD of Wayne Township Plans Elementary Social Studies Adoption for 2027-2028",
+          "posted_date": "2026-08-24",
           "product": "ij",
           "score": 10,
           "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
@@ -7454,13 +7671,31 @@
       ]
     },
     "TX": {
-      "count": 3,
+      "count": 5,
       "by_product": {
         "gf8": 0,
         "ij": 0,
-        "inkwell": 3
+        "inkwell": 5
       },
       "top": [
+        {
+          "buyer": "Schertz-Cibolo-Universal City Independent School District",
+          "meeting": "Schertz-Cibolo-Universal City ISD: Paschal Elementary K-4 Reading Materials Selection",
+          "posted_date": "2026-10-22",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Everman Independent School District",
+          "meeting": "Dan Powell Early Learning Academy Early Literacy and HQIM Priorities",
+          "posted_date": "2026-11-02",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        },
         {
           "buyer": "Calhoun County Independent School District",
           "meeting": "Jackson-Roosevelt Elementary 2026-2027 Early Literacy Curriculum Purchase",
@@ -7490,41 +7725,173 @@
         }
       ]
     },
-    "WA": {
+    "GA": {
       "count": 1,
       "by_product": {
         "gf8": 0,
-        "ij": 1,
-        "inkwell": 0
+        "ij": 0,
+        "inkwell": 1
       },
       "top": [
         {
-          "buyer": "Washougal School District 112-6",
-          "meeting": "Washougal School District Social Studies Curriculum Adoption Planning",
-          "posted_date": "2026-10-13",
-          "product": "ij",
+          "buyer": "Rome City School District",
+          "meeting": "Rome City Schools Literacy Curriculum Adoption And HQIM Implementation",
+          "posted_date": "2026-10-01",
+          "product": "inkwell",
           "score": 10,
-          "source_bridge": "[MASTER] Warm Signals (IJ) > 1.5k",
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "NJ": {
+      "count": 2,
+      "by_product": {
+        "gf8": 0,
+        "ij": 0,
+        "inkwell": 2
+      },
+      "top": [
+        {
+          "buyer": "Freehold Borough School District",
+          "meeting": "Freehold Borough Approves K-5 ELA Committee For Core Program Adoption",
+          "posted_date": "2026-11-04",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        },
+        {
+          "buyer": "Plainfield Public School District",
+          "meeting": "Plainfield Public Schools ELA Curriculum Adoption Process",
+          "posted_date": "2026-10-13",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "ID": {
+      "count": 1,
+      "by_product": {
+        "gf8": 0,
+        "ij": 0,
+        "inkwell": 1
+      },
+      "top": [
+        {
+          "buyer": "Moscow School District 281",
+          "meeting": "Moscow School District 281 English Language Arts Curriculum Adoption",
+          "posted_date": "2026-11-18",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "NC": {
+      "count": 2,
+      "by_product": {
+        "gf8": 0,
+        "ij": 0,
+        "inkwell": 2
+      },
+      "top": [
+        {
+          "buyer": "Chapel Hill-Carrboro City School District",
+          "meeting": "Chapel Hill-Carrboro City Schools ELA Curriculum Adoption",
+          "posted_date": "2026-10-15",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "Saved"
+        },
+        {
+          "buyer": "Edgecombe County Public School District",
+          "meeting": "Stocks Elementary New K-5 Reading Curriculum Adoption",
+          "posted_date": "2026-10-19",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "FL": {
+      "count": 1,
+      "by_product": {
+        "gf8": 0,
+        "ij": 0,
+        "inkwell": 1
+      },
+      "top": [
+        {
+          "buyer": "Columbia County School District",
+          "meeting": "Columbia County School District K-12 ELA Core Materials Adoption",
+          "posted_date": "2026-10-13",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "MN": {
+      "count": 1,
+      "by_product": {
+        "gf8": 0,
+        "ij": 0,
+        "inkwell": 1
+      },
+      "top": [
+        {
+          "buyer": "Red Wing Public Schools",
+          "meeting": "Red Wing Public Schools K-5 Literacy Pilot And February Adoption Decision",
+          "posted_date": "2026-09-22",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
+          "status": "New"
+        }
+      ]
+    },
+    "NH": {
+      "count": 1,
+      "by_product": {
+        "gf8": 0,
+        "ij": 0,
+        "inkwell": 1
+      },
+      "top": [
+        {
+          "buyer": "Pelham School District",
+          "meeting": "Pelham School District Plans FY29 Elementary Reading Program Selection",
+          "posted_date": "2026-09-02",
+          "product": "inkwell",
+          "score": 10,
+          "source_bridge": "[MASTER] Warm Signals (Inkwell) > 1.5k",
           "status": "New"
         }
       ]
     }
   },
-  "warm_signals_90d_total": 45,
+  "warm_signals_90d_total": 53,
   "warm_signals_audit": {
-    "window_start": "2026-08-25",
+    "window_start": "2026-09-01",
     "by_bridge": {
       "gf8": {
-        "rows_scanned": 860,
-        "qualifying": 10
+        "rows_scanned": 799,
+        "qualifying": 11
       },
       "ij": {
-        "rows_scanned": 773,
+        "rows_scanned": 818,
         "qualifying": 12
       },
       "inkwell": {
-        "rows_scanned": 1652,
-        "qualifying": 23
+        "rows_scanned": 1768,
+        "qualifying": 30
       }
     }
   },
