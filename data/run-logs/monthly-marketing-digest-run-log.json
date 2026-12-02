@@ -3372,5 +3372,463 @@
       "Possible mismatch: Cumulative FYTD win rate stays gated pending RevOps reconciliation.",
       "LinkedIn Ads backfilled 2026-11-05 via read-only API for account 508696656 only (Oct spend $2,552.04 vs Sept $1,838.68). The routine's LINKEDIN_AD_ACCOUNT_ID env var must still be changed to 508696656 for future runs."
     ]
+  },
+  {
+    "run_date": "2026-12-02",
+    "period_label": "2026-11",
+    "window_current": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "window_prior": [
+      "2026-10-01",
+      "2026-10-31"
+    ],
+    "slack_message_ts": "1796217111.018309",
+    "totals": {
+      "hih_current": 71,
+      "hih_prior": 119,
+      "hih_mom_pct": -40.3,
+      "hih_pool_active": null,
+      "lead_current": 822,
+      "lead_prior": 2035,
+      "lead_mom_pct": -59.6,
+      "mql_current": 272,
+      "mql_prior": 477,
+      "mql_mom_pct": -43.0,
+      "sql_current": 29,
+      "sql_prior": 131,
+      "sql_mom_pct": -77.9,
+      "opp_current": 27,
+      "opp_prior": 127,
+      "opp_mom_pct": -78.7,
+      "mql_to_sql_rate_pct": 10.7
+    },
+    "by_product": {
+      "ij": {
+        "hih": [
+          19,
+          35
+        ],
+        "mql": [
+          60,
+          96
+        ],
+        "sql": [
+          7,
+          7
+        ]
+      },
+      "inkwell": {
+        "hih": [
+          31,
+          71
+        ],
+        "mql": [
+          124,
+          240
+        ],
+        "sql": [
+          1,
+          18
+        ]
+      },
+      "wh": {
+        "hih": [
+          7,
+          19
+        ],
+        "mql": [
+          14,
+          29
+        ],
+        "sql": [
+          1,
+          3
+        ]
+      },
+      "gf8": {
+        "hih": [
+          26,
+          25
+        ],
+        "mql": [
+          30,
+          42
+        ],
+        "sql": [
+          2,
+          7
+        ]
+      }
+    },
+    "coverage_pct": {
+      "hih": 87.3,
+      "mql": 76.1,
+      "sql": 34.5,
+      "opp": 33.3
+    },
+    "revenue": {
+      "district_won_count": 6,
+      "district_won_revenue": 4103.4,
+      "school_won_count": 3,
+      "school_won_revenue": 0,
+      "total_won_count": 9,
+      "total_won_revenue": 4103.4,
+      "nb_won_count": 6,
+      "nb_won_revenue": 0,
+      "existing_won_count": 3,
+      "existing_won_revenue": 4103.4,
+      "pilot_count_zero_amount": 7,
+      "paid_deal_count": 2,
+      "avg_paid_deal_size": 2051.7,
+      "closed_lost_count": 27,
+      "closed_lost_revenue": 398694,
+      "win_rate_monthly_count_pct": 25.0,
+      "win_rate_monthly_dollar_pct": 1.0,
+      "win_rate_nb_count_pct": 20.0,
+      "by_segment": {
+        "single_small": {
+          "won_count": 5,
+          "lost_count": 12,
+          "won_revenue": 134.4,
+          "lost_revenue": 49000,
+          "win_rate_count_pct": 29.4,
+          "win_rate_dollar_pct": 0.3
+        },
+        "medium": {
+          "won_count": 1,
+          "lost_count": 5,
+          "won_revenue": 0,
+          "lost_revenue": 43220,
+          "win_rate_count_pct": 16.7,
+          "win_rate_dollar_pct": 0.0
+        },
+        "large": {
+          "won_count": 2,
+          "lost_count": 1,
+          "won_revenue": 3969,
+          "lost_revenue": 116000,
+          "win_rate_count_pct": 66.7,
+          "win_rate_dollar_pct": 3.3
+        },
+        "enterprise": {
+          "won_count": 0,
+          "lost_count": 5,
+          "won_revenue": 0,
+          "lost_revenue": 190474,
+          "win_rate_count_pct": 0.0,
+          "win_rate_dollar_pct": 0.0
+        }
+      },
+      "cumulative_fytd": null,
+      "segment_coverage_pct": 86.1,
+      "dealtype_unclassified_count": 0,
+      "rfp_excluded_count": 0,
+      "rfp_excluded_revenue": 0,
+      "possible_unflagged_rfp": [],
+      "backlog_flush_flag": false,
+      "test_deals_excluded": 0
+    },
+    "disposition": {
+      "disqualified_current": 1457,
+      "disqualified_prior": 2042,
+      "entered_nurture_current": 768,
+      "entered_nurture_prior": 1102
+    },
+    "breakouts": {
+      "sql_by_source_top5": [
+        [
+          "OFFLINE",
+          16
+        ],
+        [
+          "DIRECT_TRAFFIC",
+          12
+        ],
+        [
+          "EMAIL_MARKETING",
+          1
+        ]
+      ],
+      "top_campaigns_top5": [
+        [
+          "50070281-Webinars:ELA-TL_Lit-Talk-with-Nell-Duke_SY2627",
+          1
+        ],
+        [
+          "50070288-Webinars:SS-TL_Source-Material-with-NCSS_SY2627",
+          1
+        ],
+        [
+          "sonar | brand | search",
+          1
+        ]
+      ],
+      "utm_completeness_pct": 64.1,
+      "top_conversion_forms": [
+        [
+          "Lit Talk with Dr. Nell K. Duke (ela-webinars)",
+          313
+        ],
+        [
+          "Source Material webinar series (ss-webinars)",
+          93
+        ],
+        [
+          "Inquiry Journeys Scope & Sequence (ss-dl)",
+          64
+        ]
+      ]
+    },
+    "hubspot_marketing_email": {
+      "sends": 45318,
+      "delivered": 45229,
+      "open_rate_pct": 19.7,
+      "ctr_pct": 0.77,
+      "top_performer": {
+        "id": "227794726741",
+        "name": "🌐 [WE-WEB 2 Recap] Episode 2 (Christina Nelson) Recap + Blog",
+        "sent": 467,
+        "open_rate_pct": 39.056,
+        "ctr_pct": 6.652
+      },
+      "low_ctr_flags": [
+        {
+          "id": "221984679302",
+          "name": "🪶 [WE-10] Webinar #2 Invite",
+          "sent": 10114,
+          "ctr_pct": 0.228
+        },
+        {
+          "id": "226699638823",
+          "name": "🚌 [WE-9] Admin Winners",
+          "sent": 4234,
+          "ctr_pct": 0.994
+        },
+        {
+          "id": "221905730483",
+          "name": "🎱 [WE-4] GF8 Product Demo #2 Reminder",
+          "sent": 201,
+          "ctr_pct": 0.0
+        },
+        {
+          "id": "223844193127",
+          "name": "🌐 [WE-3] Ep2 email: multilingual learners (Christina Nelson)",
+          "sent": 16277,
+          "ctr_pct": 0.505
+        }
+      ]
+    },
+    "mailchimp": {
+      "sends": 158696,
+      "delivered": null,
+      "open_rate_pct": 18.1,
+      "ctr_pct": 5.01,
+      "top_performer": {
+        "id": "c0a3d452fd",
+        "title": "🚌 [WE-8] Winners Announcement (Teacher)",
+        "sent": 79278,
+        "open_rate_pct": 18.8,
+        "ctr_pct": 5.09,
+        "top_links": []
+      },
+      "low_ctr_flags": []
+    },
+    "ga4": {
+      "sessions": 23346,
+      "active_users": 15465,
+      "page_views": 29847,
+      "top_pages_top5": [
+        [
+          "/",
+          "8568"
+        ],
+        [
+          "/careers",
+          "3177"
+        ],
+        [
+          "/inquiry-based-social-studies/elementary-curriculum",
+          "1931"
+        ],
+        [
+          "/integrated-ela-curriculum/ppc-k2-curriculum-maps",
+          "1590"
+        ],
+        [
+          "/webinar-series/lit-talk",
+          "1069"
+        ]
+      ],
+      "top_sources_top5": [
+        [
+          "google",
+          "9730"
+        ],
+        [
+          "(direct)",
+          "8822"
+        ],
+        [
+          "hs_email",
+          "620"
+        ],
+        [
+          "bing",
+          "509"
+        ],
+        [
+          "mailchimp",
+          "410"
+        ]
+      ],
+      "top_campaigns_top5": [
+        [
+          "(direct)",
+          "8822"
+        ],
+        [
+          "(organic)",
+          "6605"
+        ],
+        [
+          "Sonar | Brand | Search",
+          "2209"
+        ],
+        [
+          "Sonar | ELA PMax | PMax",
+          "913"
+        ],
+        [
+          "(referral)",
+          "823"
+        ]
+      ],
+      "sessions_by_content_group": {
+        "(not set)": 19259,
+        "Other": 5303,
+        "Inquiry Journeys": 515,
+        "Inkwell": 348
+      },
+      "content_group_populated": true
+    },
+    "semrush": {
+      "project_id": "30090954",
+      "tracked_keywords_total": 154,
+      "keywords_in_top_10": 46,
+      "keywords_in_top_10_prior": 41,
+      "avg_position": 4.8,
+      "avg_position_prior": 8.0,
+      "top_movers_up": [],
+      "top_movers_down": [],
+      "top_performers": [],
+      "api_status": "ok",
+      "gsc": {
+        "api_status": "deferred"
+      }
+    },
+    "paid_ads": {
+      "google_ads": {
+        "spend": 3138.22,
+        "impressions": 20941,
+        "clicks": 2852,
+        "ctr_pct": 13.62,
+        "top_campaign": "Sonar | ELA PMax | PMax",
+        "api_status": "ok"
+      },
+      "linkedin": {
+        "spend": 0,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "top_campaign": "",
+        "api_status": "ok_no_rows"
+      }
+    },
+    "seo_top_pages": [
+      {
+        "path": "/",
+        "keywords": 123,
+        "visits": 4723,
+        "type": "Homepage"
+      },
+      {
+        "path": "/post/give-and-inquiry-shout-out",
+        "keywords": 21,
+        "visits": 315,
+        "type": "Blog"
+      },
+      {
+        "path": "/inquiry-based-social-studies/elementary-curriculum",
+        "keywords": 66,
+        "visits": 149,
+        "type": "Product"
+      },
+      {
+        "path": "/post/how-sfusd-brought-inquiry-based-social-studies-to-life",
+        "keywords": 7,
+        "visits": 148,
+        "type": "Blog"
+      },
+      {
+        "path": "/careers",
+        "keywords": 10,
+        "visits": 146,
+        "type": "Page"
+      },
+      {
+        "path": "/post/hexagonal-thinking-mapping-a-dynamic-strategy-for-deeper-learning",
+        "keywords": 33,
+        "visits": 88,
+        "type": "Blog"
+      },
+      {
+        "path": "/inquiry-based-social-studies",
+        "keywords": 50,
+        "visits": 74,
+        "type": "Product"
+      },
+      {
+        "path": "/post/see-think-wonder",
+        "keywords": 18,
+        "visits": 68,
+        "type": "Blog"
+      },
+      {
+        "path": "/post/inquiry-journeys-and-the-c3-framework",
+        "keywords": 28,
+        "visits": 54,
+        "type": "Blog"
+      },
+      {
+        "path": "/inquiry-based-social-studies/elementary-curriculum/idaho",
+        "keywords": 2,
+        "visits": 40,
+        "type": "Product"
+      }
+    ],
+    "ai_visibility": null,
+    "keyword_gap": null,
+    "list_event_detected": true,
+    "acknowledged_events": [],
+    "data_flags": [
+      "Semrush AI Visibility and Keyword Gap PDFs not read: no Google Drive connector available in this routine session. ai_visibility and keyword_gap set to null.",
+      "HubSpot AEO returns a permissions error; aeo.run_status = no_permission.",
+      "HIH 90-day active pool (HubSpot list 10586) could not be read this run: the list-membership query returned an object-type resolution error. funnel.hih_pool_active is null for November.",
+      "LEAD-object disposition cross-check not run this month (LEAD stage lookups not attempted). Contact-level counts only: Disqualified 1,457, Entered Nurture 768; lead_object omitted.",
+      "Semrush Position Tracking pulled via the Semrush MCP (campaign 30090954_4991061, 154 keywords, snapshot 2026-11-30). Movers not reported: October's run stored no per-keyword positions. Average position 4.8 (8.0 in October) reflects 54 ranked keywords, so it is not like-for-like with October.",
+      "HIH (71) is after exclusions: 1 internal (inquired.com), 3 higher-ed dropped. HIH by product tallied from the filtered list (membership); 9 contacts have no product tag.",
+      "Product - Marketing Signal coverage: MQL 76.1% (207/272), SQL 34.5% (10/29), Opp 33.3% (9/27). SQL and Opp by product are directional (small base).",
+      "SQL by source: 55% Offline (16 of 29). UTM completeness 64.1% (127/198 addressable MQLs); target 30%.",
+      "LinkedIn Ads returned no campaign rows for November (no spend delivered, or no active campaigns); recorded as zero.",
+      "Closed-lost backlog flush check: 10 of 27 losses (37%) were created more than 90 days before the window, below the 50% flag threshold.",
+      "Closed-won: 9 deals, 7 of them $0 pilots or add-ons; 2 paid deals (Harrington renewal $3,969, Pierce City add-on $134). One won deal (Ele'ele Elementary) has no segment, so it is unmapped. Existing/Expansion is $4,103; New Business revenue is $0.",
+      "Closed-lost: 27 deals, $398,694. Segment unset on 4 (coverage 86% of won+lost). 3 lost deals have no amount (treated as $0). No test deals, rfp=true deals or 'RFP' names in the won or lost lists. Cumulative FYTD win rate omitted (gated until RevOps confirms deal-inclusion rules).",
+      "Pipeline goal SY27-28: generated $6.89M (68.9% of $10M; open $4.27M, lost $2.55M, won $72.5K), closed-won 3.6% of $2M. Open pipeline rose from $3.60M on 2026-11-04 while lost rose from $2.25M. District and School open pipeline for the cohort stays $0.",
+      "Disposition list event: Disqualified 1,457 and Nurture 768 are down from October but DQ + Nurture (2,225) still exceeds 2x the funnel total (HIH + MQL + SQL + Opp = 399). Not in acknowledged_events; needs Kelsey to confirm.",
+      "GSC brand lift (Step 3f) remains deferred; brand_lift block untouched.",
+      "Slack text omits the dashboard link: REFERENCE section 2 says the dashboard is private and not linked in Slack."
+    ]
   }
 ]

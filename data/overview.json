@@ -1,33 +1,33 @@
 {
   "skill": "overview-command-center",
   "title": "Overview",
-  "updated": "2026-11-04",
-  "monthly_summary_updated": "2026-11-04",
+  "updated": "2026-12-02",
+  "monthly_summary_updated": "2026-12-02",
   "summary": {
-    "headline": "October was a webinar month: Lead count more than doubled and SQLs rebounded, but closed-won was mostly one renewal.",
-    "body": "Lead count reached 2,035 (760 in September), with 1,238 from the Lit Talk webinar, and MQLs rose 28% to 477. SQLs came back to 131 (77 in September) and MQL to SQL conversion improved to 27.5% from 20.6%, though 69% of SQLs came from Offline sources. Closed-won was $424K, 98% of it one Cherry Creek renewal, and 26 of 40 closed-lost deals were stamped on Oct 19, so the 31% win rate reflects a clean-up. MQA accounts stand at 109.",
+    "headline": "November cooled after October's webinar surge: Lead count and MQLs held above last year, but SQLs fell to 29.",
+    "body": "Lead count was 822 (2,035 in October, 327 last November) and MQLs were 272 (477 in October, 144 last November). SQLs dropped to 29 from 131 and MQL to SQL conversion fell to 10.7% from 27.5%, with 16 of the 29 SQLs from Offline sources. HIH velocity was 71, down 10% on last November. Closed-won was $4.1K across nine deals, mostly $0 pilots, and 27 deals closed lost for $399K, a 25% win rate by count. MQA accounts stand at 119, with 37 to pass to Sales.",
     "signals": [
       {
-        "label": "Lead count +168% MoM on Lit Talk",
+        "label": "Lead count +151% on last November",
         "dir": "up"
       },
       {
-        "label": "MQL to SQL up to 27.5%",
-        "dir": "up"
+        "label": "SQLs down 78% from October",
+        "dir": "down"
       },
       {
-        "label": "69% of SQLs from Offline sources",
+        "label": "Closed-lost $399K, led by Kansas City",
         "dir": "watch"
       },
       {
-        "label": "Win rate distorted by Oct 19 clean-up",
+        "label": "55% of SQLs from Offline sources",
         "dir": "watch"
       }
     ]
   },
   "kpis": {
     "hih_pool": 2603,
-    "mql_to_sql_pct": 21.4,
+    "mql_to_sql_pct": 10.7,
     "closed_won_mtd": "$4,103"
   },
   "brand_lift": {
