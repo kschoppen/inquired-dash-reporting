@@ -10,10 +10,11 @@ const TABS = [
   { id: "weekly",     label: "Weekly Digest",       data: "data/weekly-digest.json",     render: renderWeekly,
     meta: { desc: "Weekly funnel snapshot: stage entries, MQL velocity, open pipeline, and active account list.", cadence: "Weekly · Mondays", next: "Jul 21, 2026",
       sources: ["HubSpot CRM (contacts + deals)", "Google Search Console (brand lift)"] } },
-  { id: "pulse",      label: "Account Pulse (MQA)", static: true,                    render: renderAccountPulse,
-    metaFile: "data/account-pulse.json",
-    meta: { desc: "Which MQA accounts to pass to Sales, marketing's down-funnel impact, what moved this week, and stale MQAs to demote, recycle or escalate.", cadence: "Weekly · Mondays", next: "Monday",
-      sources: ["HubSpot CRM (company MQA lifecycle stage + stage dates, mqa_signal, notes_last_contacted, owner)", "Airtable Account Decisions log (stale-MQA decisions)", "Refreshed by the Monday pulse routine (PULSE_ROUTINE.md)"] } },
+  // Account Pulse (MQA) archived 2026-12-03 (Kelsey). To restore: put this entry back in TABS.
+  // { id: "pulse",      label: "Account Pulse (MQA)", static: true,                    render: renderAccountPulse,
+  // metaFile: "data/account-pulse.json",
+  // meta: { desc: "Which MQA accounts to pass to Sales, marketing's down-funnel impact, what moved this week, and stale MQAs to demote, recycle or escalate.", cadence: "Weekly · Mondays", next: "Monday",
+  // sources: ["HubSpot CRM (company MQA lifecycle stage + stage dates, mqa_signal, notes_last_contacted, owner)", "Airtable Account Decisions log (stale-MQA decisions)", "Refreshed by the Monday pulse routine (PULSE_ROUTINE.md)"] } },
   { id: "weekly-sync", label: "Weekly Sync (MQA)", static: true,                   render: renderWeeklySync,
     metaFile: "data/weekly-sync.json",
     meta: { desc: "The Monday sales and marketing call: HIH by product, accounts with new interest, warm accounts, states moving, comms going out, and data flags for RevOps. Read-only here; assign and mark actioned on the GTM Hub.", cadence: "Weekly · Mondays", next: "Monday",
@@ -1530,9 +1531,7 @@ function embedReport(tabId, src, title) {
 }
 
 // ---- Account Pulse (MQA) tab ---- data-driven page, see account-pulse.html
-function renderAccountPulse() {
-  embedReport("pulse", "account-pulse.html", "Account Pulse (MQA)");
-}
+// function renderAccountPulse() { embedReport("pulse", "account-pulse.html", "Account Pulse (MQA)"); }  // archived
 
 // ---- Weekly Sync (MQA) tab ---- read-only view of the GTM Hub page, see weekly-sync.html
 function renderWeeklySync() {
