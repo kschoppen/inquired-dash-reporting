@@ -95,37 +95,37 @@
    "detail": "Draft in a later proposal."
   }
  ],
- "targets_status": "Proposed by the advisor on 2026-12-03, waiting for Kelsey's confirmation.",
  "targets": {
   "spend_90d": {
    "value": 9000,
    "direction": "max",
    "label": "Plan: $9,000 per 90 days ($3K a month)",
-   "why": "The 2027 budget line."
+   "why": "The 2027 budget line: $36K a year for Sonar-managed Google Ads, $3K a month."
   },
   "nonbrand_cpa": {
    "value": 50,
    "direction": "max",
    "label": "Target: $50 or less",
-   "why": "ELA PMax already runs $43 and Evaluation Social Studies $53; cutting the waste found in the audit should bring the average under $50."
+   "why": "Set from the audit, not a benchmark. Non-brand is $62 now. Cutting the zero-conversion competitor, grades 6–8 and non-buyer searches (about $1,000 in 90 days) gets it near $54, and fixing the mismatched Conversion ELA ad ($374 per conversion) should take it under $50. ELA PMax ($43) and Conversion Social Studies ($44) already beat it."
   },
   "brand_share": {
    "value": 0.4,
    "direction": "max",
    "label": "Target: 40% or less",
-   "why": "Brand conversions are people already looking for inquirED; a lower share means prospecting is doing more of the work."
+   "why": "Set from Sonar's November report, where brand was about 39% of conversions; the 90-day figure is 55% because brand carried the slower fall months. A lower share means prospecting campaigns are doing more of the work."
   },
   "organic_nonbrand_yoy": {
    "value": 0.15,
    "direction": "min",
    "label": "Target: up 15% on the same 90 days last year",
-   "why": "Organic non-brand clicks are the long-run alternative to paid clicks."
+   "why": "Search Console shows non-brand clicks up 17% on the same 90 days last year; the target holds that pace with a little room."
   },
   "keywords_top10": {
    "value": 60,
    "direction": "min",
    "label": "Target: 60 by June 2027",
-   "why": "About one new top-10 keyword a week through the spring buying season."
+   "why": "46 of 154 tracked keywords rank top 10 now (Semrush, November). 60 by the end of June is about one more every two weeks through the buying season."
   }
- }
+ },
+ "targets_confirmed": "Kelsey, 2026-12-03"
 }
