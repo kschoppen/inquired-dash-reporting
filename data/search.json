@@ -412,6 +412,11 @@
   "clicks": 13840,
   "brand_clicks": 7239,
   "nonbrand_clicks": 6601,
+  "nonbrand_clicks_last_year": 5637,
+  "last_year_window": {
+   "start": "2025-09-03",
+   "end": "2025-12-01"
+  },
   "weeks": [
    {
     "week": "2026-08-31",
@@ -820,6 +825,94 @@
    }
   ]
  },
+ "crm": {
+  "window": {
+   "start": "2025-12-03",
+   "end": "2026-12-03"
+  },
+  "contacts": 300,
+  "reached": {
+   "mql": 211,
+   "sql": 41,
+   "opportunity": 41,
+   "customer": 26
+  },
+  "with_deals": 32,
+  "deals": {
+   "won": {
+    "count": 16,
+    "amount": 51457
+   },
+   "open": {
+    "count": 16,
+    "amount": 63588
+   },
+   "lost": {
+    "count": 13,
+    "amount": 41231
+   }
+  },
+  "by_campaign": [
+   {
+    "source": "ss_elem_social_studies_generic (before Sonar)",
+    "lead": 55,
+    "mql": 52,
+    "opportunity": 14,
+    "customer": 16
+   },
+   {
+    "source": "sonar | ela pmax | pmax",
+    "lead": 4,
+    "mql": 50,
+    "opportunity": 0,
+    "customer": 1
+   },
+   {
+    "source": "sonar | evaluation ela | search",
+    "lead": 2,
+    "mql": 37,
+    "opportunity": 0,
+    "customer": 0
+   },
+   {
+    "source": "sonar | brand | search",
+    "lead": 7,
+    "mql": 10,
+    "opportunity": 0,
+    "customer": 7
+   },
+   {
+    "source": "sonar | conversionn social studies | search",
+    "lead": 15,
+    "mql": 5,
+    "opportunity": 0,
+    "customer": 1
+   },
+   {
+    "source": "sonar | evaluation social studies | search",
+    "lead": 6,
+    "mql": 4,
+    "opportunity": 1,
+    "customer": 1
+   },
+   {
+    "source": "sonar | conversion ela | search",
+    "lead": 0,
+    "mql": 9,
+    "opportunity": 0,
+    "customer": 0
+   },
+   {
+    "source": "sonar | social studies | pmax",
+    "lead": 0,
+    "mql": 3,
+    "opportunity": 0,
+    "customer": 0
+   }
+  ],
+  "pulled": "2026-12-03",
+  "definition": "Contacts created in the window whose original source is paid search from a Google Ads campaign (HubSpot original source drill-down starts with 'sonar |', or the older 'ss_elem_social_studies_generic' campaign). 'Reached' counts anyone who ever entered the stage. Deals are deals created in the window that are associated with those contacts."
+ },
  "plan": {
   "note": "Kept by the google-ads-advisor skill (growth-marketing). Status: proposed, decided, done, held. Nothing is changed in Google Ads until Kelsey says go; she makes each change in the UI.",
   "proposal": "Proposal 1, 2026-12-03",
@@ -915,6 +1008,125 @@
     "campaign": "New",
     "status": "held",
     "detail": "Draft in a later proposal."
+   }
+  ],
+  "targets_status": "Proposed by the advisor on 2026-12-03, waiting for Kelsey's confirmation.",
+  "targets": {
+   "spend_90d": {
+    "value": 9000,
+    "direction": "max",
+    "label": "Plan: $9,000 per 90 days ($3K a month)",
+    "why": "The 2027 budget line."
+   },
+   "nonbrand_cpa": {
+    "value": 50,
+    "direction": "max",
+    "label": "Target: $50 or less",
+    "why": "ELA PMax already runs $43 and Evaluation Social Studies $53; cutting the waste found in the audit should bring the average under $50."
+   },
+   "brand_share": {
+    "value": 0.4,
+    "direction": "max",
+    "label": "Target: 40% or less",
+    "why": "Brand conversions are people already looking for inquirED; a lower share means prospecting is doing more of the work."
+   },
+   "organic_nonbrand_yoy": {
+    "value": 0.15,
+    "direction": "min",
+    "label": "Target: up 15% on the same 90 days last year",
+    "why": "Organic non-brand clicks are the long-run alternative to paid clicks."
+   },
+   "keywords_top10": {
+    "value": 60,
+    "direction": "min",
+    "label": "Target: 60 by June 2027",
+    "why": "About one new top-10 keyword a week through the spring buying season."
+   }
+  }
+ },
+ "guide": {
+  "updated": "2026-12-03",
+  "cadence": [
+   {
+    "when": "Weekly (Mondays, automatic)",
+    "what": "The Search tab rebuilds. Glance at spend against plan and any new high finding. Don't change anything because of one week: at about $100 a day, a week is mostly noise.",
+    "who": "Routine; Kelsey reads"
+   },
+   {
+    "when": "Every 2 weeks",
+    "what": "Search-term review and negatives (green changes). Ask the advisor to \"audit google ads\".",
+    "who": "Advisor drafts, Kelsey applies"
+   },
+   {
+    "when": "Monthly",
+    "what": "One proposal cycle: at most one yellow change per campaign and one red change in the account. Check the CRM funnel and the agency's monthly report.",
+    "who": "Advisor drafts, Kelsey decides"
+   },
+   {
+    "when": "7 and 14 days after any change",
+    "what": "Follow-up: did it do what we said? Put the before value back if it made things worse.",
+    "who": "Advisor"
+   },
+   {
+    "when": "Quarterly",
+    "what": "Budget split by product, conversion values, targets on this tab, and the agency question. Front-load structural changes into December and early January, before the January–May buying season.",
+    "who": "Kelsey"
+   }
+  ],
+  "sections": [
+   {
+    "title": "How Google decides who sees the ads",
+    "points": [
+     "Smart Bidding sets each bid automatically to win the conversions you tell it to count. It learns from about the last few weeks of results.",
+     "Big changes (bid strategy, which conversions count, conversion values, large budget swings) restart that learning. Results wobble for one to two weeks afterward, so make one big change at a time and wait.",
+     "Bidding needs volume. Around 30 conversions a month per campaign is where it gets steady; below that, keep settings simple."
+    ]
+   },
+   {
+    "title": "Conversions are the steering wheel",
+    "points": [
+     "Primary conversions are what Google bids toward. Secondary ones are tracked but ignored by bidding.",
+     "Values tell Performance Max which conversions matter more. Today an Inkwell download is worth 100 and a demo request 1, so it chases downloads.",
+     "HubSpot stages (Lead, MQL, SQL) already flow into Google Ads as secondary conversions. They only count if the stage is reached within 90 days of the ad click."
+    ]
+   },
+   {
+    "title": "Keywords are not searches",
+    "points": [
+     "You bid on keywords; people type search terms. Broad and phrase match let one keyword show for many searches, including ones you don't want.",
+     "Negative keywords block searches. They're the cheapest, safest fix and don't disturb learning.",
+     "The search-terms report shows what people really typed. 75% of that spend converted nothing in the last 90 days."
+    ]
+   },
+   {
+    "title": "Brand vs. everything else",
+    "points": [
+     "Brand campaigns catch people already searching for inquirED. They're cheap and convert well, but they don't find new buyers.",
+     "Always read non-brand results on their own. A good-looking total can hide weak prospecting."
+    ]
+   },
+   {
+    "title": "Ads and pages must match",
+    "points": [
+     "Google rates how well an ad matches the search and the landing page (Quality Score, ad strength). A mismatch costs more per click and converts less.",
+     "Add a new ad next to an old one instead of editing it; editing resets its history. Pause losers after 14 days. Pause, don't delete."
+    ]
+   },
+   {
+    "title": "Budget and Performance Max",
+    "points": [
+     "\"Lost to budget\" is the share of searches the ad could have shown on but didn't because the daily budget ran out. Fix waste before adding money.",
+     "Performance Max runs across Search, YouTube, Display and Gmail and shows little detail. Watch for cheap junk clicks from apps and placements.",
+     "Keep Google's auto-apply recommendations off: they let Google change the account without anyone approving it."
+    ]
+   },
+   {
+    "title": "Words you'll see",
+    "points": [
+     "CPC: cost per click. CTR: clicks divided by impressions. Cost per conversion (CPA): spend divided by conversions.",
+     "Impression share: the share of eligible searches where the ad showed. Learning: Google's status while bidding recalibrates after a change.",
+     "Green, yellow and red: this tab's risk tiers for a change (low risk; one per campaign then 14 days; one at a time in the account)."
+    ]
    }
   ]
  }

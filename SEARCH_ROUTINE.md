@@ -2,7 +2,7 @@
 
 Run UNATTENDED every Monday at 10am ET, after the Dash (6am), Signals (8am) and CI weekly (9am) routines. Complete ALL steps in order. NEVER ask questions. NEVER fabricate data. America/Detroit for all dates.
 
-This routine owns the **Search** tab (Google Ads + organic search). It writes `data/search.json` and nothing else. `data/search-plan.json` belongs to the google-ads-advisor skill and is read here, never edited. `assets/app.js` (`renderSearch`) renders the tab, so never edit the HTML or JS.
+This routine owns the **Search** tab (Google Ads + organic search). It writes `data/search.json` and nothing else. `data/search-plan.json` (plan and targets) belongs to the google-ads-advisor skill and `data/search-guide.json` (the cheat sheet) is edited by hand; both are read here, never edited. `assets/app.js` (`renderSearch`) renders the tab, so never edit the HTML or JS.
 
 **Read-only rule (Kelsey, 2026-12-03):** never change anything in Google Ads. The audit script can only call `googleAds:searchStream` (reporting). Do not call any other Google Ads endpoint, not even a validate-only mutate.
 
@@ -41,6 +41,24 @@ python3 -I scripts/build_search.py --gads /tmp/gm/growth-marketing/skills/google
 
 The last line is a JSON summary: `paid` and `organic` are each `ok` or `kept previous`, and `flags` say why a half was kept. Exit 1 means both halves failed and nothing was written; go to STEP 4 and ping `/fail`.
 
+## STEP 2b: CRM funnel (HubSpot connector, read-only)
+
+Powers the "Where Google Ads contacts end up in HubSpot" panel. Window: the last 365 days (`<start>` = today minus 365 days). Google Ads contacts are those with `hs_analytics_source = 'PAID_SEARCH'` and `createdate >= '<start>'` and (`hs_analytics_source_data_1 LIKE 'sonar |%'` OR `hs_analytics_source_data_1 = 'ss_elem_social_studies_generic'`). Call it the FILTER below. Use `query_crm_data` (verbosity LOW):
+
+1. `SELECT COUNT(*) FROM CONTACT WHERE <FILTER>` → `contacts`.
+2. The same with `AND hs_v2_date_entered_marketingqualifiedlead IS NOT NULL`, then `..._salesqualifiedlead`, `..._opportunity`, `..._customer` → `reached.mql`, `.sql`, `.opportunity`, `.customer`.
+3. The same with `AND num_associated_deals > 0` → `with_deals`.
+4. `SELECT hs_is_closed_won, hs_is_closed, COUNT(*), SUM(amount_in_home_currency) FROM DEAL WHERE` the FILTER with every contact property prefixed `CONTACT.`, `AND createdate >= '<start>' GROUP BY hs_is_closed_won, hs_is_closed` → `deals.won` (closed, won), `deals.lost` (closed, not won), `deals.open` (not closed), each `{count, amount}`.
+5. `SELECT hs_analytics_source_data_1, lifecyclestage, COUNT(*) FROM CONTACT WHERE <FILTER> GROUP BY hs_analytics_source_data_1, lifecyclestage` → `by_campaign`: one row per campaign with `lead`, `mql`, `opportunity`, `customer` (current stage counts; label `ss_elem_social_studies_generic` as "ss_elem_social_studies_generic (before Sonar)"), sorted by total descending.
+
+Write them to `/tmp/crm.json` in the shape `scripts/search_crm.py` documents (with `window.start` / `window.end`), then:
+
+```bash
+python3 -I scripts/search_crm.py /tmp/crm.json
+```
+
+Exit 2 means a number failed validation: the panel keeps last week's funnel; mark ✗ in the DM. If the HubSpot connector is unavailable, skip this step, keep last week's funnel and mark ✗.
+
 ## STEP 3: Push
 
 Only if STEP 2 wrote the file:
@@ -65,6 +83,7 @@ When needed: one DM to Kelsey (user ID `U06QR3G0CCA`) as the Eddie bot using `$C
 *🔎 Search update — [Mon D]*
 • [✓/✗] Google Ads (read-only audit) → data/search.json [spend $N, N findings | why it was kept]
 • [✓/✗] Search Console → data/search.json [N non-brand clicks | why it was kept]
+• [✓/✗] HubSpot funnel → data/search.json [N contacts, N customers | why it was kept]
 • [✓/✗] Deployed → inquired-marketing-dash.netlify.app [SHA]
 ```
 
@@ -72,7 +91,7 @@ For `invalid_grant` on Google Ads, say the refresh token needs re-minting (see `
 
 ## STEP 5: Healthchecks final ping
 
-- **Success** (both halves `ok` and pushed): `[ -n "$HC_SEARCH_URL" ] && curl -fsS -m 10 --retry 3 ${HC_SEARCH_URL}`
+- **Success** (both halves `ok`, the funnel written, and pushed): `[ -n "$HC_SEARCH_URL" ] && curl -fsS -m 10 --retry 3 ${HC_SEARCH_URL}`
 - **Anything else:** `[ -n "$HC_SEARCH_URL" ] && curl -fsS -m 10 --retry 3 ${HC_SEARCH_URL}/fail`
 
 Never ping success on a partial run.

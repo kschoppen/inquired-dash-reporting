@@ -5,7 +5,8 @@ Paid: the google-ads-advisor audit script (growth-marketing plugin), imported, n
 checks live in one place. It can only call googleAds:searchStream; nothing here writes to Google Ads.
 Organic: Google Search Console Search Analytics (read-only scope), plus the Semrush keyword ranks the
 monthly digest already writes to data/monthly-digest.json.
-Plan: data/search-plan.json, kept by the google-ads-advisor skill (proposals, decisions, follow-ups).
+Plan and targets: data/search-plan.json, kept by the google-ads-advisor skill.
+CRM funnel: the `crm` block is written by scripts/search_crm.py from HubSpot (the routine queries it); kept here.
 
 Credentials: env vars first (cloud routine), else 1Password "Marketing automation" via `op` (local).
   Google Ads: GOOGLE_ADS_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN / _CUSTOMER_ID (/ _LOGIN_CUSTOMER_ID)
@@ -203,6 +204,9 @@ def build_organic():
     tot = gsc(tok, site, {**win, "rowLimit": 1})
     totb = gsc(tok, site, {**win, "dimensionFilterGroups": brand_f, "rowLimit": 1})
     clicks = int(tot[0]["clicks"]) if tot else 0; bclicks = int(totb[0]["clicks"]) if totb else 0
+    ly = {"startDate": str(start - dt.timedelta(days=364)), "endDate": str(end - dt.timedelta(days=364))}
+    ly_tot = gsc(tok, site, {**ly, "rowLimit": 1}); ly_b = gsc(tok, site, {**ly, "dimensionFilterGroups": brand_f, "rowLimit": 1})
+    ly_nonbrand = (int(ly_tot[0]["clicks"]) - (int(ly_b[0]["clicks"]) if ly_b else 0)) if ly_tot else None
     nonbrand = [r for r in qrows if not BRAND_RE.search(r["keys"][0])]
     top_q = [{"query": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
               "position": round(r["position"], 1)} for r in sorted(nonbrand, key=lambda r: -r["clicks"])[:15]]
@@ -224,6 +228,7 @@ def build_organic():
         flags.append(f"Semrush block skipped: {e}")
     organic = {"window": {"start": str(start), "end": str(end), "days": DAYS}, "site": site,
                "clicks": clicks, "brand_clicks": bclicks, "nonbrand_clicks": clicks - bclicks,
+               "nonbrand_clicks_last_year": ly_nonbrand, "last_year_window": {"start": ly["startDate"], "end": ly["endDate"]},
                "weeks": weeks, "top_queries": top_q, "near_page_one": near, "top_pages": pages, "semrush": sem}
     return organic, queries
 
@@ -270,11 +275,13 @@ def main():
     skip = paid.pop("_skip", []) if status.get("paid") == "ok" else []
     overlap = build_overlap(terms, queries, skip) if terms and queries else prev.get("overlap")
     plan = json.load(open(PLAN)) if os.path.exists(PLAN) else {"items": []}
+    guide_path = os.path.join(ROOT, "data", "search-guide.json")
+    guide = json.load(open(guide_path)) if os.path.exists(guide_path) else None
     today = str(dt.date.today())
     out = {"updated": today if "ok" in status.values() else prev.get("updated"),
            "paid_updated": today if status["paid"] == "ok" else (prev.get("paid_updated")),
            "organic_updated": today if status["organic"] == "ok" else (prev.get("organic_updated")),
-           "paid": paid, "organic": organic, "overlap": overlap, "plan": plan}
+           "paid": paid, "organic": organic, "overlap": overlap, "crm": prev.get("crm"), "plan": plan, "guide": guide}
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     print(json.dumps({"status": "written", **status, "flags": flags,

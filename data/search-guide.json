@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-03",
+ "cadence": [
+  {"when": "Weekly (Mondays, automatic)", "what": "The Search tab rebuilds. Glance at spend against plan and any new high finding. Don't change anything because of one week: at about $100 a day, a week is mostly noise.", "who": "Routine; Kelsey reads"},
+  {"when": "Every 2 weeks", "what": "Search-term review and negatives (green changes). Ask the advisor to \"audit google ads\".", "who": "Advisor drafts, Kelsey applies"},
+  {"when": "Monthly", "what": "One proposal cycle: at most one yellow change per campaign and one red change in the account. Check the CRM funnel and the agency's monthly report.", "who": "Advisor drafts, Kelsey decides"},
+  {"when": "7 and 14 days after any change", "what": "Follow-up: did it do what we said? Put the before value back if it made things worse.", "who": "Advisor"},
+  {"when": "Quarterly", "what": "Budget split by product, conversion values, targets on this tab, and the agency question. Front-load structural changes into December and early January, before the January–May buying season.", "who": "Kelsey"}
+ ],
+ "sections": [
+  {"title": "How Google decides who sees the ads", "points": [
+   "Smart Bidding sets each bid automatically to win the conversions you tell it to count. It learns from about the last few weeks of results.",
+   "Big changes (bid strategy, which conversions count, conversion values, large budget swings) restart that learning. Results wobble for one to two weeks afterward, so make one big change at a time and wait.",
+   "Bidding needs volume. Around 30 conversions a month per campaign is where it gets steady; below that, keep settings simple."]},
+  {"title": "Conversions are the steering wheel", "points": [
+   "Primary conversions are what Google bids toward. Secondary ones are tracked but ignored by bidding.",
+   "Values tell Performance Max which conversions matter more. Today an Inkwell download is worth 100 and a demo request 1, so it chases downloads.",
+   "HubSpot stages (Lead, MQL, SQL) already flow into Google Ads as secondary conversions. They only count if the stage is reached within 90 days of the ad click."]},
+  {"title": "Keywords are not searches", "points": [
+   "You bid on keywords; people type search terms. Broad and phrase match let one keyword show for many searches, including ones you don't want.",
+   "Negative keywords block searches. They're the cheapest, safest fix and don't disturb learning.",
+   "The search-terms report shows what people really typed. 75% of that spend converted nothing in the last 90 days."]},
+  {"title": "Brand vs. everything else", "points": [
+   "Brand campaigns catch people already searching for inquirED. They're cheap and convert well, but they don't find new buyers.",
+   "Always read non-brand results on their own. A good-looking total can hide weak prospecting."]},
+  {"title": "Ads and pages must match", "points": [
+   "Google rates how well an ad matches the search and the landing page (Quality Score, ad strength). A mismatch costs more per click and converts less.",
+   "Add a new ad next to an old one instead of editing it; editing resets its history. Pause losers after 14 days. Pause, don't delete."]},
+  {"title": "Budget and Performance Max", "points": [
+   "\"Lost to budget\" is the share of searches the ad could have shown on but didn't because the daily budget ran out. Fix waste before adding money.",
+   "Performance Max runs across Search, YouTube, Display and Gmail and shows little detail. Watch for cheap junk clicks from apps and placements.",
+   "Keep Google's auto-apply recommendations off: they let Google change the account without anyone approving it."]},
+  {"title": "Words you'll see", "points": [
+   "CPC: cost per click. CTR: clicks divided by impressions. Cost per conversion (CPA): spend divided by conversions.",
+   "Impression share: the share of eligible searches where the ad showed. Learning: Google's status while bidding recalibrates after a change.",
+   "Green, yellow and red: this tab's risk tiers for a change (low risk; one per campaign then 14 days; one at a time in the account)."]}
+ ]
+}

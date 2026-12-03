@@ -1228,6 +1228,20 @@ const usd = (n) => n == null ? "—" : "$" + Math.round(n).toLocaleString("en-US
 const srPct = (n) => n == null ? "—" : Math.round(n * 100) + "%";
 const srEsc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const srSrc = (txt) => `<p class="sr-src">Source: ${txt}</p>`;
+// A target line under a card: green when on track, red when not. t = plan.targets[key].
+function srTarget(t, actual, pending) {
+  if (!t) return "";
+  const ok = actual == null ? null : (t.direction === "max" ? actual <= t.value : actual >= t.value);
+  const st = ok == null ? "" : ok ? "On track" : "Off track";
+  return `<div class="sr-target ${ok == null ? "" : ok ? "on" : "off"}" title="${srEsc(t.why || "")}">${srEsc(t.label)}${st ? ` · <b>${st}</b>` : ""}${pending ? ` <span class="sr-prop">proposed</span>` : ""}</div>`;
+}
+function srFunnel(c) {
+  const steps = [["Contacts from Google Ads", c.contacts], ["Reached MQL", c.reached.mql], ["Reached SQL", c.reached.sql], ["Reached opportunity", c.reached.opportunity], ["Reached customer", c.reached.customer]];
+  const max = c.contacts || 1;
+  return `<div class="sr-funnel">${steps.map(([l, n], i) => `<div class="sr-fstep"><div class="sr-flabel">${l}</div>
+    <div class="sr-fbar-wrap"><div class="sr-fbar" style="width:${Math.max(2, n / max * 100)}%"></div><span class="sr-fnum">${fmtN(n)}</span></div>
+    <div class="sr-fpct">${i ? `${Math.round(n / max * 100)}% of contacts${i > 1 && steps[i - 1][1] ? ` · ${Math.round(n / steps[i - 1][1] * 100)}% of the step before` : ""}` : ""}</div></div>`).join("")}</div>`;
+}
 const SR_TIER = { green: "Low risk", yellow: "One per campaign, then 14 days", red: "One at a time in the account", held: "Held", done: "Done" };
 function renderSearch(d) {
   charts.forEach((c) => c.destroy()); charts.length = 0;
@@ -1263,16 +1277,28 @@ function renderSearch(d) {
   const bothCols = [{ h: "Search", f: (r) => srEsc(r.term) }, { h: "Paid cost", num: 1, f: (r) => usd(r.paid_cost) }, { h: "Paid conv.", num: 1, f: (r) => r.paid_conv }, { h: "Organic position", num: 1, f: (r) => r.organic_position }, { h: "Organic clicks", num: 1, f: (r) => fmtN(r.organic_clicks) }];
   const gapCols = [{ h: "Search", f: (r) => srEsc(r.term) }, { h: "Paid cost", num: 1, f: (r) => usd(r.paid_cost) }, { h: "Paid conv.", num: 1, f: (r) => r.paid_conv }, { h: "Organic position", num: 1, f: (r) => r.organic_position ?? "Not ranking" }];
   const sem = o && o.semrush;
+  const T = plan.targets || {}, tp = !!plan.targets_status && /proposed/i.test(plan.targets_status);
+  const yoy = o && o.nonbrand_clicks_last_year ? o.nonbrand_clicks / o.nonbrand_clicks_last_year - 1 : null;
+  const c = d.crm, g = d.guide;
 
   view.innerHTML = `
     <div class="panel insight"><strong>Where search stands:</strong> ${verdict}</div>
     <div class="cards">
-      ${p ? card("Ad spend", usd(p.spend), "", `${p.window.days} days · ${pw}`) : ""}
-      ${p ? card("Non-brand cost per conversion", usd(p.nonbrand.cpa), "", `${usd(p.nonbrand.spend)} for ${Math.round(p.nonbrand.conversions)} conversions`) : ""}
-      ${p ? card("Brand share of conversions", srPct(nbShare), "", `${Math.round(p.brand.conversions)} brand conversions for ${usd(p.brand.spend)}`) : ""}
-      ${o ? card("Organic non-brand clicks", fmtN(o.nonbrand_clicks), "", `${fmtN(o.brand_clicks)} more on brand searches · ${ow}`) : ""}
-      ${sem ? card("Tracked keywords in the top 10", `${fmtN(sem.top10)} of ${fmtN(sem.tracked)}`, "", `Semrush · ${sem.period}`) : ""}
+      ${p ? card("Ad spend", usd(p.spend), srTarget(T.spend_90d, p.spend, tp), `${p.window.days} days · ${pw}`) : ""}
+      ${p ? card("Non-brand cost per conversion", usd(p.nonbrand.cpa), srTarget(T.nonbrand_cpa, p.nonbrand.cpa, tp), `${usd(p.nonbrand.spend)} for ${Math.round(p.nonbrand.conversions)} conversions`) : ""}
+      ${p ? card("Brand share of conversions", srPct(nbShare), srTarget(T.brand_share, nbShare, tp), `${Math.round(p.brand.conversions)} brand conversions for ${usd(p.brand.spend)}`) : ""}
+      ${o ? card("Organic non-brand clicks", fmtN(o.nonbrand_clicks), srTarget(T.organic_nonbrand_yoy, yoy, tp), `${yoy == null ? "" : `${yoy >= 0 ? "Up" : "Down"} ${srPct(Math.abs(yoy))} on the same 90 days last year · `}${fmtN(o.brand_clicks)} more on brand searches`) : ""}
+      ${sem ? card("Tracked keywords in the top 10", `${fmtN(sem.top10)} of ${fmtN(sem.tracked)}`, srTarget(T.keywords_top10, sem.top10, tp), `Semrush · ${sem.period}`) : ""}
     </div>
+    ${tp ? `<p class="muted sr-tnote">${srEsc(plan.targets_status)} Hover a target to see why it was set.</p>` : ""}
+
+    ${c ? `<div class="panel"><h3>Where Google Ads contacts end up in HubSpot</h3>
+      <p class="insight">${fmtN(c.contacts)} contacts came in from Google Ads between ${c.window.start} and ${c.window.end}. ${fmtN(c.reached.mql)} reached MQL and ${fmtN(c.reached.customer)} reached customer. Deals created in that year on those contacts: ${c.deals.won.count} won (${usd(c.deals.won.amount)}), ${c.deals.open.count} open (${usd(c.deals.open.amount)}) and ${c.deals.lost.count} lost.</p>
+      <div class="grid2"><div>${srFunnel(c)}</div>
+      <div><h4>Current stage by Google Ads campaign</h4><table class="cp-tbl"><thead><tr><th>Campaign</th><th class="num">Lead</th><th class="num">MQL</th><th class="num">Opp.</th><th class="num">Customer</th></tr></thead>
+        <tbody>${c.by_campaign.map((r) => `<tr><td>${srEsc(r.source)}</td><td class="num">${r.lead}</td><td class="num">${r.mql}</td><td class="num">${r.opportunity}</td><td class="num">${r.customer}</td></tr>`).join("")}</tbody></table></div></div>
+      <p class="muted">Read with care: a contact counts as "customer" when their school or district is a customer, so some were customers before they clicked (seven came through brand search). Deals are associated with these contacts, not proven to come from the ad. Most opportunities and customers so far came from the older social studies campaign (14 of 15 opportunities, 16 of 26 customers); the Sonar campaigns started in April 2026, and district deals take months.</p>
+      ${srSrc(`HubSpot CRM (contacts by original source = paid search, Google Ads campaign drill-down; lifecycle "date entered" fields; associated deals), pulled ${c.pulled}. ${srEsc(c.definition)}`)}</div>` : ""}
 
     <div class="panel"><h3>Plan: ${srEsc(plan.proposal || "")}</h3>
       <p class="insight">${srEsc(plan.phase || "")} Green changes are low risk to bidding. Yellow is one change per campaign, then 14 days. Red is one change at a time in the whole account, because changing conversion goals or bidding resets Google's learning.</p>
@@ -1311,7 +1337,13 @@ function renderSearch(d) {
       </div>
       <h4>Top landing pages from search</h4><table class="cp-tbl">${th(pgCols)}<tbody>${qRows(o.top_pages, pgCols)}</tbody></table>
       ${sem ? `<h4>Semrush tracked keywords by topic (${sem.period})</h4><table class="cp-tbl"><thead><tr><th>Topic</th><th class="num">Tracked</th><th class="num">Top 10</th></tr></thead><tbody>${sem.topics.map((t) => `<tr><td>${srEsc(t.topic)}</td><td class="num">${t.tracked}</td><td class="num">${t.top10}</td></tr>`).join("")}</tbody></table>` : ""}
-      ${srSrc(`Google Search Console (${o.site}), ${ow}, pulled ${d.organic_updated}${sem ? `; Semrush Position Tracking via the monthly digest (data/monthly-digest.json, ${sem.period})` : ""}.`)}</div>` : ""}`;
+      ${srSrc(`Google Search Console (${o.site}), ${ow} (last year: ${o.last_year_window ? `${o.last_year_window.start} to ${o.last_year_window.end}` : "n/a"}), pulled ${d.organic_updated}${sem ? `; Semrush Position Tracking via the monthly digest (data/monthly-digest.json, ${sem.period})` : ""}.`)}</div>` : ""}
+
+    ${g ? `<div class="panel"><h3>Google Ads: what to know</h3>
+      <h4>How often to look, and what to do</h4>
+      <table class="cp-tbl sr-plan"><thead><tr><th>When</th><th>What</th><th>Who</th></tr></thead><tbody>${g.cadence.map((r) => `<tr><td><strong>${srEsc(r.when)}</strong></td><td>${srEsc(r.what)}</td><td>${srEsc(r.who)}</td></tr>`).join("")}</tbody></table>
+      ${g.sections.map((sec) => `<details class="ss-drill"><summary>${srEsc(sec.title)}</summary><ul class="sr-ev">${sec.points.map((pt) => `<li>${srEsc(pt)}</li>`).join("")}</ul></details>`).join("")}
+      ${srSrc(`data/search-guide.json, written with the google-ads-advisor skill's guardrails (Google Ads help: learning period, conversion goals, auto-apply), updated ${g.updated}.`)}</div>` : ""}`;
 
   if (p) mkChart("srPaidWeeks", { type: "bar", data: { labels: p.weeks.map((w) => w.week + (w.complete === false ? " (partial)" : "")), datasets: [
     { type: "line", label: "Spend ($)", data: p.weeks.map((w) => w.spend), borderColor: "#5B5A9E", backgroundColor: "#5B5A9E", yAxisID: "y1", tension: 0.2 },
