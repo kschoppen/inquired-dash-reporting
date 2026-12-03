@@ -1,5 +1,5 @@
 {
-  "_how_to_use": "Add one object per Tier 1 account. id is the HubSpot company id. Optional: treat_as \"new\" (for parent districts where schools buy), parent true, note, angle, next_move. The page shows these at the top with their dossier.",
+  "_how_to_use": "Add one object per Tier 1 account. id is the HubSpot company id. Optional: treat_as \"new\" (for parent districts where schools buy), parent true, note, angle, next_move. The page shows these at the top with their dossier. exclude hides an account from every lane; add {id, name, reason}. Hidden accounts are counted on the page.",
   "accounts": [
     {
       "id": "912941834",
@@ -9,6 +9,123 @@
       "note": "Parent district. The district does not purchase; individual schools can.",
       "angle": "",
       "next_move": ""
+    }
+  ],
+  "exclude": [
+    {
+      "id": "4888761384",
+      "name": "Inquired",
+      "reason": "internal record"
+    },
+    {
+      "id": "916538977",
+      "name": "Inquired",
+      "reason": "internal record"
+    },
+    {
+      "id": "4821446791",
+      "name": "Wqi",
+      "reason": "junk record"
+    },
+    {
+      "id": "5571444047",
+      "name": "Bss.k12.oh.us",
+      "reason": "junk record, named by web address"
+    },
+    {
+      "id": "5246868782",
+      "name": "Kinnschools.org",
+      "reason": "junk record, named by web address"
+    },
+    {
+      "id": "16948587574",
+      "name": "Forsythr3",
+      "reason": "junk record"
+    },
+    {
+      "id": "19544682379",
+      "name": "Cccs",
+      "reason": "junk record"
+    },
+    {
+      "id": "8976025107",
+      "name": "Ma",
+      "reason": "junk record"
+    },
+    {
+      "id": "6930596436",
+      "name": "Wisconsin",
+      "reason": "state name, not a buyer"
+    },
+    {
+      "id": "19249485417",
+      "name": "Menta Group",
+      "reason": "not a district"
+    },
+    {
+      "id": "33357796655",
+      "name": "Studies Weekly",
+      "reason": "partner or competitor"
+    },
+    {
+      "id": "18843361691",
+      "name": "Colorado Parks And Wildlife",
+      "reason": "not a school buyer"
+    },
+    {
+      "id": "3841203011",
+      "name": "University Of Michigan",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "18861876146",
+      "name": "Eastern Kentucky University",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "14977703604",
+      "name": "Florida International University",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "1102555752",
+      "name": "Western Governors University",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "2543936698",
+      "name": "The University Of Chicago",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "4132258699",
+      "name": "University Of Pittsburgh",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "21350986937",
+      "name": "University Of The Bahamas",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "1874318868",
+      "name": "Arizona State University",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "3792803454",
+      "name": "University Of Hawaii System",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "15401817362",
+      "name": "Framingham State University",
+      "reason": "higher education, not a K-12 buyer"
+    },
+    {
+      "id": "33489955194",
+      "name": "Studies Weekly",
+      "reason": "partner or competitor (second record)"
     }
   ]
 }

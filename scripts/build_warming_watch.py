@@ -101,6 +101,7 @@ def main():
     today = datetime.date.today().isoformat()
     tier1 = load_json("warming-watch-tier1.json", {"accounts": []})
     t1 = {str(a["id"]): a for a in tier1.get("accounts", []) if a.get("id")}
+    hidden = {str(x["id"]) for x in tier1.get("exclude", []) if x.get("id")}
     owners = load_json("hubspot-owners.json", {})
     state_prev = load_json("warming-watch-state.json", {"date": None, "stages": {}})
 
@@ -113,6 +114,9 @@ def main():
     for c in companies:
         p, cid = c["properties"], c["id"]
         ov = t1.get(cid, {})
+        if cid in hidden:
+            excluded["hidden by your exclude list"] += 1
+            continue
         if p.get("mqa_lifecycle_stage") == "Opportunity":
             excluded["with sales (Opportunity)"] += 1
             continue
@@ -160,7 +164,8 @@ def main():
 
     # entered / cooling vs the last run
     prev = state_prev.get("stages", {})
-    have_prev = bool(prev)
+    same_day = state_prev.get("date") == today  # a rerun on the same day is not a new snapshot
+    have_prev = bool(prev) and not same_day
     rank = {"Cold": 0, "Curious": 1, "Warm": 2, "Hot": 3}
     entered_hot = cooling = 0
     for a in accounts:
@@ -235,8 +240,9 @@ def main():
     }
     with open(os.path.join(DATA, "warming-watch.json"), "w") as f:
         json.dump(result, f, indent=1)
-    with open(os.path.join(DATA, "warming-watch-state.json"), "w") as f:
-        json.dump({"date": today, "stages": {a["id"]: a["stage"] for a in accounts}}, f)
+    if not same_day:  # keep the day's first snapshot as the baseline for the next run
+        with open(os.path.join(DATA, "warming-watch-state.json"), "w") as f:
+            json.dump({"date": today, "stages": {a["id"]: a["stage"] for a in accounts}}, f)
     print(f"{len(accounts)} accounts scored, {len(keep)} kept; new {summary['new']}; cross {summary['cross']}; "
           f"check {summary['check']}; excluded {dict(excluded)}")
 

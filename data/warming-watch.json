@@ -20,25 +20,26 @@
  },
  "summary": {
   "new": {
-   "Hot": 80,
-   "Warm": 118,
+   "Hot": 71,
+   "Warm": 106,
    "Curious": 270,
    "Cold": 553
   },
   "cross": {
    "Hot": 22,
-   "Warm": 22,
+   "Warm": 21,
    "Curious": 42,
    "Cold": 22
   },
-  "check": 19,
+  "check": 18,
   "entered_hot": null,
   "cooling": null,
-  "hot_no_touch": 31,
-  "cross_warm_plus": 44,
+  "hot_no_touch": 26,
+  "cross_warm_plus": 43,
   "tier1": 1
  },
  "excluded": {
+  "hidden by your exclude list": 23,
   "no segment": 252,
   "with sales (Opportunity)": 25
  },
@@ -1181,39 +1182,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "3841203011",
-   "name": "University Of Michigan",
-   "segment": "Other",
-   "state": "MI",
-   "lifecycle": "Aware",
-   "score": 60,
-   "stage": "Hot",
-   "signals": [
-    "2+ Leads Created Last 90 days",
-    "Marked \"Yes, Reviewing\"",
-    "Upcoming Adoption"
-   ],
-   "contacts": 25,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": true,
-   "last_contacted": "2026-11-25",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/3841203011",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "8976019291",
    "name": "Yonkers Public Schools",
    "segment": "Enterprise",
@@ -1282,39 +1250,6 @@
    "no_touch_30d": true
   },
   {
-   "id": "4888761384",
-   "name": "Inquired",
-   "segment": "Enterprise",
-   "state": "IL",
-   "lifecycle": "Customer",
-   "score": 55,
-   "stage": "Hot",
-   "signals": [
-    "2+ DL's w Form Submissions",
-    "2+ Leads Created Last 90 days",
-    "Upcoming Adoption"
-   ],
-   "contacts": 93,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "check",
-   "interested_in_inkwell": true,
-   "last_contacted": "2026-12-03",
-   "owner": "Jason Long",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/4888761384",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "25662516627",
    "name": "Schenectady City School District",
    "segment": "Medium",
@@ -1380,39 +1315,6 @@
    "url": "https://app.hubspot.com/contacts/4451852/company/2531052041",
    "moved": null,
    "no_touch_30d": false
-  },
-  {
-   "id": "5571444047",
-   "name": "Bss.k12.oh.us",
-   "segment": "Small",
-   "state": "OH",
-   "lifecycle": "Engaged",
-   "score": 50,
-   "stage": "Hot",
-   "signals": [
-    "High Intent DL",
-    "Marked \"Yes, Reviewing\"",
-    "Upcoming Adoption"
-   ],
-   "contacts": 3,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-10-14",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/5571444047",
-   "moved": null,
-   "no_touch_30d": true
   },
   {
    "id": "1740173590",
@@ -1969,38 +1871,6 @@
    "no_touch_30d": true
   },
   {
-   "id": "4821446791",
-   "name": "Wqi",
-   "segment": "Medium",
-   "state": "WI",
-   "lifecycle": "MQA",
-   "score": 50,
-   "stage": "Hot",
-   "signals": [
-    "Marked \"Yes, Reviewing\"",
-    "Upcoming Adoption"
-   ],
-   "contacts": 28,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-11-27",
-   "owner": "Gianna Miller",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/4821446791",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "1036640116",
    "name": "Antioch School District",
    "segment": "Medium",
@@ -2097,38 +1967,6 @@
    "url": "https://app.hubspot.com/contacts/4451852/company/1088118936",
    "moved": null,
    "no_touch_30d": false
-  },
-  {
-   "id": "18861876146",
-   "name": "Eastern Kentucky University",
-   "segment": "Other",
-   "state": "KY",
-   "lifecycle": "MQA",
-   "score": 45,
-   "stage": "Hot",
-   "signals": [
-    "Clicked Email or 5+ Clicks",
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 2,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": null,
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/18861876146",
-   "moved": null,
-   "no_touch_30d": true
   },
   {
    "id": "1318877120",
@@ -2389,38 +2227,6 @@
    "no_touch_30d": true
   },
   {
-   "id": "18843361691",
-   "name": "Colorado Parks And Wildlife",
-   "segment": "Other",
-   "state": "CO",
-   "lifecycle": "MQA",
-   "score": 40,
-   "stage": "Hot",
-   "signals": [
-    "Marked \"Yes, Reviewing\"",
-    "Upcoming Adoption"
-   ],
-   "contacts": 4,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-04-22",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/18843361691",
-   "moved": null,
-   "no_touch_30d": true
-  },
-  {
    "id": "5135113865",
    "name": "Davison Community Schools",
    "segment": "Medium",
@@ -2579,38 +2385,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "14977703604",
-   "name": "Florida International University",
-   "segment": "Other",
-   "state": "FL",
-   "lifecycle": "MQA",
-   "score": 40,
-   "stage": "Hot",
-   "signals": [
-    "Marked \"Yes, Reviewing\"",
-    "Upcoming Adoption"
-   ],
-   "contacts": 3,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": null,
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/14977703604",
-   "moved": null,
-   "no_touch_30d": true
-  },
-  {
    "id": "8976058552",
    "name": "Forest Lake Public School District",
    "segment": "Medium",
@@ -2766,71 +2540,6 @@
    "angle": null,
    "next_move": null,
    "url": "https://app.hubspot.com/contacts/4451852/company/8976097637",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "916538977",
-   "name": "Inquired",
-   "segment": "Small",
-   "state": "IL",
-   "lifecycle": "Aware",
-   "score": 40,
-   "stage": "Hot",
-   "signals": [
-    "2+ Leads Created Last 90 days",
-    "Clicked Email or 5+ Clicks",
-    "Upcoming Adoption"
-   ],
-   "contacts": 122,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": true,
-   "last_contacted": "2026-12-02",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/916538977",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "5246868782",
-   "name": "Kinnschools.org",
-   "segment": "Small",
-   "state": "IL",
-   "lifecycle": "MQA",
-   "score": 40,
-   "stage": "Hot",
-   "signals": [
-    "High Intent DL",
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 2,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-11-16",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/5246868782",
    "moved": null,
    "no_touch_30d": false
   },
@@ -3462,37 +3171,6 @@
    "angle": null,
    "next_move": null,
    "url": "https://app.hubspot.com/contacts/4451852/company/3271964248",
-   "moved": null,
-   "no_touch_30d": true
-  },
-  {
-   "id": "1102555752",
-   "name": "Western Governors University",
-   "segment": "Other",
-   "state": "UT",
-   "lifecycle": "Engaged",
-   "score": 40,
-   "stage": "Hot",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 16,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2025-03-17",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/1102555752",
    "moved": null,
    "no_touch_30d": true
   },
@@ -4386,37 +4064,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "19544682379",
-   "name": "Cccs",
-   "segment": "Other",
-   "state": "OR",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 2,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-10-21",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/19544682379",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "8976268840",
    "name": "Chautauqua Lake Central School District",
    "segment": "Small",
@@ -4830,68 +4477,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "16948587574",
-   "name": "Forsythr3",
-   "segment": "Small",
-   "state": "MO",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 4,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2024-02-21",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/16948587574",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "15401817362",
-   "name": "Framingham State University",
-   "segment": "Other",
-   "state": "MA",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 4,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2024-05-24",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/15401817362",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "8976314154",
    "name": "Frederick County Public Schools",
    "segment": "Large",
@@ -4943,7 +4528,7 @@
    ],
    "lane": "new",
    "interested_in_inkwell": false,
-   "last_contacted": "2026-12-02",
+   "last_contacted": "2026-12-03",
    "owner": "Gianna Miller",
    "tier1": false,
    "parent": false,
@@ -5168,37 +4753,6 @@
    "angle": null,
    "next_move": null,
    "url": "https://app.hubspot.com/contacts/4451852/company/20156875915",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "33357796655",
-   "name": "Herkimer Boces",
-   "segment": "Other",
-   "state": "NY",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 2,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2025-05-19",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/33357796655",
    "moved": null,
    "no_touch_30d": false
   },
@@ -5489,37 +5043,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "8976025107",
-   "name": "Ma",
-   "segment": "Other",
-   "state": "MA",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 2,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-11-25",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/8976025107",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "5172504512",
    "name": "Maine School Administrative District 51",
    "segment": "Small",
@@ -5609,39 +5132,6 @@
    "angle": null,
    "next_move": null,
    "url": "https://app.hubspot.com/contacts/4451852/company/8976229657",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "19249485417",
-   "name": "Menta Group",
-   "segment": "Other",
-   "state": "IL",
-   "lifecycle": "Customer",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Clicked Email or 5+ Clicks",
-    "Upcoming Adoption"
-   ],
-   "contacts": 16,
-   "owns": [
-    "IJ"
-   ],
-   "eligible": [
-    "Ink",
-    "GF8"
-   ],
-   "lane": "cross",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-09-02",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/19249485417",
    "moved": null,
    "no_touch_30d": false
   },
@@ -6441,37 +5931,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "2543936698",
-   "name": "The University Of Chicago",
-   "segment": "Other",
-   "state": "IL",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 6,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2020-08-05",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/2543936698",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "8975973804",
    "name": "Tukwila School District",
    "segment": "Medium",
@@ -6500,68 +5959,6 @@
    "angle": null,
    "next_move": null,
    "url": "https://app.hubspot.com/contacts/4451852/company/8975973804",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "4132258699",
-   "name": "University Of Pittsburgh",
-   "segment": "Other",
-   "state": "PA",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 8,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2024-03-05",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/4132258699",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "21350986937",
-   "name": "University Of The Bahamas",
-   "segment": "Other",
-   "state": "International",
-   "lifecycle": "Aware",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 1,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2026-11-25",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/21350986937",
    "moved": null,
    "no_touch_30d": false
   },
@@ -6786,37 +6183,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "6930596436",
-   "name": "Wisconsin",
-   "segment": "Other",
-   "state": "WI",
-   "lifecycle": "Engaged",
-   "score": 30,
-   "stage": "Warm",
-   "signals": [
-    "Marked \"Yes, Reviewing\""
-   ],
-   "contacts": 1,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": null,
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/6930596436",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "8976313860",
    "name": "Aptakisic-tripp School District 102",
    "segment": "Medium",
@@ -6845,38 +6211,6 @@
    "angle": null,
    "next_move": null,
    "url": "https://app.hubspot.com/contacts/4451852/company/8976313860",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "1874318868",
-   "name": "Arizona State University",
-   "segment": "Other",
-   "state": "AZ",
-   "lifecycle": "MQA",
-   "score": 25,
-   "stage": "Warm",
-   "signals": [
-    "2+ Leads Created Last 90 days",
-    "Upcoming Adoption"
-   ],
-   "contacts": 16,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2025-11-19",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/1874318868",
    "moved": null,
    "no_touch_30d": false
   },
@@ -7840,38 +7174,6 @@
    "no_touch_30d": false
   },
   {
-   "id": "33489955194",
-   "name": "Studies Weekly",
-   "segment": "Other",
-   "state": "MO",
-   "lifecycle": "MQA",
-   "score": 25,
-   "stage": "Warm",
-   "signals": [
-    "2+ Leads Created Last 90 days",
-    "Upcoming Adoption"
-   ],
-   "contacts": 13,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": false,
-   "last_contacted": "2025-05-14",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/33489955194",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
    "id": "1169782551",
    "name": "The School District Of Philadelphia",
    "segment": "Enterprise",
@@ -7964,38 +7266,6 @@
    "angle": null,
    "next_move": null,
    "url": "https://app.hubspot.com/contacts/4451852/company/8976247654",
-   "moved": null,
-   "no_touch_30d": false
-  },
-  {
-   "id": "3792803454",
-   "name": "University Of Hawaii System",
-   "segment": "Other",
-   "state": "HI",
-   "lifecycle": "MQA",
-   "score": 25,
-   "stage": "Warm",
-   "signals": [
-    "2+ Leads Created Last 90 days",
-    "Upcoming Adoption"
-   ],
-   "contacts": 10,
-   "owns": [],
-   "eligible": [
-    "IJ",
-    "Ink",
-    "GF8"
-   ],
-   "lane": "new",
-   "interested_in_inkwell": true,
-   "last_contacted": "2026-11-10",
-   "owner": "LJ Grab",
-   "tier1": false,
-   "parent": false,
-   "note": null,
-   "angle": null,
-   "next_move": null,
-   "url": "https://app.hubspot.com/contacts/4451852/company/3792803454",
    "moved": null,
    "no_touch_30d": false
   },
@@ -8441,18 +7711,18 @@
   {
    "date": "2026-12-03",
    "new": {
-    "Hot": 80,
-    "Warm": 118,
+    "Hot": 71,
+    "Warm": 106,
     "Curious": 270,
     "Cold": 553
    },
    "cross": {
     "Hot": 22,
-    "Warm": 22,
+    "Warm": 21,
     "Curious": 42,
     "Cold": 22
    },
-   "check": 19,
+   "check": 18,
    "entered_hot": null,
    "cooling": null
   }
