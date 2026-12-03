@@ -179,6 +179,8 @@ function weekly() {
   return `<h3 class="sub">By week</h3><div class="tw"><table class="grid"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     <p class="src">${esc(w.note)}</p><p class="small">${ext(w.listUrl, w.listLabel)} <span class="muted">${esc(w.listNote || "")}</span></p>`;
 }
+const HS = "https://app.hubspot.com/contacts/4451852/record/0-2/";
+const acct = (r) => D.companyIds && D.companyIds[r[0]] ? `<strong>${ext(HS + D.companyIds[r[0]], r[1])}</strong>` : `<strong>${esc(r[1])}</strong>`;
 const nameCells = (k) => `<td class="who" data-k="${esc(k)}"><span class="muted">…</span></td><td class="def" data-k="${esc(k)}"></td>`;
 const WHEN = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 function showNames(rows) {
@@ -224,9 +226,9 @@ function render() {
       <p class="hublink">${ext(HUB + "/sales/weekly-sync/", "Open on the hub to assign or mark actioned")}</p></header>` +
     banners() + review() +
     `<ul class="lead">${d.headline.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
-    `<section><h2 class="sec-h">Numbers</h2><ul class="stats">${d.cards.map((c) => `<li class="stat s-${esc(c.tone)}"><strong class="big">${esc(c.big)}</strong><span class="lab">${esc(c.label)}</span><span class="muted small">${esc(c.note)}</span></li>`).join("")}</ul>${weekly()}</section>` +
-    accounts(d.accounts, (r) => `<td><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td class="did">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
-    accounts(d.warm, (r) => `<td><strong>${esc(r[1])}</strong></td><td class="did">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
+    `<section><h2 class="sec-h">Numbers</h2><p class="muted small def">${esc(d.hihDefinition || "")}</p><ul class="stats">${d.cards.map((c) => `<li class="stat s-${esc(c.tone)}"><strong class="big">${esc(c.big)}</strong><span class="lab">${esc(c.label)}</span><span class="muted small">${esc(c.note)}</span></li>`).join("")}</ul>${weekly()}</section>` +
+    accounts(d.accounts, (r) => `<td>${acct(r)}</td><td>${esc(r[2])}</td><td class="did">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
+    accounts(d.warm, (r) => `<td>${acct(r)}</td><td class="did">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
     states + cal + flags + asks + lost +
     `<section><h2 class="sec-h">Notes</h2><ul class="dots">${d.notes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>`;
 }

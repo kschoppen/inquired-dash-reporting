@@ -717,5 +717,20 @@
       "Starbridge sync date (Jul. 28) is from Nov. 11: confirm it is still true.",
       "Comms rows come from the Asana Editorial Calendar pull on Dec. 3: check dates have not moved."
     ]
-  }
+  },
+  "companyIds": {
+    "corvallis": "61434743404",
+    "niagara-wheatfield": "5667588871",
+    "acton-boxborough": "2101593025",
+    "new-bedford": "5135945077",
+    "madison-metropolitan": "5246868553",
+    "irvington": "3206708915",
+    "dolores-county": "8976224645",
+    "granite": "4016843373",
+    "jenison": "3945211363",
+    "aurora": "3258869623",
+    "palm-beach": "60928100247",
+    "grand-ledge": "8975966857"
+  },
+  "hihDefinition": "HIH means High-Intent Handraiser: a contact whose marketing intent tier is High, mostly because they filled in a form that asks to talk to us (Contact Sales, Contact Us, a demo or an Experience a Lesson request). Counts leave out test addresses, blank or placeholder names, and personal email addresses with no company."
 }
