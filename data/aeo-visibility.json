@@ -1,66 +1,66 @@
 {
   "updated": "2026-12-03",
   "window": {
-    "start": "2026-11-04",
-    "end": "2026-12-02",
-    "days": 29
+    "start": "2026-11-03",
+    "end": "2026-11-30",
+    "days": 28
   },
-  "status": "baseline",
-  "source": "HubSpot AEO prompt export (manual CSV), rolled up by aeo-coach scripts/aeo_rollup.py",
+  "status": "monthly",
+  "source": "HubSpot AEO API (aeo_pull.py), rolled up by the aeo-coach skill (aeo_rollup.py)",
   "portfolio": {
-    "runs": 2150,
-    "named": 365,
-    "cited": 482,
-    "attributed": 315,
-    "cited_not_named": 167,
-    "named_rate": 0.169767,
+    "runs": 2100,
+    "named": 349,
+    "cited": 456,
+    "attributed": 300,
+    "cited_not_named": 156,
+    "named_rate": 0.16619,
     "named_ci": [
-      0.15449,
-      0.186222
+      0.150882,
+      0.182718
     ],
-    "cited_rate": 0.224186,
+    "cited_rate": 0.217143,
     "cited_ci": [
-      0.207058,
-      0.242297
+      0.200034,
+      0.235285
     ]
   },
   "product": {
     "Inkwell": {
-      "runs": 1720,
-      "named": 222,
-      "cited": 307,
-      "attributed": 202,
-      "cited_not_named": 105,
-      "named_rate": 0.12907,
+      "runs": 1680,
+      "named": 213,
+      "cited": 289,
+      "attributed": 192,
+      "cited_not_named": 97,
+      "named_rate": 0.126786,
       "named_ci": [
-        0.114048,
-        0.145745
+        0.111722,
+        0.143552
       ],
-      "cited_rate": 0.178488,
+      "cited_rate": 0.172024,
       "cited_ci": [
-        0.161114,
-        0.197295
+        0.15473,
+        0.190814
       ]
     },
     "Inquiry Journeys": {
-      "runs": 344,
-      "named": 143,
-      "cited": 175,
-      "attributed": 113,
-      "cited_not_named": 62,
-      "named_rate": 0.415698,
+      "runs": 336,
+      "named": 136,
+      "cited": 167,
+      "attributed": 108,
+      "cited_not_named": 59,
+      "named_rate": 0.404762,
       "named_ci": [
-        0.364828,
-        0.468429
+        0.353641,
+        0.458036
       ],
-      "cited_rate": 0.508721,
+      "cited_rate": 0.497024,
       "cited_ci": [
-        0.456088,
-        0.561161
+        0.443899,
+        0.550216
       ]
     },
     "Great First Eight": {
-      "runs": 86,
+      "runs": 84,
       "named": 0,
       "cited": 0,
       "attributed": 0,
@@ -68,135 +68,135 @@
       "named_rate": 0.0,
       "named_ci": [
         0.0,
-        0.042758
+        0.043732
       ],
       "cited_rate": 0.0,
       "cited_ci": [
         0.0,
-        0.042758
+        0.043732
       ]
     }
   },
   "phase": {
-    "Evaluation": {
-      "runs": 430,
-      "named": 77,
+    "Decision": {
+      "runs": 84,
+      "named": 70,
       "cited": 83,
-      "attributed": 63,
-      "cited_not_named": 20,
-      "named_rate": 0.17907,
+      "attributed": 69,
+      "cited_not_named": 14,
+      "named_rate": 0.833333,
       "named_ci": [
-        0.145721,
-        0.218102
+        0.73947,
+        0.898043
       ],
-      "cited_rate": 0.193023,
+      "cited_rate": 0.988095,
       "cited_ci": [
-        0.158504,
-        0.232979
-      ]
-    },
-    "Awareness": {
-      "runs": 946,
-      "named": 8,
-      "cited": 119,
-      "attributed": 1,
-      "cited_not_named": 118,
-      "named_rate": 0.008457,
-      "named_ci": [
-        0.004291,
-        0.016598
-      ],
-      "cited_rate": 0.125793,
-      "cited_ci": [
-        0.106163,
-        0.14845
+        0.935605,
+        0.997895
       ]
     },
     "Consideration": {
-      "runs": 688,
-      "named": 208,
-      "cited": 195,
-      "attributed": 180,
-      "cited_not_named": 15,
-      "named_rate": 0.302326,
+      "runs": 672,
+      "named": 197,
+      "cited": 186,
+      "attributed": 170,
+      "cited_not_named": 16,
+      "named_rate": 0.293155,
       "named_ci": [
-        0.269183,
-        0.337663
+        0.259991,
+        0.32867
       ],
-      "cited_rate": 0.28343,
+      "cited_rate": 0.276786,
       "cited_ci": [
-        0.25103,
-        0.318236
+        0.244299,
+        0.311809
       ]
     },
-    "Decision": {
-      "runs": 86,
-      "named": 72,
-      "cited": 85,
-      "attributed": 71,
-      "cited_not_named": 14,
-      "named_rate": 0.837209,
+    "Evaluation": {
+      "runs": 420,
+      "named": 74,
+      "cited": 76,
+      "attributed": 60,
+      "cited_not_named": 16,
+      "named_rate": 0.17619,
       "named_ci": [
-        0.745103,
-        0.900479
+        0.142736,
+        0.215514
       ],
-      "cited_rate": 0.988372,
+      "cited_rate": 0.180952,
       "cited_ci": [
-        0.937036,
-        0.997944
+        0.147079,
+        0.220609
+      ]
+    },
+    "Awareness": {
+      "runs": 924,
+      "named": 8,
+      "cited": 111,
+      "attributed": 1,
+      "cited_not_named": 110,
+      "named_rate": 0.008658,
+      "named_ci": [
+        0.004394,
+        0.016991
+      ],
+      "cited_rate": 0.12013,
+      "cited_ci": [
+        0.100724,
+        0.142681
       ]
     }
   },
   "engine": {
-    "Gemini": {
-      "runs": 725,
-      "named": 134,
-      "cited": 173,
-      "attributed": 119,
-      "cited_not_named": 54,
-      "named_rate": 0.184828,
-      "named_ci": [
-        0.15826,
-        0.214718
-      ],
-      "cited_rate": 0.238621,
-      "cited_ci": [
-        0.209023,
-        0.270974
-      ]
-    },
     "Perplexity": {
-      "runs": 725,
-      "named": 112,
-      "cited": 196,
-      "attributed": 89,
-      "cited_not_named": 107,
-      "named_rate": 0.154483,
+      "runs": 700,
+      "named": 103,
+      "cited": 177,
+      "attributed": 79,
+      "cited_not_named": 98,
+      "named_rate": 0.147143,
       "named_ci": [
-        0.130003,
-        0.182605
+        0.122827,
+        0.17531
       ],
-      "cited_rate": 0.270345,
+      "cited_rate": 0.252857,
       "cited_ci": [
-        0.239289,
-        0.303822
+        0.222067,
+        0.286345
       ]
     },
     "ChatGPT": {
       "runs": 700,
-      "named": 119,
-      "cited": 113,
-      "attributed": 107,
+      "named": 118,
+      "cited": 114,
+      "attributed": 108,
       "cited_not_named": 6,
-      "named_rate": 0.17,
+      "named_rate": 0.168571,
       "named_ci": [
-        0.143992,
-        0.19961
+        0.142664,
+        0.198097
       ],
-      "cited_rate": 0.161429,
+      "cited_rate": 0.162857,
       "cited_ci": [
-        0.136032,
-        0.190521
+        0.137357,
+        0.192037
+      ]
+    },
+    "Gemini": {
+      "runs": 700,
+      "named": 128,
+      "cited": 165,
+      "attributed": 113,
+      "cited_not_named": 52,
+      "named_rate": 0.182857,
+      "named_ci": [
+        0.155978,
+        0.213198
+      ],
+      "cited_rate": 0.235714,
+      "cited_ci": [
+        0.205767,
+        0.268547
       ]
     }
   },
@@ -204,7 +204,66 @@
     "inkwell": 4,
     "of": 20
   },
-  "prev": null,
+  "changes": [
+    {
+      "cell": "portfolio",
+      "was": 0.169767,
+      "now": 0.16619,
+      "change_pts": -0.4,
+      "verdict": "not distinguishable from noise"
+    },
+    {
+      "cell": "product: Inkwell",
+      "was": 0.12907,
+      "now": 0.126786,
+      "change_pts": -0.2,
+      "verdict": "not distinguishable from noise"
+    },
+    {
+      "cell": "product: Inquiry Journeys",
+      "was": 0.415698,
+      "now": 0.404762,
+      "change_pts": -1.1,
+      "verdict": "not distinguishable from noise"
+    },
+    {
+      "cell": "product: Great First Eight",
+      "was": 0.0,
+      "now": 0.0,
+      "change_pts": 0.0,
+      "verdict": "not distinguishable from noise"
+    },
+    {
+      "cell": "phase: Decision",
+      "was": 0.837209,
+      "now": 0.833333,
+      "change_pts": -0.4,
+      "verdict": "not distinguishable from noise"
+    },
+    {
+      "cell": "phase: Consideration",
+      "was": 0.302326,
+      "now": 0.293155,
+      "change_pts": -0.9,
+      "verdict": "not distinguishable from noise"
+    },
+    {
+      "cell": "phase: Evaluation",
+      "was": 0.17907,
+      "now": 0.17619,
+      "change_pts": -0.3,
+      "verdict": "not distinguishable from noise"
+    },
+    {
+      "cell": "phase: Awareness",
+      "was": 0.008457,
+      "now": 0.008658,
+      "change_pts": 0.0,
+      "verdict": "not distinguishable from noise"
+    }
+  ],
+  "newly_above_zero": 0,
+  "warnings": [],
   "targets": {
     "inkwell_named_rate": {
       "baseline": 0.129,
@@ -241,7 +300,7 @@
   "open_decisions": [
     {
       "id": "D1",
-      "text": "Who can grant the HubSpot AEO permission (SUMMARY, CITATIONS, COMPETITORS, SENTIMENT, ICPS_AND_PRODUCTS, LIMITS are blocked for Kelsey's connection)?"
+      "text": "Who can grant the HubSpot AEO permission (SUMMARY, CITATIONS, COMPETITORS, SENTIMENT, ICPS_AND_PRODUCTS, LIMITS are blocked for Kelsey's connection)? UPDATE 2026-12-03: the HubSpot AEO REST API works with the private app token (aeo_pull.py); D1 now only gates the connector's get_aeo_metrics, LIMITS and manage_aeo_prompts."
     },
     {
       "id": "D2",
@@ -276,5 +335,6 @@
       "text": "Do school and district names stay on the shared case-study page?"
     }
   ],
-  "next_measure_due": "2027-01-05"
+  "next_measure_due": "2027-01-05",
+  "competitors_note": "Competitor names come only from the HubSpot CSV export; the API gives counts, so share of voice is not shown."
 }
