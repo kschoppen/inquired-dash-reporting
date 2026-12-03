@@ -179,12 +179,31 @@ function weekly() {
   return `<h3 class="sub">By week</h3><div class="tw"><table class="grid"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     <p class="src">${esc(w.note)}</p><p class="small">${ext(w.listUrl, w.listLabel)} <span class="muted">${esc(w.listNote || "")}</span></p>`;
 }
+const nameCells = (k) => `<td class="who" data-k="${esc(k)}"><span class="muted">…</span></td><td class="def" data-k="${esc(k)}"></td>`;
+const WHEN = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+function showNames(rows) {
+  document.querySelectorAll("td.who").forEach((td) => {
+    const r = rows[td.dataset.k], dc = td.parentNode.querySelector("td.def");
+    td.innerHTML = r && r.taking ? `<strong>${esc(r.taking)}</strong><span class="muted small st">Saved by ${esc(r.by)}, ${WHEN(r.at)}</span>` : `<span class="muted">Not assigned</span>`;
+    dc.innerHTML = (r && r.deferred ? `<span class="v v-warn">Deferred</span> ` : "") + (r && r.actioned ? `<span class="v v-ok">Actioned</span><span class="muted small st">${esc(r.actionedBy || r.by)}, ${WHEN(r.actionedAt || r.at)}</span>` : "");
+  });
+}
+function namesUnavailable() {
+  document.querySelectorAll("td.who").forEach((td) => { td.innerHTML = `<span class="muted">Not shown here</span>`; });
+  document.getElementById("names-note").textContent = "Saved names could not be loaded. Open the hub page to see them.";
+}
+function loadNames() {
+  fetch("/.netlify/functions/get-weekly-sync-names?week=" + D.week, { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((j) => showNames(j.rows || {}))
+    .catch(namesUnavailable);
+}
 function render() {
   const d = D;
   document.getElementById("meta-updated").textContent = longDate(d.asOf);
   document.getElementById("meta-week").textContent = "Week of " + longDate(d.week);
   const accounts = (o, cells) => `<section><h2 class="sec-h">${esc(o.title || "Accounts to look at")}</h2><p class="muted small">${esc(o.intro)}</p>` +
-    tbl(o.head.slice(0, -2), o.rows.map((r) => `<tr>${cells(r)}</tr>`).join("")) + (o.note ? `<p class="note">${esc(o.note)}</p>` : "") + `<p class="src">${esc(o.src || "")}</p></section>`;
+    tbl(o.head, o.rows.map((r) => `<tr>${cells(r)}</tr>`).join("")) + (o.note ? `<p class="note">${esc(o.note)}</p>` : "") + `<p class="src">${esc(o.src || "")}</p></section>`;
   const states = `<section><h2 class="sec-h">States moving</h2><p class="muted small">${esc(d.states.intro)}</p>` + tbl(d.states.head, d.states.rows.map((r) =>
     `<tr><td><strong>${esc(r[0])}</strong></td><td><span class="${r[1].startsWith("Up") ? "v v-ok" : "v v-warn"}">${esc(r[1])}</span></td><td class="did">${esc(r[2])}</td><td>${esc(r[3])}</td><td><ul class="links">${r[4].map((l) => `<li>${ext(l[1], l[0])}</li>`).join("")}</ul></td></tr>`).join("")) +
     `<p class="note">${esc(d.states.caveat)}</p><p class="src">${esc(d.states.src)}</p></section>`;
@@ -201,17 +220,18 @@ function render() {
   document.getElementById("app").innerHTML =
     `<header class="head"><p class="eyebrow purple">Weekly sync</p><h1>Week of ${longDate(d.week)}</h1>
       <p class="muted lede">The same numbers every Monday: who to look at, which states are moving, and what we need from RevOps. Data as of ${longDate(d.asOf)}.</p>
+      <p class="muted small" id="names-note"></p>
       <p class="hublink">${ext(HUB + "/sales/weekly-sync/", "Open on the hub to assign or mark actioned")}</p></header>` +
     banners() + review() +
     `<ul class="lead">${d.headline.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
     `<section><h2 class="sec-h">Numbers</h2><ul class="stats">${d.cards.map((c) => `<li class="stat s-${esc(c.tone)}"><strong class="big">${esc(c.big)}</strong><span class="lab">${esc(c.label)}</span><span class="muted small">${esc(c.note)}</span></li>`).join("")}</ul>${weekly()}</section>` +
-    accounts(d.accounts, (r) => `<td><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td class="did">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>`) +
-    accounts(d.warm, (r) => `<td><strong>${esc(r[1])}</strong></td><td class="did">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>`) +
+    accounts(d.accounts, (r) => `<td><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td class="did">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
+    accounts(d.warm, (r) => `<td><strong>${esc(r[1])}</strong></td><td class="did">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
     states + cal + flags + asks + lost +
     `<section><h2 class="sec-h">Notes</h2><ul class="dots">${d.notes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>`;
 }
 fetch("data/weekly-sync.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((j) => { D = j; render(); })
+  .then((j) => { D = j; render(); loadNames(); })
   .catch((e) => { document.getElementById("err").innerHTML = `<div class="err"><b>Couldn't load data/weekly-sync.json.</b> ${esc(e.message)}</div>`; });
 </script>
 </body>
