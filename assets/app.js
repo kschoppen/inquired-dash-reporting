@@ -757,12 +757,13 @@ function renderAeo(d) {
       ${card("Inkwell prompts above zero", `${d.prompts_above_zero.inkwell} of ${d.prompts_above_zero.of}`, "", `Target ${(T.inkwell_prompts_above_zero || {}).apr_30_proposed} by Apr 30 (proposed)`)}
       ${card("Awareness named", pc(d.phase.Awareness.named_rate), "", `Target ${pc((T.awareness_named_rate || {}).apr_30_proposed)} by Apr 30 (proposed)`)}
     </div>
+    ${(d.changes || []).length ? `<div class="panel"><h3>Change since last month</h3><div class="tscroll"><table><thead><tr><th></th><th class="num">Was</th><th class="num">Now</th><th class="num">Change</th><th>Read</th></tr></thead><tbody>${d.changes.map((c) => `<tr><td>${escapeHtml(c.cell)}</td><td class="num">${pc(c.was)}</td><td class="num">${pc(c.now)}</td><td class="num">${c.change_pts > 0 ? "+" : ""}${c.change_pts} pts</td><td>${c.verdict === "moved" ? "<strong>Moved</strong>" : "Not distinguishable from noise"}</td></tr>`).join("")}</tbody></table></div>${d.newly_above_zero ? `<p class="cap">${d.newly_above_zero} prompt${d.newly_above_zero === 1 ? "" : "s"} newly above zero.</p>` : ""}${(d.warnings || []).map((w) => `<p class="cap">${escapeHtml(w)}</p>`).join("")}</div>` : ""}
     <div class="panel"><h3>By product</h3>${tbl(d.product)}<p class="cap">Named means the answer text says the brand. Cited means one of our pages is in the sources. Great First Eight and Inquiry Journeys have few prompts, so read them loosely.</p></div>
     <div class="panel"><h3>By buying phase</h3>${tbl(d.phase, ["Awareness", "Consideration", "Evaluation", "Decision"])}<p class="cap">Read at phase level. A single prompt has too few runs a month to call a change.</p></div>
     <div class="panel"><h3>By AI engine</h3>${tbl(d.engine)}</div>
     ${(d.open_decisions || []).length ? `<div class="panel"><h3>Waiting on a decision</h3><ul class="cap" style="padding-left:18px">${d.open_decisions.map((x) => `<li><strong>${escapeHtml(x.id)}</strong> ${escapeHtml(x.text)}</li>`).join("")}</ul></div>` : ""}
     <div class="panel"><div id="aeo-audit-box"><p class="data-empty">Loading site audit…</p></div></div>
-    <p class="cap">${escapeHtml(d.source)}. Next measurement: ${escapeHtml(d.next_measure_due || "")}. Baseline numbers are from one export; changes are called only when a significance test passes.</p>`;
+    <p class="cap">${escapeHtml(d.source)}. Next measurement: ${escapeHtml(d.next_measure_due || "")}. Changes are called only when a significance test passes. ${escapeHtml(d.competitors_note || "")}</p>`;
   loadAeoAudit();
 }
 
