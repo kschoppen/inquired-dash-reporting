@@ -1,4 +1,5 @@
 // inquirED Reporting Dashboard — data-driven shell. Each skill drops a JSON in /data + a tab.
+// Internal working dashboard (inquired.com sign-in only; Kelsey, 2026-12-03): <meta name="audience" content="internal">
 const TABS = [
   { id: "overview",    label: "Overview",           data: "data/overview.json",          render: renderOverview,
     meta: { desc: "Command center — funnel health, campaign signals, and weekly pulse across all products.", cadence: "Live", next: "Always current",
@@ -1312,7 +1313,8 @@ function renderSearch(d) {
       <p class="insight">${fmtN(c.contacts)} contacts came in from Google Ads between ${c.window.start} and ${c.window.end}. ${fmtN(c.reached.mql)} reached MQL and ${fmtN(c.reached.customer)} reached customer. Deals created in that year on those contacts: ${c.deals.won.count} won (${usd(c.deals.won.amount)}), ${c.deals.open.count} open (${usd(c.deals.open.amount)}) and ${c.deals.lost.count} lost.</p>
       ${srFunnel(c)}
       <div><h4>Current stage by Google Ads campaign</h4><table class="cp-tbl"><thead><tr><th>Campaign</th><th class="num">Lead</th><th class="num">MQL</th><th class="num">Opp.</th><th class="num">Customer</th></tr></thead>
-        <tbody>${c.by_campaign.map((r) => `<tr><td>${srEsc(r.source)}</td><td class="num">${r.lead}</td><td class="num">${r.mql}</td><td class="num">${r.opportunity}</td><td class="num">${r.customer}</td></tr>`).join("")}</tbody></table></div>
+        <tbody>${c.by_campaign.map((r) => { const lid = (plan.hubspot_lists || {})[r.source.replace(/ \(before Sonar\)$/, "")]; return `<tr><td>${lid ? `<a href="https://app.hubspot.com/contacts/4451852/objectLists/${lid}/filters" target="_blank" rel="noopener" title="Open this campaign's contacts in HubSpot">${srEsc(r.source)} ↗</a>` : srEsc(r.source)}</td><td class="num">${r.lead}</td><td class="num">${r.mql}</td><td class="num">${r.opportunity}</td><td class="num">${r.customer}</td></tr>`; }).join("")}</tbody></table>
+        <p class="muted">Each campaign opens its HubSpot list (dynamic, last 365 days) for spot-checking contacts.</p></div>
       <p class="muted">Read with care: a contact counts as "customer" when their school or district is a customer, so some were customers before they clicked (seven came through brand search). Deals are associated with these contacts, not proven to come from the ad. Most opportunities and customers so far came from the older social studies campaign (14 of 15 opportunities, 16 of 26 customers); the Sonar campaigns started in April 2026, and district deals take months.</p>
       ${srSrc(`HubSpot CRM (contacts by original source = paid search, Google Ads campaign drill-down; lifecycle "date entered" fields; associated deals), pulled ${c.pulled}. ${srEsc(c.definition)}`)}</div>` : ""}
 
