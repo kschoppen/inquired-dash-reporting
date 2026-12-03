@@ -14,6 +14,10 @@ const TABS = [
     metaFile: "data/account-pulse.json",
     meta: { desc: "Which MQA accounts to pass to Sales, marketing's down-funnel impact, what moved this week, and stale MQAs to demote, recycle or escalate.", cadence: "Weekly · Mondays", next: "Monday",
       sources: ["HubSpot CRM (company MQA lifecycle stage + stage dates, mqa_signal, notes_last_contacted, owner)", "Airtable Account Decisions log (stale-MQA decisions)", "Refreshed by the Monday pulse routine (PULSE_ROUTINE.md)"] } },
+  { id: "weekly-sync", label: "Weekly Sync (MQA)", static: true,                   render: renderWeeklySync,
+    metaFile: "data/weekly-sync.json",
+    meta: { desc: "The Monday sales and marketing call: HIH by product, accounts with new interest, warm accounts, states moving, comms going out, and data flags for RevOps. Read-only here; assign and mark actioned on the GTM Hub.", cadence: "Weekly · Mondays", next: "Monday",
+      sources: ["HubSpot CRM (contacts, companies, deals, HIH lead lists)", "Weekly Digest, Account Pulse and State Signal data on this dash", "Asana Editorial Calendar", "Built by the weekly-sync-refresh skill; the same data file feeds the GTM Hub Sales tab page"] } },
   { id: "state-signal", label: "State Signal (MQA)", data: "data/state-signal.json",     render: renderStateSignal,
     meta: { desc: "MQA/Engaged accounts ranked by state, cross-referenced with real, cited state curriculum/literacy policy signals (all 50 states + DC), live Starbridge RFP data, and real account-driven campaign history.", cadence: "Weekly · Mondays", next: "Sep 22, 2026",
       sources: ["HubSpot CRM (company records — mqa_lifecycle_stage, notes_last_contacted, state_st, starbridge_id)", "State DOE / legislature sites (policy citations, via WebSearch)", "Starbridge (live RFP / buyer-intelligence Bridges)", "Starbridge (Warm Signals bridges — GFE/IJ/Inkwell, live)", "State adoption calendar (state strategy list, States Sales monthly 2026-10-14)", "Slack #rfps (confirmed procurement-stage updates, reviewed by a person)", "inquirED Fall 2025-2026 Account-Driven Campaign brief + post-mortems"] } },
@@ -1530,6 +1534,11 @@ function renderAccountPulse() {
   embedReport("pulse", "account-pulse.html", "Account Pulse (MQA)");
 }
 
+// ---- Weekly Sync (MQA) tab ---- read-only view of the GTM Hub page, see weekly-sync.html
+function renderWeeklySync() {
+  embedReport("weekly-sync", "weekly-sync.html", "Weekly Sync (MQA)");
+}
+
 // ---- State Signal (MQA) tab ----
 const SS_FIPS = {"01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE","11":"DC","12":"FL","13":"GA","15":"HI","16":"ID","17":"IL","18":"IN","19":"IA","20":"KS","21":"KY","22":"LA","23":"ME","24":"MD","25":"MA","26":"MI","27":"MN","28":"MS","29":"MO","30":"MT","31":"NE","32":"NV","33":"NH","34":"NJ","35":"NM","36":"NY","37":"NC","38":"ND","39":"OH","40":"OK","41":"OR","42":"PA","44":"RI","45":"SC","46":"SD","47":"TN","48":"TX","49":"UT","50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY"};
 const SS_LABELS = {ij:"Inquiry Journeys", inkwell:"Inkwell", gf8:"Great First 8"};
@@ -2122,7 +2131,7 @@ async function loadTab(tab) {
       try {
         const res = await fetch(tab.metaFile, { cache: "no-store" });
         const meta = await res.json();
-        renderTabMeta(tab, meta.updated || "—", meta.next_full_run);
+        renderTabMeta(tab, meta.updated || meta.asOf || "—", meta.next_full_run);
       } catch (e) { renderTabMeta(tab, "—"); }
     } else {
       renderTabMeta(tab, "—");

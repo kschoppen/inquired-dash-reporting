@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Sync · inquirED</title>
+<link rel="icon" type="image/svg+xml" href="assets/inquirED_Mark_Green_Opaque.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nurture.css">
+<style>
+  .btn { display:inline-block; font:inherit; font-size:.8rem; font-weight:700; background:#144745; color:#fff; padding:.4rem .9rem; border-radius:8px; text-decoration:none; }
+  .btn:hover { background:#0e3533; }
+  .btn.alt { background:#fff; color:#144745; border:1px solid #144745; }
+  .banner { background:#F7EC89; color:#5A4A00; padding:.6rem .9rem; border-radius:8px; font-size:.85rem; margin:0 0 1rem; }
+  .ro { background:#EEF3F2; border:1px solid var(--border); border-radius:8px; padding:.6rem .9rem; font-size:.85rem; margin:0 0 1.25rem; display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
+  .review { border:1px dashed #C0392B; border-radius:8px; padding:.6rem .9rem; margin:0 0 1.25rem; font-size:.85rem; }
+  .review summary { cursor:pointer; }
+  ul.lead { font-size:1rem; line-height:1.5; padding-left:1.1rem; margin:0 0 1.25rem; }
+  ul.dots { padding-left:1.1rem; font-size:.85rem; line-height:1.5; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.75rem; margin:0 0 1.25rem; padding:0; list-style:none; }
+  .cards li { border:1px solid var(--border); border-radius:10px; padding:.7rem .9rem; background:#fff; display:flex; flex-direction:column; gap:.2rem; }
+  .cards .big { font-size:1.5rem; font-weight:900; color:#144745; }
+  .cards .lab { font-weight:700; font-size:.85rem; }
+  .cards .nt, .small { font-size:.75rem; color:var(--ink-light); }
+  .tw { overflow-x:auto; margin:0 0 .5rem; }
+  table.t { border-collapse:collapse; width:100%; font-size:.8rem; }
+  table.t th, table.t td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--border); }
+  table.t th { font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-light); }
+  table.t .n { text-align:right; white-space:nowrap; } table.t .nw { white-space:nowrap; }
+  table.t .cur { background:#E4FBCE; } table.t .notes { min-width:22rem; }
+  table.t tr.top td, table.t tr.top th { font-weight:700; }
+  table.t th.ind { padding-left:1.4rem; font-weight:400; text-transform:none; letter-spacing:0; color:var(--ink-mid); font-size:.8rem; }
+  .st { display:block; font-size:.7rem; color:var(--ink-light); margin-top:.2rem; }
+  .st.on { color:#144745; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:0 0 .6rem; font-size:.75rem; }
+  .chip { font:inherit; font-size:.75rem; border:1px solid var(--border); background:#fff; color:var(--ink-mid); padding:.2rem .65rem; border-radius:24px; cursor:pointer; }
+  .chip.on { background:#144745; color:#fff; border-color:#144745; }
+  .v-ok { color:#144745; font-weight:700; } .v-warn { color:#C0392B; font-weight:700; }
+  ul.links { list-style:none; padding:0; margin:0; } ul.links li { margin:.15rem 0; }
+  details.fold { margin:0 0 1.25rem; } details.fold > summary { cursor:pointer; font-weight:700; font-size:1rem; padding:.4rem 0; color:#144745; }
+  p.note { font-size:.8rem; margin:.4rem 0; } p.src { font-size:.75rem; color:var(--ink-light); margin:.25rem 0 1.5rem; }
+  .section-eyebrow { margin-top:1.5rem; }
+</style>
+</head>
+<body>
+<!-- Data-driven, read-only. Everything comes from data/weekly-sync.json, the same file the GTM Hub page renders
+     (hub: src/data/sales/weekly-sync/<monday>.json). The weekly-sync-refresh skill writes both. Names, Deferred and
+     Actioned are saved on the hub only. -->
+<header class="site-header">
+  <div class="wordmark">inquirED <span>/ Weekly Sync (MQA)</span></div>
+  <div class="header-divider"></div>
+  <div class="header-meta">
+    <div class="header-meta-item"><span class="header-label">Data as of</span><span class="header-value" id="meta-updated">…</span></div>
+    <div class="header-divider"></div>
+    <div class="header-meta-item"><span class="header-label">Edition</span><span class="header-value" id="meta-week">…</span></div>
+  </div>
+  <div class="header-right"><span class="cadence-pill">Weekly, Mondays</span></div>
+</header>
+<main class="main">
+  <div id="err"></div>
+  <div id="banner"></div>
+  <div class="ro">
+    <a class="btn" id="hub" href="https://inquired-gtm-hub.netlify.app/sales/weekly-sync/" target="_blank" rel="noopener noreferrer">Open on the hub to assign or mark actioned ↗</a>
+    <span class="small">This tab is read-only. Who's taking action, Deferred and Actioned are saved on the hub page.</span>
+  </div>
+  <div id="app"><div class="loading">Loading…</div></div>
+</main>
+<script>
+if (window.self !== window.top) document.querySelector(".site-header").style.display = "none";
+const HUB = "https://inquired-gtm-hub.netlify.app";
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (id) => document.getElementById(id);
+const hubUrl = (p) => /^https?:/.test(p) ? p : HUB + p;
+const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`;
+function fmt(iso) { const d = new Date(iso + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+let D = null;
+const view = { accounts: "all", warm: "all" };
+const ST_KEY = (sec, key) => sec + "/" + key;
+let SAVED = {};
+
+function table(head, rowsHtml, cls) {
+  return `<div class="tw"><table class="t ${cls || ""}"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+}
+function banners() {
+  const day = (d) => new Date(d + "T12:00:00").getTime(), now = Date.now();
+  const wk = day(D.week), asOf = day(D.asOf);
+  const f = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  let h = "";
+  if (now > wk + 7 * 864e5) h += `<div class="banner" role="alert">This is the edition for the week of ${f(wk)}. A newer one may be on the hub.</div>`;
+  else if (now >= wk - 12 * 36e5 && asOf < wk) h += `<div class="banner" role="alert">The numbers here are from ${f(asOf)}. Refresh them before you share this week's edition.</div>`;
+  if (D.status === "draft") h += `<div class="banner">Draft edition. Review before sharing.</div>`;
+  $("banner").innerHTML = h;
+}
+function review() {
+  if (D.status !== "draft" || !D.review) return "";
+  return `<details class="review" open><summary><strong>Before you share (Kelsey)</strong>: draft checklist</summary>
+    <p class="small"><strong>What changed from last week</strong></p><ul class="dots">${D.review.changes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    <p class="small"><strong>Spot check these</strong></p><ul class="dots">${D.review.spotCheck.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
+}
+function weekly() {
+  const w = D.weekly, links = w.links || {};
+  const rows = w.rows.map((r, ri) => `<tr class="${ri === 0 || ri === 6 ? "top" : ""}">${r.map((c, i) => {
+    if (i === 0) { const u = links[c]; const lab = u ? ext(u, c) : esc(c); return `<th scope="row" class="${ri >= 1 && ri <= 5 ? "ind" : ""}">${lab}</th>`; }
+    return `<td class="${i > 0 && i < 6 ? "n" : ""} ${i === 5 ? "cur" : ""} ${i === 6 ? "cur notes" : ""}">${esc(c)}</td>`;
+  }).join("")}</tr>`).join("");
+  const head = `<div class="tw"><table class="t"><thead><tr>${w.head.map((h, i) => `<th class="${i > 0 && i < 6 ? "n" : ""} ${i === 5 ? "cur" : ""} ${i === 6 ? "cur notes" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<h3>By week</h3>${head}<p class="src">${esc(w.note)}</p><p><a class="btn alt" href="${esc(w.listUrl)}" target="_blank" rel="noopener noreferrer">${esc(w.listLabel)} ↗</a> <span class="small">${esc(w.listNote || "")}</span></p>`;
+}
+function savedCell(sec, key) {
+  const r = SAVED[ST_KEY(sec, key)];
+  if (!r) return `<span class="small">Not assigned yet</span>`;
+  const bits = [];
+  if (r.taking) bits.push(`<strong>${esc(r.taking)}</strong>`);
+  if (r.deferred) bits.push("Deferred");
+  if (r.actioned) bits.push("Actioned");
+  return bits.join(" · ") || `<span class="small">Not assigned yet</span>`;
+}
+function state(sec, key) { const r = SAVED[ST_KEY(sec, key)]; if (!r) return "none"; if (r.actioned) return "actioned"; if (r.deferred) return "deferred"; return r.taking ? "assigned" : "none"; }
+function chips(sec) {
+  const opts = [["all", "All"], ["none", "No action yet"], ["assigned", "Assigned"], ["deferred", "Deferred"], ["actioned", "Actioned"]];
+  return `<div class="chips"><span class="small">View</span>${opts.map(([k, l]) => `<button class="chip ${view[sec] === k ? "on" : ""}" data-sec="${sec}" data-v="${k}">${l}</button>`).join("")}</div>`;
+}
+function accountSection(sec, title, o, cells) {
+  const keep = (r) => view[sec] === "all" ? state(sec, r[0]) !== "actioned" : state(sec, r[0]) === view[sec];
+  const rows = o.rows.filter(keep).map((r) => `<tr>${cells(r)}<td>${savedCell(sec, r[0])}</td></tr>`).join("") || `<tr><td colspan="${o.head.length}" class="small">Nothing in this view.</td></tr>`;
+  const head = o.head.slice(0, -2).concat(["Saved on the hub"]);
+  return `<div class="section-eyebrow">${esc(title)}</div><p class="small">${esc(o.intro)}</p>${chips(sec)}${table(head, rows)}${o.note ? `<p class="note">${esc(o.note)}</p>` : ""}<p class="src">${esc(o.src || "")}</p>`;
+}
+function render() {
+  const d = D;
+  $("meta-updated").textContent = fmt(d.asOf); $("meta-week").textContent = "Week of " + fmt(d.week);
+  const accounts = accountSection("accounts", "Accounts to look at", d.accounts, (r) => `<td><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>`);
+  const warm = accountSection("warm", d.warm.title, d.warm, (r) => `<td><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>`);
+  const states = `<div class="section-eyebrow">States moving</div><p class="small">${esc(d.states.intro)}</p>` + table(d.states.head, d.states.rows.map((r) =>
+    `<tr><td><strong>${esc(r[0])}</strong></td><td><span class="${r[1].startsWith("Up") ? "v-ok" : "v-warn"}">${esc(r[1])}</span></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><ul class="links">${r[4].map((l) => `<li>${ext(l[1], l[0])}</li>`).join("")}</ul></td></tr>`).join("")) + `<p class="note">${esc(d.states.caveat)}</p><p class="src">${esc(d.states.src)}</p>`;
+  const cal = `<div class="section-eyebrow">${esc(d.calendar.title)}</div><p class="small">${esc(d.calendar.intro)}</p><p><a class="btn alt" href="${esc(hubUrl(d.calendar.linkUrl))}" target="_blank" rel="noopener noreferrer">${esc(d.calendar.linkLabel)} ↗</a></p>` +
+    table(d.calendar.head, d.calendar.rows.map((r) => `<tr><td class="nw"><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")) + `<p class="src">${esc(d.calendar.src)}</p>`;
+  const flags = `<details class="fold"><summary>Data flags for RevOps</summary><p class="small">${esc(d.tim.intro)}</p>` + table(d.tim.head, d.tim.rows.map((r) =>
+    `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="nw">${ext(hubUrl(r[3]), "Handoff file")}</td></tr>`).join("")) + `</details>`;
+  const asks = `<div class="section-eyebrow">Asks</div><ol>${d.asks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` + (d.lastWeekAsks.length ? `<h3>Last week's asks</h3><ol>${d.lastWeekAsks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : `<p class="small">Last week's asks: none yet (first edition).</p>`);
+  const cl = d.closedLost;
+  const lost = `<details class="fold"><summary>Closed lost since Nov. 16</summary><p class="small">${esc(cl.intro)}</p>` + table(cl.head, cl.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i === 1 ? "n" : ""}">${i === 0 ? `<strong>${esc(c)}</strong>` : esc(c)}</td>`).join("")}</tr>`).join("")) + `<p class="note">${esc(cl.note)}</p><p class="src">${esc(cl.src)}</p></details>`;
+  const notes = `<div class="section-eyebrow">Notes</div><ul class="dots">${d.notes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  $("app").innerHTML = review() + `<ul class="lead">${d.headline.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
+    `<div class="section-eyebrow">Numbers</div><ul class="cards">${d.cards.map((c) => `<li><span class="big">${esc(c.big)}</span><span class="lab">${esc(c.label)}</span><span class="nt">${esc(c.note)}</span></li>`).join("")}</ul>` +
+    weekly() + accounts + warm + states + cal + flags + asks + lost + notes;
+}
+async function load() {
+  try { D = await fetch("data/weekly-sync.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  catch (e) { return $("err").innerHTML = `<div class="err"><b>Couldn't load data/weekly-sync.json.</b> ${esc(e.message)}</div>`; }
+  banners(); render();
+}
+document.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; view[b.dataset.sec] = b.dataset.v; render(); });
+load();
+</script>
+</body>
+</html>
