@@ -1060,7 +1060,7 @@
   "cadence": [
    {
     "when": "Weekly (Mondays, automatic)",
-    "what": "The Search tab rebuilds. Glance at spend against plan and any new high finding. Don't change anything because of one week: at about $100 a day, a week is mostly noise.",
+    "what": "The Search tab rebuilds and the \"This week\" panel lists anything due, any alarm and any win. You get a Slack DM only when it has something. Don't change anything because of one week: at about $100 a day, a week is mostly noise.",
     "who": "Routine; Kelsey reads"
    },
    {
@@ -1080,7 +1080,7 @@
    },
    {
     "when": "Quarterly",
-    "what": "Budget split by product, conversion values, targets on this tab, and the agency question. Front-load structural changes into December and early January, before the January–May buying season.",
+    "what": "Research what Google changed and the API deadline (say \"google ads research\"), a 180-day audit, budget split by product, conversion values, targets on this tab, and the agency question. Front-load structural changes into December and early January, before the January–May buying season. An Asana task reminds you.",
     "who": "Kelsey"
    }
   ],
@@ -1140,5 +1140,26 @@
     ]
    }
   ]
+ },
+ "alerts": {
+  "computed": "2026-12-03",
+  "due": [],
+  "alarms": [],
+  "wins": [],
+  "baseline": {
+   "high_findings": [
+    "search_term_waste",
+    "ad_landing_mismatch",
+    "ad_landing_mismatch",
+    "management_activity",
+    "conversion_goals"
+   ],
+   "nonbrand_cpa": 62.21,
+   "organic_yoy": 0.17101295015078932,
+   "top10": 46,
+   "opportunity": 41,
+   "customer": 26,
+   "won": 16
+  }
  }
 }

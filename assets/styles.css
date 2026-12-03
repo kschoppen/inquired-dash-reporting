@@ -915,3 +915,9 @@ table.cp-tbl tr.cp-sec td { font-size: 11px; text-transform: uppercase; letter-s
 .sr-fnum { font-weight: 700; font-size: 13px; }
 .sr-fpct { font-size: 11.5px; color: var(--muted); }
 .sr-funnel-svg { width: 100%; max-width: 560px; height: auto; color: var(--ink); display: block; margin: 4px auto 0; }
+
+/* Search tab: this week's alerts */
+.sr-al h4 { margin: 10px 0 4px; }
+.sr-al ul { margin: 0 0 6px 18px; padding: 0; }
+.sr-al-alarms h4 { color: #b42318; }
+.sr-al-wins h4 { color: #1a7f5a; }

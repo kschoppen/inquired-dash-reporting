@@ -2,7 +2,7 @@
 
 Run UNATTENDED every Monday at 10am ET, after the Dash (6am), Signals (8am) and CI weekly (9am) routines. Complete ALL steps in order. NEVER ask questions. NEVER fabricate data. America/Detroit for all dates.
 
-This routine owns the **Search** tab (Google Ads + organic search). It writes `data/search.json` and nothing else. `data/search-plan.json` (plan and targets) belongs to the google-ads-advisor skill and `data/search-guide.json` (the cheat sheet) is edited by hand; both are read here, never edited. `assets/app.js` (`renderSearch`) renders the tab, so never edit the HTML or JS.
+This routine owns the **Search** tab (Google Ads + organic search). It writes `data/search.json` and nothing else. `data/search-plan.json` (plan and targets) and `data/search-changes.json` (change log and review dates) belong to the google-ads-advisor skill, and `data/search-guide.json` (the cheat sheet) is edited by hand; all three are read here, never edited. `assets/app.js` (`renderSearch`) renders the tab, so never edit the HTML or JS.
 
 **Read-only rule (Kelsey, 2026-12-03):** never change anything in Google Ads. The audit script can only call `googleAds:searchStream` (reporting). Do not call any other Google Ads endpoint, not even a validate-only mutate.
 
@@ -59,6 +59,14 @@ python3 -I scripts/search_crm.py /tmp/crm.json
 
 Exit 2 means a number failed validation: the panel keeps last week's funnel; mark ✗ in the DM. If the HubSpot connector is unavailable, skip this step, keep last week's funnel and mark ✗.
 
+## STEP 2c: This week's alerts
+
+```bash
+python3 -I scripts/search_alerts.py
+```
+
+Run it even if STEP 2b was skipped. It prints JSON with `due`, `alarms`, `wins` and `notify`, and writes them to the tab's "This week" panel. Keep the printed JSON for STEP 4. It never calls an API.
+
 ## STEP 3: Push
 
 Only if STEP 2 wrote the file:
@@ -73,25 +81,29 @@ git fetch origin && git log --oneline -2 origin/main
 
 On a rebase conflict, keep the remote version of every file except `data/search.json`.
 
-## STEP 4: DM Kelsey only when needed
+## STEP 4: DM Kelsey when there is something to know
 
-Kelsey gets a DM only when something failed or she must act (an expired token, `invalid_grant`, a half kept from last week). A clean run posts nothing; the Healthchecks success ping is the all-clear.
+Send one DM when `notify` from STEP 2c is true (something due, an alarm or a win) OR anything failed (an expired token, `invalid_grant`, a half kept from last week, the funnel kept). A clean run with nothing due, no alarms and no wins posts nothing; the Healthchecks success ping is the all-clear.
 
-When needed: one DM to Kelsey (user ID `U06QR3G0CCA`) as the Eddie bot using `$CLAWRENCE_BOT_TOKEN` (`conversations.open`, then `chat.postMessage`; never echo tokens):
+Send it to Kelsey (user ID `U06QR3G0CCA`) as the Eddie bot using `$CLAWRENCE_BOT_TOKEN` (`conversations.open`, then `chat.postMessage`; never echo tokens). Use the alert text exactly as printed; leave out any empty section and the run line when all four are ✓:
 
 ```
 *🔎 Search update — [Mon D]*
-• [✓/✗] Google Ads (read-only audit) → data/search.json [spend $N, N findings | why it was kept]
-• [✓/✗] Search Console → data/search.json [N non-brand clicks | why it was kept]
-• [✓/✗] HubSpot funnel → data/search.json [N contacts, N customers | why it was kept]
-• [✓/✗] Deployed → inquired-marketing-dash.netlify.app [SHA]
+*Needs a look*
+• [each alarm]
+*Good news*
+• [each win]
+*Due this week*
+• [each due item]
+Run: [✓/✗] Google Ads · [✓/✗] Search Console · [✓/✗] HubSpot funnel · [✓/✗] Deployed [SHA] [· why anything was kept]
+<https://inquired-marketing-dash.netlify.app/#search|Open the Search tab>
 ```
 
 For `invalid_grant` on Google Ads, say the refresh token needs re-minting (see `PAID_ADS_SETUP.md`); for Search Console, see `scripts/gsc_brand_lift.py`'s header.
 
 ## STEP 5: Healthchecks final ping
 
-- **Success** (both halves `ok`, the funnel written, and pushed): `[ -n "$HC_SEARCH_URL" ] && curl -fsS -m 10 --retry 3 ${HC_SEARCH_URL}`
+- **Success** (both halves `ok`, the funnel written, alerts computed, and pushed; due items, alarms and wins don't make a run a failure): `[ -n "$HC_SEARCH_URL" ] && curl -fsS -m 10 --retry 3 ${HC_SEARCH_URL}`
 - **Anything else:** `[ -n "$HC_SEARCH_URL" ] && curl -fsS -m 10 --retry 3 ${HC_SEARCH_URL}/fail`
 
 Never ping success on a partial run.

@@ -1300,6 +1300,9 @@ function renderSearch(d) {
 
   view.innerHTML = `
     <div class="panel insight"><strong>Where search stands:</strong> ${verdict}</div>
+    ${(() => { const al = d.alerts || {}; const sec = (k, t) => (al[k] || []).length ? `<div class="sr-al sr-al-${k}"><h4>${t}</h4><ul>${al[k].map((x) => `<li>${srEsc(x)}</li>`).join("")}</ul></div>` : "";
+      const body = sec("alarms", "Needs a look") + sec("wins", "Good news") + sec("due", "Due this week");
+      return `<div class="panel"><h3>This week</h3>${body || `<p class="muted">Nothing due, no alarms. Next check: Monday.</p>`}${srSrc(`scripts/search_alerts.py, ${srEsc(al.computed || "not run yet")}: follow-ups and review dates from data/search-changes.json; alarms and wins from this tab's numbers against last week.`)}</div>`; })()}
     <div class="cards">
       ${p ? card("Ad spend", usd(p.spend), srTarget(T.spend_90d, p.spend, tp), `${p.window.days} days · ${pw}`) : ""}
       ${p ? card("Non-brand cost per conversion", usd(p.nonbrand.cpa), srTarget(T.nonbrand_cpa, p.nonbrand.cpa, tp), `${usd(p.nonbrand.spend)} for ${Math.round(p.nonbrand.conversions)} conversions`) : ""}

@@ -7,6 +7,7 @@ Organic: Google Search Console Search Analytics (read-only scope), plus the Semr
 monthly digest already writes to data/monthly-digest.json.
 Plan and targets: data/search-plan.json, kept by the google-ads-advisor skill.
 CRM funnel: the `crm` block is written by scripts/search_crm.py from HubSpot (the routine queries it); kept here.
+Alerts: the `alerts` block (due, alarms, wins) is written by scripts/search_alerts.py; kept here so its baseline survives.
 
 Credentials: env vars first (cloud routine), else 1Password "Marketing automation" via `op` (local).
   Google Ads: GOOGLE_ADS_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN / _CUSTOMER_ID (/ _LOGIN_CUSTOMER_ID)
@@ -281,7 +282,8 @@ def main():
     out = {"updated": today if "ok" in status.values() else prev.get("updated"),
            "paid_updated": today if status["paid"] == "ok" else (prev.get("paid_updated")),
            "organic_updated": today if status["organic"] == "ok" else (prev.get("organic_updated")),
-           "paid": paid, "organic": organic, "overlap": overlap, "crm": prev.get("crm"), "plan": plan, "guide": guide}
+           "paid": paid, "organic": organic, "overlap": overlap, "crm": prev.get("crm"), "plan": plan, "guide": guide,
+           "alerts": prev.get("alerts")}  # recomputed by search_alerts.py; keeps last week's baseline
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     print(json.dumps({"status": "written", **status, "flags": flags,
