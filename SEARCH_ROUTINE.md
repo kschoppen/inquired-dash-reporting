@@ -72,9 +72,9 @@ Run it even if STEP 2b was skipped. It prints JSON with `due`, `alarms`, `wins` 
 Only if STEP 2 wrote the file:
 
 ```bash
-git pull --rebase origin main
 git add data/search.json
 git commit -m "Weekly search update — $(date +%Y-%m-%d)"
+git pull --rebase origin main
 git push origin HEAD:main
 git fetch origin && git log --oneline -2 origin/main
 ```
