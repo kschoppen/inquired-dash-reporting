@@ -1,67 +1,44 @@
-# Monthly AEO Audit: Routine Instructions
+# Site AEO audit: how `data/aeo-audit.json` is made
 
-Run UNATTENDED on the 8th of each month. Complete ALL steps in order. NEVER ask questions. NEVER fabricate data. America/Detroit for all dates.
+**This standalone routine is retired (2026-12-03).** The cloud routine `monthly-aeo-audit-cloud-routine` (8th of the month, MKT1 `mkt1_aeo_audit`) is disabled. The MKT1 tool kept timing out or failing on auth, and its output could not be reproduced. Do not re-enable it.
 
-This routine owns the **Site AEO audit** panel on the reporting dash. It rewrites `data/aeo-audit.json` and nothing else. `assets/app.js` (`aeoAuditSection`) renders the panel from that file, so never edit the HTML or JS. It replaces the old local task `monthly-aeo-audit`, which signed in to MKT1 from Kelsey's Mac and failed each month when that login expired (Oct and Nov 2026).
+## What writes the audit now
 
-Repo in workspace: `kschoppen/inquired-dash-reporting`.
+The audit is a direct site check with no model in the loop. It runs as step 4b of the **AEO monthly measure** routine (5th of the month, 9:00am ET). Instructions live in `kschoppen/growth-marketing`:
 
----
+- Routine: `routines/AEO_MEASURE_ROUTINE.md`
+- Script: `growth-marketing/skills/aeo-coach/scripts/aeo_site_check.py`
+- Fixed page sample: `Reporting/aeo-coach/site-pages.json` (9 pages: homepage, 4 product pages, 4 posts). Change it only with Kelsey; changing it breaks month-to-month comparison.
 
-## STEP 1: Run the audit
+The script fetches the pages and `robots.txt`, runs 16 checks in three pillars (Crawlable, Understandable, Citable), and rewrites `data/aeo-audit.json`. It touches nothing else. `assets/app.js` (`aeoAuditSection`) renders the panel from that file, so never edit the HTML or JS for an audit change.
 
-Call the MKT1 connector tool `mkt1_aeo_audit` with `url` = `https://www.inquired.com`.
+To run it by hand from a growth-marketing checkout:
 
-The audit's own instructions require a clean context: report only what the public site and public web show right now. Do NOT fill any gap from the repo, CLAUDE.md files, memory or training data. Do not read any file in this repo before the audit report is complete, except as STEP 2 says. A fresh cloud session already counts as clean for the "new empty folder" prompt, so do not stop to ask the clean-context question.
+```
+python3 -I growth-marketing/skills/aeo-coach/scripts/aeo_site_check.py \
+  --pages Reporting/aeo-coach/site-pages.json \
+  --out <dash checkout>/data/aeo-audit.json --updated YYYY-MM-DD
+```
 
-If the MKT1 tool returns an authentication error, or any error before the report is produced: do NOT touch `data/aeo-audit.json`. Go to STEP 4 (failure DM) and stop.
+It prints `SITE_CHECK_OK pages=.. pass=.. partial=.. fail=.. unchecked=.. p0=.. p1=.. p2=..` or `SITE_CHECK_FAIL ...`. If the homepage or `robots.txt` cannot be fetched it writes nothing. A page that cannot be fetched marks its checks as failed or partial and adds a P1 fix.
 
-## STEP 2: Write `data/aeo-audit.json`
-
-Read the current `data/aeo-audit.json` once, only to copy its shape. Rewrite it with the new results. Keep exactly these keys and shapes:
+## File shape
 
 ```
 {
-  "updated": "YYYY-MM-DD",            // today, America/Detroit
-  "source": "mkt1_aeo_audit, clean-context run (cloud routine AEO_ROUTINE.md)",
-  "site": "https://www.inquired.com",
-  "pillars": [
-    {"name": "Crawlable",       "checks": [{"check": "...", "status": "pass|partial|fail", "note": "..."}]},
-    {"name": "Understandable",  "checks": [...]},
-    {"name": "Citable",         "checks": [...]}
-  ],
-  "fixes": {"p0": ["..."], "p1": ["..."], "p2": ["..."]}
+  "updated": "YYYY-MM-DD",
+  "source": "aeo_site_check.py ...",
+  "site": "https://inquired.com",
+  "pillars": [{"name": "Crawlable|Understandable|Citable", "checks": [{"check": "...", "status": "pass|partial|fail", "note": "..."}]}],
+  "fixes": {"p0": ["..."], "p1": ["..."], "p2": ["..."]},
+  "pages_checked": N,
+  "pages_failed": N
 }
 ```
 
-- One entry per row of the report card (Section 1 of the audit), in the same order and with the same check names as the previous file. Map ✅ to `pass`, ⚠️ to `partial`, ❌ to `fail`. A check that could not run is `partial` with the reason in `note`.
-- `fixes.p0/p1/p2` are the audit's Fix List items as plain strings, specific page and element, no checkbox syntax. If P0 has nothing, use `[]` (the panel then says "No P0 fixes this run").
-- No em or en dashes anywhere in the file.
-- Validate: `python3 -c "import json;json.load(open('data/aeo-audit.json'))"` and confirm all three pillars have checks.
+The AEO tab badge reads "Direct site check" when `source` matches `aeo_site_check`, and "MKT1 AEO audit" for the old September file. The tab shows an "updated N days ago" pill that turns amber after 40 days and red after 60. A missed run shows up there, not in Healthchecks (plan is full). Each monthly run ends with a Slack DM from the Eddie bot that names the pass, partial and fail counts and any P0 fix.
 
-## STEP 3: Commit and push
+## History
 
-Commit `data/aeo-audit.json` only, message `AEO audit <YYYY-MM-DD>`. Merge to `main` and push `main` (no pull request, per CLAUDE.md). If the push conflicts, stop and go to STEP 4 with the conflict as the reason.
-
-## STEP 4: Slack DM to Kelsey
-
-One DM to Kelsey (user ID `U06QR3G0CCA`) using `$CLAWRENCE_BOT_TOKEN` from the environment (`conversations.open`, then `chat.postMessage`). Never echo tokens. No em or en dashes.
-
-Success:
-
-```
-🔎 *Site AEO audit refreshed* (<date>)
-• Pillars: Crawlable <p/partial/f>, Understandable <...>, Citable <...>
-• P0 fixes: <N> (<one line each>)  |  P1: <N>  |  P2: <N>
-• Changed since <previous updated date>: <the 1-3 things that moved>
-🔗 https://inquired-marketing-dash.netlify.app/ → AEO panel
-Reply "make Asana tasks for the AEO fixes" to turn the fixes into Asana tasks.
-```
-
-Failure (auth error, tool error, push conflict):
-
-```
-⚠️ *Site AEO audit failed* (<date>)
-Reason: <exact error text>
-Nothing was written. The panel still shows <previous updated date>.
-```
+- 2026-09-29: last MKT1 audit.
+- 2026-12-03: first direct check (11 pass, 3 partial, 2 fail, no P0).
