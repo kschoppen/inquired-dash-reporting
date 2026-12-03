@@ -19,6 +19,9 @@ const TABS = [
   { id: "content",    label: "Content Performance", data: "data/content-performance.json", render: renderContentPerformance,
     meta: { desc: "How inquired.com content performs week to week, by product and content type: 90-day views, form submits, engagement and search clicks, with the pages that moved most. The same marketing-ops numbers as the GTM hub's Performance page, which has every page.", cadence: "Weekly · Mondays", next: "",
       sources: ["marketing-ops performance-history.json (GA4 views, form submits and engagement; Search Console clicks), written by its Page metrics Action"] } },
+  { id: "search",     label: "Search",             data: "data/search.json",            render: renderSearch,
+    meta: { desc: "Google Ads and organic search together: the change plan, weekly results, audit findings, and where paid and organic overlap or leave gaps.", cadence: "Weekly · Mondays", next: "Monday",
+      sources: ["Google Ads API (read-only reporting)", "google-ads-advisor audit (growth-marketing plugin)", "Google Search Console", "Semrush Position Tracking (via the monthly digest)", "Change plan (data/search-plan.json)", "Refreshed by the Monday search routine (SEARCH_ROUTINE.md)"] } },
   { id: "competitive", label: "Competitive Intel",  static: true,                        render: renderCompetitiveIntel,
     metaFile: "data/competitive-intel.json",
     meta: { desc: "Competitive landscape scan across Inkwell (ELA), Inquiry Journeys (SS), and GF8 (PreK) — K–5 scope.", cadence: "Bi-monthly", next: "Sep 2026",
@@ -1217,6 +1220,108 @@ function renderContentPerformance(d) {
     window.__cpProduct = b.dataset.cpProduct;
     renderContentPerformance(d);
   }));
+}
+
+// ---- Search tab (Google Ads + organic search) ----
+// Data: data/search.json from scripts/build_search.py (SEARCH_ROUTINE.md, Mondays). Read-only on every source.
+const usd = (n) => n == null ? "—" : "$" + Math.round(n).toLocaleString("en-US");
+const srPct = (n) => n == null ? "—" : Math.round(n * 100) + "%";
+const srEsc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const srSrc = (txt) => `<p class="sr-src">Source: ${txt}</p>`;
+const SR_TIER = { green: "Low risk", yellow: "One per campaign, then 14 days", red: "One at a time in the account", held: "Held", done: "Done" };
+function renderSearch(d) {
+  charts.forEach((c) => c.destroy()); charts.length = 0;
+  const view = document.getElementById("view");
+  const p = d.paid, o = d.organic, ov = d.overlap || {}, plan = d.plan || { items: [] };
+  if (!p && !o) { view.innerHTML = `<div class="panel"><h3>Search: awaiting first run</h3></div>`; return; }
+  const pw = p ? `${p.window.start} to ${p.window.end}` : "", ow = o ? `${o.window.start} to ${o.window.end}` : "";
+  const nbShare = p && p.conversions ? p.brand.conversions / p.conversions : null;
+  const open = plan.items.filter((i) => i.status !== "done");
+  const verdict = [
+    p ? `Google Ads spent ${usd(p.spend)} over ${p.window.days} days for ${fmtN(Math.round(p.conversions))} conversions; ${srPct(nbShare)} of them came from the brand campaign, from people already searching for inquirED.` : "",
+    p ? `Without brand, a conversion cost ${usd(p.nonbrand.cpa)}, and ${srPct(p.zero_conv_term_share)} of search-term spend converted nothing.` : "",
+    o ? `Organic search brought ${fmtN(o.nonbrand_clicks)} non-brand clicks in the same stretch.` : "",
+    open.length ? `${open.length} plan items are open. ${plan.phase || ""}` : "",
+  ].filter(Boolean).join(" ");
+
+  const statusChip = (s) => `<span class="sr-chip sr-st-${s}">${s}</span>`;
+  const tierChip = (t) => `<span class="sr-chip sr-t-${t}" title="${SR_TIER[t] || ""}">${t}</span>`;
+  const planRows = plan.items.map((i) => `<tr><td>${srEsc(i.id)}</td><td>${tierChip(i.tier)}</td><td><strong>${srEsc(i.title)}</strong><div class="muted">${srEsc(i.detail || "")}</div></td><td>${srEsc(i.campaign)}</td><td>${statusChip(i.status)}${i.decided ? `<div class="muted">${i.decided}</div>` : ""}${i.follow_up ? `<div class="muted">Check ${i.follow_up}</div>` : ""}</td></tr>`).join("");
+
+  const sev = { high: 0, medium: 1, low: 2 };
+  const finds = p ? [...p.findings].sort((a, b) => sev[a.severity] - sev[b.severity] || (b.dollars || 0) - (a.dollars || 0)) : [];
+  const findRows = finds.map((f) => `<details class="ss-drill"><summary><span class="sr-chip sr-sev-${f.severity}">${f.severity}</span> ${srEsc(f.finding)}${f.dollars ? ` <span class="muted">${usd(f.dollars)} at stake</span>` : ""}</summary>
+      ${f.evidence.length ? `<ul class="sr-ev">${f.evidence.map((e) => `<li>${srEsc(e)}</li>`).join("")}</ul>` : ""}</details>`).join("");
+
+  const campRows = p ? p.campaigns.map((c) => `<tr${c.product === "Brand" ? ' class="sr-brand"' : ""}><td>${srEsc(c.name)}</td><td>${c.product}</td><td>${c.type === "PERFORMANCE_MAX" ? "PMax" : "Search"}</td><td class="num">${usd(c.spend)}</td><td class="num">${fmtN(c.clicks)}</td><td class="num">${c.conversions}</td><td class="num">${usd(c.cpa)}</td><td class="num">${c.budget_lost_is == null ? "—" : srPct(c.budget_lost_is)}</td></tr>`).join("") : "";
+  const imp = p ? Object.entries(p.hubspot_imports || {}).map(([k, v]) => `${k} ${fmtN(v)}`).join(" · ") : "";
+
+  const qRows = (list, cols) => list && list.length ? list.map((r) => `<tr>${cols.map((c) => `<td class="${c.num ? "num" : ""}">${c.f(r)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="muted">None this run.</td></tr>`;
+  const th = (cols) => `<thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}">${c.h}</th>`).join("")}</tr></thead>`;
+  const qCols = [{ h: "Query", f: (r) => srEsc(r.query) }, { h: "Clicks", num: 1, f: (r) => fmtN(r.clicks) }, { h: "Impressions", num: 1, f: (r) => fmtN(r.impressions) }, { h: "Avg position", num: 1, f: (r) => r.position }];
+  const pgCols = [{ h: "Page", f: (r) => `<a href="https://www.inquired.com${r.page}" target="_blank" rel="noopener">${srEsc(r.page)}</a>` }, { h: "Clicks", num: 1, f: (r) => fmtN(r.clicks) }, { h: "Impressions", num: 1, f: (r) => fmtN(r.impressions) }, { h: "Avg position", num: 1, f: (r) => r.position }];
+  const bothCols = [{ h: "Search", f: (r) => srEsc(r.term) }, { h: "Paid cost", num: 1, f: (r) => usd(r.paid_cost) }, { h: "Paid conv.", num: 1, f: (r) => r.paid_conv }, { h: "Organic position", num: 1, f: (r) => r.organic_position }, { h: "Organic clicks", num: 1, f: (r) => fmtN(r.organic_clicks) }];
+  const gapCols = [{ h: "Search", f: (r) => srEsc(r.term) }, { h: "Paid cost", num: 1, f: (r) => usd(r.paid_cost) }, { h: "Paid conv.", num: 1, f: (r) => r.paid_conv }, { h: "Organic position", num: 1, f: (r) => r.organic_position ?? "Not ranking" }];
+  const sem = o && o.semrush;
+
+  view.innerHTML = `
+    <div class="panel insight"><strong>Where search stands:</strong> ${verdict}</div>
+    <div class="cards">
+      ${p ? card("Ad spend", usd(p.spend), "", `${p.window.days} days · ${pw}`) : ""}
+      ${p ? card("Non-brand cost per conversion", usd(p.nonbrand.cpa), "", `${usd(p.nonbrand.spend)} for ${Math.round(p.nonbrand.conversions)} conversions`) : ""}
+      ${p ? card("Brand share of conversions", srPct(nbShare), "", `${Math.round(p.brand.conversions)} brand conversions for ${usd(p.brand.spend)}`) : ""}
+      ${o ? card("Organic non-brand clicks", fmtN(o.nonbrand_clicks), "", `${fmtN(o.brand_clicks)} more on brand searches · ${ow}`) : ""}
+      ${sem ? card("Tracked keywords in the top 10", `${fmtN(sem.top10)} of ${fmtN(sem.tracked)}`, "", `Semrush · ${sem.period}`) : ""}
+    </div>
+
+    <div class="panel"><h3>Plan: ${srEsc(plan.proposal || "")}</h3>
+      <p class="insight">${srEsc(plan.phase || "")} Green changes are low risk to bidding. Yellow is one change per campaign, then 14 days. Red is one change at a time in the whole account, because changing conversion goals or bidding resets Google's learning.</p>
+      <table class="cp-tbl sr-plan"><thead><tr><th>#</th><th>Tier</th><th>Change</th><th>Where</th><th>Status</th></tr></thead><tbody>${planRows}</tbody></table>
+      ${srSrc("data/search-plan.json, kept by the google-ads-advisor skill from each written proposal. Changes are made by hand in Google Ads after Kelsey approves them.")}</div>
+
+    ${p ? `<div class="panel"><h3>Google Ads by week</h3><canvas id="srPaidWeeks" height="100"></canvas>
+      ${srSrc(`Google Ads API (campaign report, segments.week), pulled ${d.paid_updated}. The latest week is partial until Sunday.`)}</div>
+
+    <div class="panel"><h3>Campaigns, last ${p.window.days} days</h3>
+      <table class="cp-tbl"><thead><tr><th>Campaign</th><th>Product</th><th>Type</th><th class="num">Spend</th><th class="num">Clicks</th><th class="num">Conv.</th><th class="num">Cost/conv.</th><th class="num">Lost to budget</th></tr></thead><tbody>${campRows}</tbody></table>
+      <p class="muted">"Lost to budget" is the share of eligible ad impressions missed because the daily budget ran out (Search only). HubSpot imports into Google Ads (tracked, not bid on) over the same window: ${imp || "none"}.</p>
+      ${srSrc(`Google Ads API (campaign report and conversion actions), ${pw}, pulled ${d.paid_updated}.`)}</div>
+
+    <div class="panel"><h3>Audit findings</h3>
+      <p class="insight">The advisor's checks, rerun every Monday. ${p.changes_30d} changes were made in the account in the last 30 days.</p>
+      ${findRows}
+      ${srSrc(`google-ads-advisor audit (growth-marketing plugin, scripts/gads.py), read-only, ${pw}, run ${d.paid_updated}.`)}</div>` : ""}
+
+    ${o ? `<div class="panel"><h3>Organic search by week</h3><canvas id="srOrgWeeks" height="100"></canvas>
+      ${srSrc(`Google Search Console (${o.site}, Search Analytics by date; brand = inquirED and product-name queries), pulled ${d.organic_updated}. Google finalizes the last 2–3 days late.`)}</div>
+
+    <div class="panel"><h3>Paid and organic together</h3>
+      <div class="grid2">
+        <div><h4>Searches we pay for and already rank top 3</h4><p class="muted">Possible savings: the organic listing may win these clicks for free.</p>
+          <table class="cp-tbl">${th(bothCols)}<tbody>${qRows(ov.paid_and_top3, bothCols)}</tbody></table></div>
+        <div><h4>Searches that convert on paid but don't rank organically</h4><p class="muted">Content ideas. Leaves out competitor, grades 6+ and non-buyer searches.</p>
+          <table class="cp-tbl">${th(gapCols)}<tbody>${qRows(ov.converting_without_rank, gapCols)}</tbody></table></div>
+      </div>
+      ${srSrc(`Google Ads search-terms report matched to Search Console queries, ${pw}. Non-brand only.`)}</div>
+
+    <div class="panel"><h3>Organic detail, last ${o.window.days} days</h3>
+      <div class="grid2">
+        <div><h4>Top non-brand queries</h4><table class="cp-tbl">${th(qCols)}<tbody>${qRows(o.top_queries, qCols)}</tbody></table></div>
+        <div><h4>Curriculum queries close to page one</h4><p class="muted">Average position 4–15, most impressions first.</p><table class="cp-tbl">${th(qCols)}<tbody>${qRows(o.near_page_one, qCols)}</tbody></table></div>
+      </div>
+      <h4>Top landing pages from search</h4><table class="cp-tbl">${th(pgCols)}<tbody>${qRows(o.top_pages, pgCols)}</tbody></table>
+      ${sem ? `<h4>Semrush tracked keywords by topic (${sem.period})</h4><table class="cp-tbl"><thead><tr><th>Topic</th><th class="num">Tracked</th><th class="num">Top 10</th></tr></thead><tbody>${sem.topics.map((t) => `<tr><td>${srEsc(t.topic)}</td><td class="num">${t.tracked}</td><td class="num">${t.top10}</td></tr>`).join("")}</tbody></table>` : ""}
+      ${srSrc(`Google Search Console (${o.site}), ${ow}, pulled ${d.organic_updated}${sem ? `; Semrush Position Tracking via the monthly digest (data/monthly-digest.json, ${sem.period})` : ""}.`)}</div>` : ""}`;
+
+  if (p) mkChart("srPaidWeeks", { type: "bar", data: { labels: p.weeks.map((w) => w.week + (w.complete === false ? " (partial)" : "")), datasets: [
+    { type: "line", label: "Spend ($)", data: p.weeks.map((w) => w.spend), borderColor: "#5B5A9E", backgroundColor: "#5B5A9E", yAxisID: "y1", tension: 0.2 },
+    { label: "Non-brand conversions", data: p.weeks.map((w) => w.nonbrand_conv), backgroundColor: "#144745", stack: "c" },
+    { label: "Brand conversions", data: p.weeks.map((w) => w.brand_conv), backgroundColor: "rgba(20,71,69,0.30)", stack: "c" },
+  ] }, options: { plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: "Conversions" } }, y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Spend" } } } } });
+  if (o) mkChart("srOrgWeeks", { type: "bar", data: { labels: o.weeks.map((w) => w.week + (w.complete ? "" : " (partial)")), datasets: [
+    { label: "Non-brand clicks", data: o.weeks.map((w) => w.nonbrand_clicks), backgroundColor: "#144745", stack: "o" },
+    { label: "Brand clicks", data: o.weeks.map((w) => w.clicks - w.nonbrand_clicks), backgroundColor: "rgba(20,71,69,0.30)", stack: "o" },
+  ] }, options: { plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: "Clicks" } } } } });
 }
 
 // ---- definitions tab ----

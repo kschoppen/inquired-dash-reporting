@@ -1,0 +1,921 @@
+{
+ "updated": "2026-12-03",
+ "paid_updated": "2026-12-03",
+ "organic_updated": "2026-12-03",
+ "paid": {
+  "window": {
+   "start": "2026-09-04",
+   "end": "2026-12-02",
+   "days": 90
+  },
+  "spend": 8574.02,
+  "conversions": 280.3,
+  "brand": {
+   "spend": 779.6,
+   "conversions": 155.0
+  },
+  "nonbrand": {
+   "spend": 7794.42,
+   "conversions": 125.3,
+   "cpa": 62.21
+  },
+  "zero_conv_term_share": 0.75,
+  "hubspot_imports": {
+   "Lead": 112,
+   "Marketing Qualified Lead": 93,
+   "Sales Qualified Lead": 3
+  },
+  "changes_30d": 5,
+  "campaigns": [
+   {
+    "name": "ELA PMax | PMax",
+    "product": "Inkwell",
+    "type": "PERFORMANCE_MAX",
+    "status": "ENABLED",
+    "daily_budget": 30.0,
+    "spend": 2401.04,
+    "clicks": 3159,
+    "conversions": 55.9,
+    "cpa": 42.93,
+    "budget_lost_is": 0.198
+   },
+   {
+    "name": "Evaluation ELA | Search",
+    "product": "Inkwell",
+    "type": "SEARCH",
+    "status": "ENABLED",
+    "daily_budget": 24.0,
+    "spend": 2022.45,
+    "clicks": 671,
+    "conversions": 30.1,
+    "cpa": 67.24,
+    "budget_lost_is": 0.251
+   },
+   {
+    "name": "Conversion ELA | Search",
+    "product": "Inkwell",
+    "type": "SEARCH",
+    "status": "ENABLED",
+    "daily_budget": 24.0,
+    "spend": 1871.64,
+    "clicks": 201,
+    "conversions": 5.0,
+    "cpa": 374.33,
+    "budget_lost_is": 0.299
+   },
+   {
+    "name": "Brand | Search",
+    "product": "Brand",
+    "type": "SEARCH",
+    "status": "ENABLED",
+    "daily_budget": 9.6,
+    "spend": 779.6,
+    "clicks": 6081,
+    "conversions": 155.0,
+    "cpa": 5.03,
+    "budget_lost_is": 0.292
+   },
+   {
+    "name": "Evaluation Social Studies | Search",
+    "product": "Inquiry Journeys",
+    "type": "SEARCH",
+    "status": "ENABLED",
+    "daily_budget": 6.0,
+    "spend": 513.93,
+    "clicks": 140,
+    "conversions": 9.7,
+    "cpa": 52.86,
+    "budget_lost_is": 0.481
+   },
+   {
+    "name": "Conversion Social Studies | Search",
+    "product": "Inquiry Journeys",
+    "type": "SEARCH",
+    "status": "ENABLED",
+    "daily_budget": 6.0,
+    "spend": 501.49,
+    "clicks": 112,
+    "conversions": 11.4,
+    "cpa": 43.99,
+    "budget_lost_is": 0.442
+   },
+   {
+    "name": "Social Studies | PMax",
+    "product": "Inquiry Journeys",
+    "type": "PERFORMANCE_MAX",
+    "status": "ENABLED",
+    "daily_budget": 6.0,
+    "spend": 483.87,
+    "clicks": 1032,
+    "conversions": 13.2,
+    "cpa": 36.8,
+    "budget_lost_is": 0.21
+   }
+  ],
+  "weeks": [
+   {
+    "week": "2026-08-31",
+    "spend": 630.1,
+    "brand_conv": 18.7,
+    "nonbrand_conv": 18.2,
+    "complete": true
+   },
+   {
+    "week": "2026-09-07",
+    "spend": 659.5,
+    "brand_conv": 12.1,
+    "nonbrand_conv": 15.1,
+    "complete": true
+   },
+   {
+    "week": "2026-09-14",
+    "spend": 666.8,
+    "brand_conv": 23.2,
+    "nonbrand_conv": 6.0,
+    "complete": true
+   },
+   {
+    "week": "2026-09-21",
+    "spend": 532.1,
+    "brand_conv": 6.2,
+    "nonbrand_conv": 4.7,
+    "complete": true
+   },
+   {
+    "week": "2026-09-28",
+    "spend": 617.8,
+    "brand_conv": 15.0,
+    "nonbrand_conv": 5.0,
+    "complete": true
+   },
+   {
+    "week": "2026-10-05",
+    "spend": 526.0,
+    "brand_conv": 10.8,
+    "nonbrand_conv": 6.0,
+    "complete": true
+   },
+   {
+    "week": "2026-10-12",
+    "spend": 551.6,
+    "brand_conv": 12.0,
+    "nonbrand_conv": 10.0,
+    "complete": true
+   },
+   {
+    "week": "2026-10-19",
+    "spend": 804.1,
+    "brand_conv": 19.4,
+    "nonbrand_conv": 5.8,
+    "complete": true
+   },
+   {
+    "week": "2026-10-26",
+    "spend": 724.9,
+    "brand_conv": 16.1,
+    "nonbrand_conv": 10.1,
+    "complete": true
+   },
+   {
+    "week": "2026-11-02",
+    "spend": 752.7,
+    "brand_conv": 9.6,
+    "nonbrand_conv": 8.0,
+    "complete": true
+   },
+   {
+    "week": "2026-11-09",
+    "spend": 739.2,
+    "brand_conv": 12.3,
+    "nonbrand_conv": 14.4,
+    "complete": true
+   },
+   {
+    "week": "2026-11-16",
+    "spend": 782.2,
+    "brand_conv": 11.5,
+    "nonbrand_conv": 19.0,
+    "complete": true
+   },
+   {
+    "week": "2026-11-23",
+    "spend": 663.2,
+    "brand_conv": 1.0,
+    "nonbrand_conv": 13.0,
+    "complete": true
+   },
+   {
+    "week": "2026-11-30",
+    "spend": 291.0,
+    "brand_conv": 3.7,
+    "nonbrand_conv": 5.0,
+    "complete": false
+   }
+  ],
+  "findings": [
+   {
+    "severity": "high",
+    "check": "search_term_waste",
+    "finding": "75% of visible search-term spend ($1,998 of $2,666) had zero conversions.",
+    "dollars": null,
+    "evidence": [
+     "$55 hmh into reading (Conversion ELA | Search)",
+     "$47 ckla curriculum (Conversion ELA | Search)",
+     "$42 inquiry journeys social studies curriculum (Evaluation Social Studies | Search)",
+     "$36 ckla (Conversion ELA | Search)",
+     "$34 bookworms curriculum (Conversion ELA | Search)",
+     "$32 wit and wisdom curriculum (Conversion ELA | Search)"
+    ]
+   },
+   {
+    "severity": "high",
+    "check": "ad_landing_mismatch",
+    "finding": "Ad copy is about Inquiry Journeys (K–8 social studies) but the ad sends people to the Inkwell (K–2 ELA) page.",
+    "dollars": null,
+    "evidence": [
+     "Conversion ELA | Search > ELA | Search: $1,872, 5 conv, http://inquired.com/integrated-ela-curriculum/ppc-k2-curriculum-maps"
+    ]
+   },
+   {
+    "severity": "high",
+    "check": "ad_landing_mismatch",
+    "finding": "Ad copy is about Inkwell (K–2 ELA) but the ad sends people to the Inquiry Journeys (K–8 social studies) page.",
+    "dollars": null,
+    "evidence": [
+     "Evaluation Social Studies | Search > Social Studies | Search: $514, 10 conv, https://inquired.com/learn/inquiry-journeys-curriculum"
+    ]
+   },
+   {
+    "severity": "high",
+    "check": "management_activity",
+    "finding": "Only 5 changes in the last 30 days.",
+    "dollars": null,
+    "evidence": [
+     "google@sonarunlimited.com: 5"
+    ]
+   },
+   {
+    "severity": "high",
+    "check": "conversion_goals",
+    "finding": "Primary (bid-on) conversions include non-lead events.",
+    "dollars": null,
+    "evidence": [
+     "InquirED GA4 (web) webinar_signup_view",
+     "InquirED GA4 (web) download_form_thank_you"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "negatives_competitors",
+    "finding": "63 zero-conversion searches are competitor names ($732).",
+    "dollars": null,
+    "evidence": [
+     "$55 hmh into reading",
+     "$47 ckla curriculum",
+     "$36 ckla",
+     "$34 bookworms curriculum",
+     "$32 wit and wisdom curriculum",
+     "$30 into reading curriculum"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "negatives_non_buyer_intent",
+    "finding": "23 zero-conversion searches are non-buyer intent (free, worksheets, games) ($108).",
+    "dollars": null,
+    "evidence": [
+     "$19 part of speech",
+     "$17 lexia core 5 for kids",
+     "$11 ela test online",
+     "$11 ela games",
+     "$6 ela worksheets",
+     "$6 ela worksheets for 4th grade"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "negatives_ela_grades_6_plus",
+    "finding": "11 zero-conversion searches are grades 6+ ELA ($101).",
+    "dollars": null,
+    "evidence": [
+     "$30 7th grade ela curriculum",
+     "$26 6th grade ela curriculum",
+     "$17 middle school ela curriculum",
+     "$10 8th grade ela curriculum",
+     "$5 hmh 6th grade ela",
+     "$5 7th grade ela curriculum map"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "negatives_foundational_skills",
+    "finding": "21 zero-conversion searches are phonics and foundational skills ($84).",
+    "dollars": null,
+    "evidence": [
+     "$10 phonics",
+     "$9 ufli lessons",
+     "$8 u fly phonics",
+     "$8 ufli",
+     "$7 ufli phonics",
+     "$7 heggerty curriculum"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "offline_import_secondary",
+    "finding": "HubSpot conversions are importing but are secondary, so bidding ignores them.",
+    "dollars": null,
+    "evidence": [
+     "HubSpot - Marketing Qualified Lead: 93 in 90 days (~31/month)",
+     "HubSpot - Sales Qualified Lead: 3 in 90 days (~1/month)",
+     "HubSpot - Lead: 112 in 90 days (~37/month)"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "value_ranking",
+    "finding": "Highest-intent conversions (contact sales, demo) are valued below downloads, so value bidding prefers downloads.",
+    "dollars": null,
+    "evidence": [
+     "InquirED GA4 (web) k_two_thank_you: 100",
+     "InquirED GA4 (web) inkwell_lesson_sample: 100",
+     "InquirED GA4 (web) inkwell_ktwo_curriculum_map: 100",
+     "Smart campaign ad clicks to call: 1",
+     "InquirED GA4 (web) webinar_signup_success: 1",
+     "InquirED GA4 (web) webinar_signup_view: 1"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "brand_share",
+    "finding": "Brand campaign drives 55% of conversions; those people were already looking for inquirED.",
+    "dollars": null,
+    "evidence": [
+     "brand 155 of 280 conversions, $780 of $8,574"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "ad_strength",
+    "finding": "Conversion ELA | Search: live ad rated Poor.",
+    "dollars": null,
+    "evidence": [
+     "Spend in the window: $1,872"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "ad_strength",
+    "finding": "Evaluation Social Studies | Search: live ad rated Poor.",
+    "dollars": null,
+    "evidence": [
+     "Spend in the window: $514"
+    ]
+   },
+   {
+    "severity": "medium",
+    "check": "account_negatives",
+    "finding": "Account-level negative keyword list is empty.",
+    "dollars": null,
+    "evidence": []
+   },
+   {
+    "severity": "medium",
+    "check": "product_coverage",
+    "finding": "No live campaign for Great First Eight (Pre-K/TK), though the budget plan includes it.",
+    "dollars": null,
+    "evidence": []
+   },
+   {
+    "severity": "medium",
+    "check": "budget_limited",
+    "dollars": null,
+    "evidence": [
+     "Brand | Search: 29% lost",
+     "Evaluation Social Studies | Search: 48% lost",
+     "Conversion Social Studies | Search: 44% lost",
+     "Evaluation ELA | Search: 25% lost",
+     "Conversion ELA | Search: 30% lost",
+     "Social Studies | PMax: 21% lost"
+    ],
+    "finding": "6 campaigns lose 20% or more of their impressions to budget. Cut waste before adding money."
+   }
+  ]
+ },
+ "organic": {
+  "window": {
+   "start": "2026-09-02",
+   "end": "2026-11-30",
+   "days": 90
+  },
+  "site": "sc-domain:inquired.com",
+  "clicks": 13840,
+  "brand_clicks": 7239,
+  "nonbrand_clicks": 6601,
+  "weeks": [
+   {
+    "week": "2026-08-31",
+    "clicks": 923,
+    "nonbrand_clicks": 470,
+    "complete": true
+   },
+   {
+    "week": "2026-09-07",
+    "clicks": 1241,
+    "nonbrand_clicks": 504,
+    "complete": true
+   },
+   {
+    "week": "2026-09-14",
+    "clicks": 1338,
+    "nonbrand_clicks": 632,
+    "complete": true
+   },
+   {
+    "week": "2026-09-21",
+    "clicks": 1209,
+    "nonbrand_clicks": 572,
+    "complete": true
+   },
+   {
+    "week": "2026-09-28",
+    "clicks": 1487,
+    "nonbrand_clicks": 614,
+    "complete": true
+   },
+   {
+    "week": "2026-10-05",
+    "clicks": 1418,
+    "nonbrand_clicks": 681,
+    "complete": true
+   },
+   {
+    "week": "2026-10-12",
+    "clicks": 1329,
+    "nonbrand_clicks": 614,
+    "complete": true
+   },
+   {
+    "week": "2026-10-19",
+    "clicks": 1039,
+    "nonbrand_clicks": 529,
+    "complete": true
+   },
+   {
+    "week": "2026-10-26",
+    "clicks": 1166,
+    "nonbrand_clicks": 545,
+    "complete": true
+   },
+   {
+    "week": "2026-11-02",
+    "clicks": 1098,
+    "nonbrand_clicks": 575,
+    "complete": true
+   },
+   {
+    "week": "2026-11-09",
+    "clicks": 857,
+    "nonbrand_clicks": 425,
+    "complete": true
+   },
+   {
+    "week": "2026-11-16",
+    "clicks": 647,
+    "nonbrand_clicks": 356,
+    "complete": true
+   },
+   {
+    "week": "2026-11-23",
+    "clicks": 325,
+    "nonbrand_clicks": 186,
+    "complete": true
+   },
+   {
+    "week": "2026-11-30",
+    "clicks": 137,
+    "nonbrand_clicks": 78,
+    "complete": false
+   }
+  ],
+  "top_queries": [
+   {
+    "query": "hexagonal thinking",
+    "clicks": 70,
+    "impressions": 5112,
+    "position": 5.7
+   },
+   {
+    "query": "elementary social studies curriculum",
+    "clicks": 26,
+    "impressions": 726,
+    "position": 11.6
+   },
+   {
+    "query": "inquiry education",
+    "clicks": 20,
+    "impressions": 293,
+    "position": 7.7
+   },
+   {
+    "query": "see think wonder",
+    "clicks": 19,
+    "impressions": 5327,
+    "position": 6.1
+   },
+   {
+    "query": "socratic seminar lesson plan",
+    "clicks": 19,
+    "impressions": 109,
+    "position": 1.8
+   },
+   {
+    "query": "conver-stations",
+    "clicks": 17,
+    "impressions": 53,
+    "position": 1.3
+   },
+   {
+    "query": "social studies curriculum",
+    "clicks": 16,
+    "impressions": 866,
+    "position": 9.1
+   },
+   {
+    "query": "anchor charts",
+    "clicks": 11,
+    "impressions": 14312,
+    "position": 8.4
+   },
+   {
+    "query": "hqim social studies",
+    "clicks": 11,
+    "impressions": 315,
+    "position": 10.6
+   },
+   {
+    "query": "inquiry social studies",
+    "clicks": 11,
+    "impressions": 57,
+    "position": 1.2
+   },
+   {
+    "query": "shout out images",
+    "clicks": 9,
+    "impressions": 850,
+    "position": 1.0
+   },
+   {
+    "query": "research on anchor charts in the classroom",
+    "clicks": 7,
+    "impressions": 57,
+    "position": 4.5
+   },
+   {
+    "query": "see think wonder strategy",
+    "clicks": 7,
+    "impressions": 210,
+    "position": 3.5
+   },
+   {
+    "query": "what is an anchor chart",
+    "clicks": 7,
+    "impressions": 2994,
+    "position": 8.2
+   },
+   {
+    "query": "hexagonal thinking activity",
+    "clicks": 6,
+    "impressions": 496,
+    "position": 5.4
+   }
+  ],
+  "near_page_one": [
+   {
+    "query": "inquiry",
+    "clicks": 6,
+    "impressions": 46561,
+    "position": 8.2
+   },
+   {
+    "query": "ssfusd k-5 social studies curriculum adoption timeline",
+    "clicks": 0,
+    "impressions": 2978,
+    "position": 7.1
+   },
+   {
+    "query": "ssfusd instructional materials social studies k-5 review",
+    "clicks": 0,
+    "impressions": 2961,
+    "position": 6.7
+   },
+   {
+    "query": "asheschools.org elementary social studies curriculum review",
+    "clicks": 0,
+    "impressions": 2272,
+    "position": 8.7
+   },
+   {
+    "query": "c3 framework",
+    "clicks": 2,
+    "impressions": 1415,
+    "position": 6.8
+   },
+   {
+    "query": "south san francisco unified school district social studies curriculum lead feb 2026",
+    "clicks": 0,
+    "impressions": 909,
+    "position": 7.4
+   },
+   {
+    "query": "social studies curriculum",
+    "clicks": 16,
+    "impressions": 866,
+    "position": 9.1
+   },
+   {
+    "query": "redwood city school district elementary social studies curriculum review k-5 2024-2026",
+    "clicks": 0,
+    "impressions": 857,
+    "position": 8.7
+   },
+   {
+    "query": "elementary social studies curriculum",
+    "clicks": 26,
+    "impressions": 726,
+    "position": 11.6
+   },
+   {
+    "query": "gwinn area community social studies curriculum k-5",
+    "clicks": 0,
+    "impressions": 719,
+    "position": 7.7
+   }
+  ],
+  "top_pages": [
+   {
+    "page": "/",
+    "clicks": 5347,
+    "impressions": 167562,
+    "position": 5.2
+   },
+   {
+    "page": "/careers",
+    "clicks": 3226,
+    "impressions": 48634,
+    "position": 2.8
+   },
+   {
+    "page": "/inquiry-based-social-studies/elementary-curriculum",
+    "clicks": 1078,
+    "impressions": 66297,
+    "position": 4.5
+   },
+   {
+    "page": "/post/hexagonal-thinking-mapping-a-dynamic-strategy-for-deeper-learning",
+    "clicks": 312,
+    "impressions": 19201,
+    "position": 6.0
+   },
+   {
+    "page": "/about-us",
+    "clicks": 302,
+    "impressions": 48345,
+    "position": 2.8
+   },
+   {
+    "page": "/integrated-ela-curriculum/integrated-hqim",
+    "clicks": 198,
+    "impressions": 6958,
+    "position": 6.6
+   },
+   {
+    "page": "/post/see-think-wonder",
+    "clicks": 176,
+    "impressions": 18740,
+    "position": 5.9
+   },
+   {
+    "page": "/inquiry-based-social-studies",
+    "clicks": 165,
+    "impressions": 17536,
+    "position": 7.0
+   },
+   {
+    "page": "/about-us?c0293db9_page=3",
+    "clicks": 161,
+    "impressions": 36161,
+    "position": 2.2
+   },
+   {
+    "page": "/post/anchor-charts-the-unseen-heroes-of-inquiry-based-learning",
+    "clicks": 137,
+    "impressions": 34273,
+    "position": 7.9
+   },
+   {
+    "page": "/webinar-series/lit-talk",
+    "clicks": 129,
+    "impressions": 1217,
+    "position": 6.9
+   },
+   {
+    "page": "/inquiry-based-social-studies/middle-school-curriculum",
+    "clicks": 127,
+    "impressions": 5052,
+    "position": 8.9
+   },
+   {
+    "page": "/post/your-guide-to-meaningful-inquiry-walls-in-the-classroom",
+    "clicks": 103,
+    "impressions": 5236,
+    "position": 6.0
+   },
+   {
+    "page": "/post/picture-walks-and-other-pre-reading-strategies-for-early-literacy-development",
+    "clicks": 102,
+    "impressions": 7029,
+    "position": 5.9
+   },
+   {
+    "page": "/post/conver-stations-lesson-activity",
+    "clicks": 97,
+    "impressions": 4124,
+    "position": 7.9
+   }
+  ],
+  "semrush": {
+   "period": "2026-11",
+   "tracked": 154,
+   "top10": 46,
+   "topics": [
+    {
+     "topic": "Social Studies (IJ)",
+     "tracked": 29,
+     "top10": 17
+    },
+    {
+     "topic": "Other / generic",
+     "tracked": 32,
+     "top10": 4
+    },
+    {
+     "topic": "ELA (Inkwell)",
+     "tracked": 49,
+     "top10": 5
+    },
+    {
+     "topic": "ECE / Pre-K (GF8)",
+     "tracked": 20,
+     "top10": 0
+    },
+    {
+     "topic": "Brand",
+     "tracked": 24,
+     "top10": 20
+    }
+   ]
+  }
+ },
+ "overlap": {
+  "paid_and_top3": [
+   {
+    "term": "grade 2 social studies curriculum",
+    "paid_cost": 7.88,
+    "paid_conv": 0.0,
+    "organic_position": 3,
+    "organic_clicks": 0
+   }
+  ],
+  "converting_without_rank": [
+   {
+    "term": "lesson plans 5th grade social studies",
+    "paid_cost": 3.84,
+    "paid_conv": 1.0,
+    "organic_position": null
+   },
+   {
+    "term": "master books language arts",
+    "paid_cost": 1.73,
+    "paid_conv": 1.0,
+    "organic_position": null
+   },
+   {
+    "term": "social studies curriculum for 4th grade",
+    "paid_cost": 11.96,
+    "paid_conv": 1.0,
+    "organic_position": null
+   },
+   {
+    "term": "sounding out words first grade",
+    "paid_cost": 3.97,
+    "paid_conv": 1.0,
+    "organic_position": null
+   },
+   {
+    "term": "wonders curriculum",
+    "paid_cost": 2.28,
+    "paid_conv": 1.0,
+    "organic_position": null
+   }
+  ]
+ },
+ "plan": {
+  "note": "Kept by the google-ads-advisor skill (growth-marketing). Status: proposed, decided, done, held. Nothing is changed in Google Ads until Kelsey says go; she makes each change in the UI.",
+  "proposal": "Proposal 1, 2026-12-03",
+  "phase": "Planning and testing audits. No account changes yet (Kelsey, 2026-12-03).",
+  "items": [
+   {
+    "id": "0",
+    "tier": "done",
+    "title": "Confirm the 11/19 card decline is resolved",
+    "campaign": "Account",
+    "status": "done",
+    "decided": "2026-12-03",
+    "detail": "Resolved (Kelsey)."
+   },
+   {
+    "id": "1a",
+    "tier": "green",
+    "title": "Account-level negative list for non-buyer searches",
+    "campaign": "All non-brand",
+    "status": "proposed",
+    "detail": "worksheet(s), games, test online, spelling test, part of speech, jobs, homeschool, free printable. $151 of zero-conversion searches in 90 days."
+   },
+   {
+    "id": "1b",
+    "tier": "green",
+    "title": "Block grades 6–8 ELA and phonics searches",
+    "campaign": "ELA campaigns",
+    "status": "decided",
+    "decided": "2026-12-03",
+    "detail": "6th, 7th, 8th grade, middle school ela, phonics, ufli, heggerty, lexia. Inkwell is K–2 and not a phonics curriculum. Revisit phonics when the partner phonics curriculum launches."
+   },
+   {
+    "id": "1c",
+    "tier": "green",
+    "title": "Block zero-conversion competitor searches (option A)",
+    "campaign": "ELA campaigns",
+    "status": "decided",
+    "decided": "2026-12-03",
+    "detail": "$732 in 90 days with no conversions. Keeps any competitor term that converted or names grades K–2."
+   },
+   {
+    "id": "2a",
+    "tier": "yellow",
+    "title": "Add a K–2 ELA ad to Conversion ELA, pause the social studies ad after 14 days",
+    "campaign": "Conversion ELA",
+    "status": "proposed",
+    "detail": "The only ad is social studies demo copy on the Inkwell page (Poor). $1,872 for 5 conversions in 90 days."
+   },
+   {
+    "id": "2b",
+    "tier": "yellow",
+    "title": "Add an Inquiry Journeys ad to Evaluation Social Studies, pause the ELA ads after 14 days",
+    "campaign": "Evaluation Social Studies",
+    "status": "proposed",
+    "detail": "Both ads are K–2 ELA copy. Ask Sonar whether the swap was intentional first."
+   },
+   {
+    "id": "R1",
+    "tier": "red",
+    "title": "Make page views and YouTube engagement secondary conversions",
+    "campaign": "Account",
+    "status": "proposed",
+    "detail": "Alone, mid-December. Coordinate with Sonar's Q1 conversion value test."
+   },
+   {
+    "id": "R2",
+    "tier": "red",
+    "title": "Re-rank conversion values by intent",
+    "campaign": "Account",
+    "status": "proposed",
+    "detail": "14 days after R1. Contact/demo 150, lesson sample and curriculum map 40, other downloads 15, webinar 10 (today: Inkwell downloads 100, contact 1)."
+   },
+   {
+    "id": "R3",
+    "tier": "red",
+    "title": "HubSpot MQL as a bid-on conversion",
+    "campaign": "Account",
+    "status": "held",
+    "detail": "After HubSpot lifecycle stages are fixed and a month of MQL reporting."
+   },
+   {
+    "id": "H1",
+    "tier": "held",
+    "title": "Budget moves toward Social Studies",
+    "campaign": "Social Studies",
+    "status": "held",
+    "detail": "After waste is cut. Social Studies PMax is recovering from Sonar's paused audience test."
+   },
+   {
+    "id": "H2",
+    "tier": "held",
+    "title": "Great First Eight search campaign",
+    "campaign": "New",
+    "status": "held",
+    "detail": "Draft in a later proposal."
+   }
+  ]
+ }
+}

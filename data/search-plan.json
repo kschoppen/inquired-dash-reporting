@@ -1,0 +1,18 @@
+{
+ "note": "Kept by the google-ads-advisor skill (growth-marketing). Status: proposed, decided, done, held. Nothing is changed in Google Ads until Kelsey says go; she makes each change in the UI.",
+ "proposal": "Proposal 1, 2026-12-03",
+ "phase": "Planning and testing audits. No account changes yet (Kelsey, 2026-12-03).",
+ "items": [
+  {"id": "0", "tier": "done", "title": "Confirm the 11/19 card decline is resolved", "campaign": "Account", "status": "done", "decided": "2026-12-03", "detail": "Resolved (Kelsey)."},
+  {"id": "1a", "tier": "green", "title": "Account-level negative list for non-buyer searches", "campaign": "All non-brand", "status": "proposed", "detail": "worksheet(s), games, test online, spelling test, part of speech, jobs, homeschool, free printable. $151 of zero-conversion searches in 90 days."},
+  {"id": "1b", "tier": "green", "title": "Block grades 6–8 ELA and phonics searches", "campaign": "ELA campaigns", "status": "decided", "decided": "2026-12-03", "detail": "6th, 7th, 8th grade, middle school ela, phonics, ufli, heggerty, lexia. Inkwell is K–2 and not a phonics curriculum. Revisit phonics when the partner phonics curriculum launches."},
+  {"id": "1c", "tier": "green", "title": "Block zero-conversion competitor searches (option A)", "campaign": "ELA campaigns", "status": "decided", "decided": "2026-12-03", "detail": "$732 in 90 days with no conversions. Keeps any competitor term that converted or names grades K–2."},
+  {"id": "2a", "tier": "yellow", "title": "Add a K–2 ELA ad to Conversion ELA, pause the social studies ad after 14 days", "campaign": "Conversion ELA", "status": "proposed", "detail": "The only ad is social studies demo copy on the Inkwell page (Poor). $1,872 for 5 conversions in 90 days."},
+  {"id": "2b", "tier": "yellow", "title": "Add an Inquiry Journeys ad to Evaluation Social Studies, pause the ELA ads after 14 days", "campaign": "Evaluation Social Studies", "status": "proposed", "detail": "Both ads are K–2 ELA copy. Ask Sonar whether the swap was intentional first."},
+  {"id": "R1", "tier": "red", "title": "Make page views and YouTube engagement secondary conversions", "campaign": "Account", "status": "proposed", "detail": "Alone, mid-December. Coordinate with Sonar's Q1 conversion value test."},
+  {"id": "R2", "tier": "red", "title": "Re-rank conversion values by intent", "campaign": "Account", "status": "proposed", "detail": "14 days after R1. Contact/demo 150, lesson sample and curriculum map 40, other downloads 15, webinar 10 (today: Inkwell downloads 100, contact 1)."},
+  {"id": "R3", "tier": "red", "title": "HubSpot MQL as a bid-on conversion", "campaign": "Account", "status": "held", "detail": "After HubSpot lifecycle stages are fixed and a month of MQL reporting."},
+  {"id": "H1", "tier": "held", "title": "Budget moves toward Social Studies", "campaign": "Social Studies", "status": "held", "detail": "After waste is cut. Social Studies PMax is recovering from Sonar's paused audience test."},
+  {"id": "H2", "tier": "held", "title": "Great First Eight search campaign", "campaign": "New", "status": "held", "detail": "Draft in a later proposal."}
+ ]
+}
