@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="audience" content="internal">
+<title>Warming Watch · inquirED</title>
+<link rel="icon" type="image/svg+xml" href="assets/inquirED_Mark_Green_Opaque.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nurture.css">
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: -0.5rem 0 1rem; font-size: 0.75rem; }
+  .chips .lbl { text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; color: var(--ink-light); margin-right: 0.2rem; }
+  .chip { font: inherit; font-size: 0.75rem; border: 1px solid var(--border); background: #fff; color: var(--ink-mid); padding: 0.2rem 0.65rem; border-radius: 24px; cursor: pointer; }
+  .chip.on { background: #144745; color: #fff; border-color: #144745; }
+  .chip:focus-visible { outline: 2px solid #144745; outline-offset: 2px; }
+  .st { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 10px; }
+  .st-Hot { background: #F99792; color: #6B0000; } .st-Warm { background: #F7EC89; color: #5A4A00; }
+  .st-Curious { background: #DAD0FF; color: #1C2660; } .st-Cold { background: #EAEEF5; color: #3a4745; }
+  .pc { display: inline-block; font-size: 0.75rem; border: 1px solid var(--border-mid); border-radius: 8px; padding: 0 0.4rem; margin-right: 0.2rem; color: var(--ink-mid); }
+  .pc.own { background: #B1E0BB; border-color: #B1E0BB; color: #144745; }
+  .sig { display: inline-block; font-size: 0.75rem; background: var(--lb); color: var(--ink-mid); padding: 0.05rem 0.45rem; border-radius: 10px; margin: 0.1rem 0.2rem 0.1rem 0; }
+  .acct small { display: block; color: var(--ink-light); font-weight: 400; font-size: 0.75rem; }
+  tr.row { cursor: pointer; } tr.row:hover td { background: var(--paper-mid); }
+  tr.dos td { background: var(--paper-mid); padding: 0.9rem 1rem; }
+  .dgrid { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.35rem 1rem; font-size: 0.82rem; }
+  .dgrid .k { color: var(--ink-light); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; padding-top: 0.1rem; }
+  .blank { color: var(--ink-light); font-style: italic; }
+  .flag { color: #C0392B; font-weight: 700; }
+  .mv { font-size: 0.75rem; font-weight: 700; color: #144745; display: block; }
+  .src { font-size: 0.75rem; color: var(--ink-light); margin: -1.75rem 0 2.5rem; }
+  .t1 { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1.1rem; background: #fff; margin-bottom: 0.75rem; }
+  .t1 h3 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+</style>
+</head>
+<body>
+<!--
+  Data-driven. Every number on this page comes from data/warming-watch.json, written by
+  scripts/build_warming_watch.py. Tier 1 accounts, parent-district overrides and dossier notes
+  live in data/warming-watch-tier1.json. Don't hand-edit numbers into this file.
+  Internal working page (audience meta above): behind inquired.com sign-in, never goes outside the org.
+-->
+<header class="site-header">
+  <div class="wordmark">inquirED <span>/ Warming Watch</span></div>
+  <div class="header-divider"></div>
+  <div class="header-meta">
+    <div class="header-meta-item"><span class="header-label">Last pulled</span><span class="header-value" id="meta-updated">…</span></div>
+  </div>
+  <div class="header-right"><span class="cadence-pill">Manual refresh</span></div>
+</header>
+
+<main class="main">
+  <div id="err"></div>
+
+  <div class="section-eyebrow">New accounts: own nothing yet</div>
+  <div class="stat-row" id="tiles"><div class="loading">Loading…</div></div>
+  <p class="src" id="tiles-src"></p>
+
+  <div class="section-eyebrow">Also worth watching</div>
+  <div class="stat-row" id="tiles2"></div>
+
+  <div class="section-eyebrow">Tier 1 accounts</div>
+  <p class="section-note">Your hand-picked list, edited in <code>data/warming-watch-tier1.json</code>. Click a name for the dossier.</p>
+  <div id="t1"></div>
+
+  <div class="section-eyebrow">Heat list</div>
+  <p class="section-note">Hot and Warm accounts, plus anything that moved or needs an ownership check. Click a row for the dossier.</p>
+  <div class="chips" id="lane-chips"></div>
+  <div class="chips" id="stage-chips"></div>
+  <div id="list"></div>
+
+  <div class="section-eyebrow">Is the score working</div>
+  <p class="section-note">Closed-deal accounts since September 2023, grouped by today's stage. In-sample: the weights were tuned on these same accounts and signals are today's values, so treat the rates as optimistic.</p>
+  <div id="val"></div>
+
+  <div class="section-eyebrow">Weekly history</div>
+  <div id="hist"></div>
+
+  <details class="method"><summary>How the score works</summary><div id="method"></div></details>
+</main>
+
+<script>
+if (window.self !== window.top) document.querySelector(".site-header").style.display = "none";
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (id) => document.getElementById(id);
+const html = (id, h) => { const el = $(id); if (el) el.innerHTML = h || ""; };
+const n = (v) => v == null ? "—" : Number(v).toLocaleString("en-US");
+const fmtDate = (iso) => { if (!iso) return "—"; const d = new Date(iso + "T12:00:00Z"); return isNaN(d) ? iso : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); };
+const tile = (v, label, cap, tone) => `<div class="stat-tile"><div class="stat-number ${tone || ""}">${v}</div><div class="stat-label">${esc(label)}</div>${cap ? `<div class="stat-cap">${esc(cap)}</div>` : ""}</div>`;
+const LANES = { all: "All", new: "New accounts", cross: "Cross-sell", check: "Check ownership" };
+const f = { lane: "all", stage: "all" };
+const open = new Set();
+let D = null;
+
+function prodChips(a) {
+  const own = a.owns.map((p) => `<span class="pc own" title="Owns">${p}</span>`).join("");
+  const el = a.eligible.map((p) => `<span class="pc" title="Heating toward">${p}</span>`).join("");
+  return own + el || '<span class="blank">unknown</span>';
+}
+function dossier(a) {
+  const sig = a.signals.map((s) => `<span class="sig">${esc(s)}</span>`).join("") || '<span class="blank">none</span>';
+  const blank = (v) => v ? esc(v) : '<span class="blank">Add in the Tier 1 file</span>';
+  return `<div class="dgrid">
+    <div class="k">Why now</div><div>${sig}</div>
+    <div class="k">Owns</div><div>${a.owns.length ? esc(a.owns.join(", ")) : (a.lane === "check" ? '<span class="flag">Customer, no product recorded: check ownership</span>' : "Nothing yet")}</div>
+    <div class="k">Heating toward</div><div>${esc(a.eligible.join(", ")) || "—"}${a.interested_in_inkwell ? " · flagged Interested in Inkwell" : ""}</div>
+    <div class="k">Buying group</div><div>${n(a.contacts)} contacts · <a href="${esc(a.url)}" target="_blank" rel="noopener">open in HubSpot</a></div>
+    <div class="k">Last touch</div><div>${a.last_contacted ? fmtDate(a.last_contacted) : "Never logged"}${a.owner ? " · " + esc(a.owner) : ""}</div>
+    <div class="k">Note</div><div>${blank(a.note)}</div>
+    <div class="k">Our angle</div><div>${blank(a.angle)}</div>
+    <div class="k">Next move</div><div>${blank(a.next_move)}</div>
+  </div>`;
+}
+function row(a) {
+  const mv = a.moved ? `<span class="mv">${esc(a.moved)}</span>` : "";
+  const r = `<tr class="row" data-id="${a.id}"><td class="acct">${esc(a.name)}<small>${esc(a.segment)}${a.state ? " · " + esc(a.state) : ""}${a.parent ? " · parent district" : ""}</small>${mv}</td>
+    <td class="num">${a.score}</td><td><span class="st st-${a.stage}">${a.stage}</span></td><td>${esc(LANES[a.lane] || a.lane)}</td><td>${prodChips(a)}</td>
+    <td>${a.no_touch_30d ? '<span class="flag">No touch in 30 days</span>' : (a.last_contacted ? fmtDate(a.last_contacted) : "—")}</td></tr>`;
+  return open.has(a.id) ? r + `<tr class="dos"><td colspan="6">${dossier(a)}</td></tr>` : r;
+}
+function table(rows) {
+  if (!rows.length) return '<p class="blank">Nothing here.</p>';
+  return `<table class="tn"><thead><tr><th>Account</th><th class="num">Score</th><th>Stage</th><th>Lane</th><th>Owns / heating toward</th><th>Last touch</th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table>`;
+}
+function renderList() {
+  const rows = D.accounts.filter((a) => (f.lane === "all" || a.lane === f.lane) && (f.stage === "all" || a.stage === f.stage || (f.stage === "Moved" && a.moved)));
+  html("list", table(rows.slice(0, 150)) + (rows.length > 150 ? `<p class="blank">Showing 150 of ${rows.length}.</p>` : ""));
+  html("lane-chips", '<span class="lbl">Lane</span>' + Object.entries(LANES).map(([k, v]) => `<button class="chip ${f.lane === k ? "on" : ""}" data-lane="${k}">${v}</button>`).join(""));
+  html("stage-chips", '<span class="lbl">Stage</span>' + ["all", "Hot", "Warm", "Moved"].map((k) => `<button class="chip ${f.stage === k ? "on" : ""}" data-stage="${k}">${k === "all" ? "All" : k}</button>`).join(""));
+}
+function renderT1() {
+  const t = D.accounts.filter((a) => a.tier1);
+  html("t1", (t.length ? t.map((a) => `<div class="t1"><h3><a href="#" data-t1="${a.id}">${esc(a.name)}</a> <span class="st st-${a.stage}">${a.stage}</span> <small>score ${a.score}</small></h3>${open.has("t1" + a.id) ? dossier(a) : ""}</div>`).join("")
+    : '<p class="blank">No Tier 1 accounts scored yet.</p>') + (D.tier1_missing.length ? `<p class="flag">Not scored (no signals, or out of scope): ${D.tier1_missing.map(esc).join(", ")}</p>` : ""));
+}
+function render() {
+  const s = D.summary;
+  $("meta-updated").textContent = fmtDate(D.updated);
+  html("tiles", tile(n(s.new.Hot), "Hot", "score 40+", "flag") + tile(n(s.new.Warm), "Warm", "score 25 to 39", "accent") + tile(n(s.new.Curious), "Curious", "score 12 to 24") +
+    tile(s.cooling == null ? "—" : n(s.cooling), "Cooling", s.cooling == null ? "needs a second snapshot" : "Warm or Hot last run, lower now"));
+  html("tiles-src", `Source: HubSpot companies with an MQA signal, pulled ${fmtDate(D.updated)}. ${esc(D.universe)}.`);
+  html("tiles2", tile(s.entered_hot == null ? "—" : n(s.entered_hot), "Entered Hot", s.entered_hot == null ? "needs a second snapshot" : "since last run") +
+    tile(n(s.hot_no_touch), "Hot, no sales touch", "no logged touch in 30 days", "flag") +
+    tile(n(s.cross_warm_plus), "Customers warm toward another product", "cross-sell lane, Warm or Hot", "accent") +
+    tile(n(s.check), "Customers to check", "no product recorded"));
+  html("val", `<table class="tn"><thead><tr><th>Stage</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Win rate</th></tr></thead><tbody>${D.validation.map((v) => `<tr><td><span class="st st-${v.stage}">${v.stage}</span></td><td class="num">${n(v.won)}</td><td class="num">${n(v.lost)}</td><td class="num">${v.win_rate == null ? "—" : Math.round(v.win_rate * 100) + "%"}</td></tr>`).join("")}</tbody></table>`);
+  html("hist", `<table class="tn"><thead><tr><th>Date</th><th class="num">Hot</th><th class="num">Warm</th><th class="num">Curious</th><th class="num">Cross-sell Warm+</th><th class="num">Entered Hot</th><th class="num">Cooling</th></tr></thead><tbody>${D.history.slice().reverse().map((h) => `<tr><td>${fmtDate(h.date)}</td><td class="num">${n(h.new.Hot)}</td><td class="num">${n(h.new.Warm)}</td><td class="num">${n(h.new.Curious)}</td><td class="num">${n(h.cross.Hot + h.cross.Warm)}</td><td class="num">${n(h.entered_hot)}</td><td class="num">${n(h.cooling)}</td></tr>`).join("")}</tbody></table>`);
+  const pts = Object.entries(D.points).map(([k, v]) => `<li>${esc(k)}: ${v}</li>`).join("");
+  html("method", `<p>Points per signal on the company:</p><ul style="margin:0.3rem 0 0.6rem 1.2rem">${pts}</ul><p>Two signals add 5, three or more add 10, and 10 or more contacts add 10. Teacher-only signals stay below Warm. Stages: Hot 40+, Warm 25+, Curious 12+, otherwise Cold. Inkwell replaces Inquiry Journeys, so Inquiry Journeys is offered only to accounts with neither; Inkwell and Great First 8 are offered to anyone who doesn't own them. Accounts with sales (Opportunity) are left out${D.excluded["no segment"] ? `, and ${n(D.excluded["no segment"])} accounts have no segment so can't be placed` : ""}.</p>`);
+  renderT1(); renderList();
+}
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-lane]"); if (c) { f.lane = c.dataset.lane; return renderList(); }
+  const s = e.target.closest("[data-stage]"); if (s) { f.stage = s.dataset.stage; return renderList(); }
+  const t = e.target.closest("[data-t1]"); if (t) { e.preventDefault(); const k = "t1" + t.dataset.t1; open.has(k) ? open.delete(k) : open.add(k); return renderT1(); }
+  const r = e.target.closest("tr.row"); if (r && !e.target.closest("a")) { const k = r.dataset.id; open.has(k) ? open.delete(k) : open.add(k); renderList(); }
+});
+fetch("data/warming-watch.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { D = d; render(); })
+  .catch((e) => html("err", `<div class="err"><b>Couldn't load data/warming-watch.json.</b> ${esc(e.message)}</div>`));
+</script>
+</body>
+</html>

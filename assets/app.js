@@ -19,6 +19,10 @@ const TABS = [
     metaFile: "data/weekly-sync.json",
     meta: { desc: "The Monday sales and marketing call: HIH by product, accounts with new interest, warm accounts, states moving, comms going out, and data flags for RevOps. Read-only here; assign and mark actioned on the GTM Hub.", cadence: "Weekly · Mondays", next: "Monday",
       sources: ["HubSpot CRM (contacts, companies, deals, HIH lead lists)", "Weekly Digest, Account Pulse and State Signal data on this dash", "Asana Editorial Calendar", "Built by the weekly-sync-refresh skill; the same data file feeds the GTM Hub Sales tab page"] } },
+  { id: "warming-watch", label: "Warming Watch", static: true,                        render: renderWarmingWatch,
+        metaFile: "data/warming-watch.json",
+        meta: { desc: "Which districts are heating up toward a product, and whether warming is working. New accounts, cross-sell to customers, Tier 1 dossiers and a weekly history.", cadence: "Manual refresh", next: "Run scripts/build_warming_watch.py",
+          sources: ["HubSpot CRM (company MQA signals, active products, contacts, last touch; closed deals for the back-test)", "Tier 1 list and notes in data/warming-watch-tier1.json", "Built by scripts/build_warming_watch.py"] } },
   { id: "state-signal", label: "State Signal (MQA)", data: "data/state-signal.json",     render: renderStateSignal,
     meta: { desc: "MQA/Engaged accounts ranked by state, cross-referenced with real, cited state curriculum/literacy policy signals (all 50 states + DC), live Starbridge RFP data, and real account-driven campaign history.", cadence: "Weekly · Mondays", next: "Sep 22, 2026",
       sources: ["HubSpot CRM (company records — mqa_lifecycle_stage, notes_last_contacted, state_st, starbridge_id)", "State DOE / legislature sites (policy citations, via WebSearch)", "Starbridge (live RFP / buyer-intelligence Bridges)", "Starbridge (Warm Signals bridges — GFE/IJ/Inkwell, live)", "State adoption calendar (state strategy list, States Sales monthly 2026-10-14)", "Slack #rfps (confirmed procurement-stage updates, reviewed by a person)", "inquirED Fall 2025-2026 Account-Driven Campaign brief + post-mortems"] } },
@@ -1551,6 +1555,11 @@ function embedReport(tabId, src, title) {
 // ---- Weekly Sync (MQA) tab ---- read-only view of the GTM Hub page, see weekly-sync.html
 function renderWeeklySync() {
   embedReport("weekly-sync", "weekly-sync.html", "Weekly Sync (MQA)");
+}
+
+// ---- Warming Watch tab ---- data-driven page, see warming-watch.html
+function renderWarmingWatch() {
+  embedReport("warming-watch", "warming-watch.html", "Warming Watch");
 }
 
 // ---- State Signal (MQA) tab ----

@@ -1,0 +1,14 @@
+{
+  "_how_to_use": "Add one object per Tier 1 account. id is the HubSpot company id. Optional: treat_as \"new\" (for parent districts where schools buy), parent true, note, angle, next_move. The page shows these at the top with their dossier.",
+  "accounts": [
+    {
+      "id": "912941834",
+      "name": "Chicago Public Schools - Parent District",
+      "treat_as": "new",
+      "parent": true,
+      "note": "Parent district. The district does not purchase; individual schools can.",
+      "angle": "",
+      "next_move": ""
+    }
+  ]
+}
