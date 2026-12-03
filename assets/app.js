@@ -723,13 +723,13 @@ function aeoAuditSection(a) {
   const rows = (a.pillars || []).flatMap((p) => p.checks.map((c) => `<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(c.check)}</td><td>${pill(c.status)}</td><td>${escapeHtml(c.note || "")}</td></tr>`)).join("");
   const f = a.fixes || {};
   const list = (items) => (items || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
-  return `<div class="eyebrow" style="margin-bottom:6px">Site AEO audit · ${escapeHtml(a.updated || "")} <span class="source-badge">MKT1 AEO audit</span> ${aeoStale("Audit", a.updated, 40, 60)}</div>
+  return `<div class="eyebrow" style="margin-bottom:6px">Site AEO audit · ${escapeHtml(a.updated || "")} <span class="source-badge">${/aeo_site_check/.test(a.source || "") ? "Direct site check" : "MKT1 AEO audit"}</span> ${aeoStale("Audit", a.updated, 40, 60)}</div>
     <div class="rd-grid g3">${pillars}</div>
     ${(f.p0 || []).length ? `<div class="rd-sub"><div class="eyebrow" style="margin-bottom:4px">Fix first (P0)</div><ul class="cap" style="margin:0;padding-left:18px">${list(f.p0)}</ul></div>` : `<p class="cap">No P0 fixes this run.</p>`}
     ${rdDz("All checks and fixes", `${(f.p1 || []).length} P1 · ${(f.p2 || []).length} P2 fixes`, `<div class="tscroll"><table><thead><tr><th>Pillar</th><th>Check</th><th>Status</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${(f.p1 || []).length ? `<div class="eyebrow" style="margin:10px 0 4px">P1</div><ul class="cap" style="padding-left:18px">${list(f.p1)}</ul>` : ""}
       ${(f.p2 || []).length ? `<div class="eyebrow" style="margin:10px 0 4px">P2</div><ul class="cap" style="padding-left:18px">${list(f.p2)}</ul>` : ""}`)}
-    ${rdAbout("About this audit", `Monthly run of the MKT1 AEO audit on ${escapeHtml(a.site || "inquired.com")}, from a clean context (no memory or internal docs), so it only reports what an AI crawler can learn from the public site. Source: ${escapeHtml(a.source || "monthly AEO cloud routine")}. HubSpot AEO prompt tracking stays off until the HubSpot AEO permission is granted.`)}`;
+    ${rdAbout("About this audit", `${/aeo_site_check/.test(a.source || "") ? `Monthly direct check of ${escapeHtml(a.site || "inquired.com")}: a script fetches a fixed set of public pages (the homepage, product pages and posts) and tests what an AI crawler can reach, read and cite. No model is involved, so a check that cannot run says so instead of guessing.` : `Monthly run of the MKT1 AEO audit on ${escapeHtml(a.site || "inquired.com")}, from a clean context (no memory or internal docs).`} Source: ${escapeHtml(a.source || "monthly AEO routine")}. Visibility numbers (are we named) are on the AEO tab.`)}`;
 }
 function loadAeoAudit() {
   const box = document.getElementById("aeo-audit-box");
