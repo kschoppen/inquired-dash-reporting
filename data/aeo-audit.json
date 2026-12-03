@@ -1,35 +1,35 @@
 {
-  "updated": "2026-09-29",
-  "source": "mkt1_aeo_audit, clean-context run (local task monthly-aeo-audit)",
-  "site": "https://www.inquired.com",
+  "updated": "2026-12-03",
+  "source": "aeo_site_check.py (direct site check of the public pages, no model)",
+  "site": "https://inquired.com",
   "pillars": [
     {
       "name": "Crawlable",
       "checks": [
         {
-          "check": "Homepage content readable without JS",
+          "check": "Page text readable without JS",
           "status": "pass",
-          "note": "GPTBot and browser user agents both return 158,565 bytes. H1, section H2s, FAQ, team and product copy are in raw HTML. Most images have empty alt text but no core copy is JS-only."
+          "note": "9 of 9 key pages have 100 or more words in the raw HTML."
         },
         {
-          "check": "robots.txt addresses LLM crawlers",
-          "status": "partial",
-          "note": "robots.txt contains only a Sitemap line. GPTBot, ClaudeBot, anthropic-ai, PerplexityBot, Google-Extended, CCBot and Applebot-Extended are not mentioned. Nothing is blocked, default is allow."
+          "check": "robots.txt lets AI search bots in",
+          "status": "pass",
+          "note": "No AI search bot is blocked. The file names no AI bot, so the default (allow) applies. Training bots blocked: none."
         },
         {
           "check": "sitemap.xml present and current",
           "status": "pass",
-          "note": "280 URLs including 131 blog posts, curriculum pages, learn, resources, webinars, about-us and careers. Latest lastmod 2026-09-25. Sitemap uses non-www URLs."
+          "note": "291 URLs; newest lastmod 2026-12-02."
         },
         {
-          "check": "Canonical link tag set on key pages",
+          "check": "Canonical link tag set and clean",
           "status": "pass",
-          "note": "Homepage canonical is https://inquired.com. Interior pages not individually checked."
+          "note": "9 of 9 key pages have a clean canonical to themselves."
         },
         {
           "check": "llms.txt present",
           "status": "fail",
-          "note": "/llms.txt returns 404."
+          "note": "No /llms.txt (status 404). Optional, cheap, and some AI tools read it."
         }
       ]
     },
@@ -39,27 +39,27 @@
         {
           "check": "Single descriptive H1 per page",
           "status": "partial",
-          "note": "Homepage has one H1: High-quality core curriculum, grounded in inquiry. /careers has two H1s."
+          "note": "4 of 9 key pages have exactly one H1."
         },
         {
-          "check": "Heading hierarchy clean",
+          "check": "Heading hierarchy clean (no skipped levels)",
           "status": "partial",
-          "note": "Homepage opens with an H2 before the H1, uses H2 for the repeated Contact sales CTA (3 times) and an H3 for the cookie banner. Some headings appear styled for looks."
+          "note": "2 of 9 key pages skip a heading level."
         },
         {
           "check": "JSON-LD schema coverage",
-          "status": "partial",
-          "note": "FAQPage, Organization, WebSite (twice) and SiteNavigationElement on the homepage. Organization has sameAs, logo, address and contactPoint but no foundingDate. No Product/Course, Article or BreadcrumbList found on pages checked."
+          "status": "pass",
+          "note": "9 of 9 key pages have JSON-LD. Types seen: Answer, Brand, BreadcrumbList, ContactPoint, EducationalAudience, FAQPage, ListItem, Organization, PostalAddress, Product, Question, SearchAction, SiteNavigationElement, WebPage, WebSite."
         },
         {
           "check": "Open Graph tags complete",
-          "status": "partial",
-          "note": "og:title, og:description, og:image, og:type and og:site_name present. og:url not found."
+          "status": "pass",
+          "note": "9 of 9 key pages have og:title, og:description and og:image."
         },
         {
-          "check": "Image alt text coverage ≥50%",
+          "check": "Image alt text coverage 50 percent or more",
           "status": "fail",
-          "note": "About 7 of the first 40 img tags (roughly 18%) have non-empty alt. Logo alt text inconsistent (inkwell-logo-white is a filename)."
+          "note": "34% of 349 images on the key pages have alt text."
         }
       ]
     },
@@ -67,60 +67,61 @@
       "name": "Citable",
       "checks": [
         {
-          "check": "Meta description present, 50 to 160 chars",
-          "status": "pass",
-          "note": "About 150 chars and describes the curricula."
+          "check": "Meta description present, 50 to 160 characters",
+          "status": "partial",
+          "note": "6 of 9 key pages."
         },
         {
-          "check": "≥100 words readable body text on key pages",
+          "check": "100 or more words of readable body text",
           "status": "pass",
-          "note": "Homepage has substantial text (product copy, team bios, testimonial, FAQ). Exact word count not computed."
+          "note": "9 of 9 key pages."
         },
         {
           "check": "Page-level freshness signal",
           "status": "pass",
-          "note": "Sitemap lastmod up to 2026-09-25 and homepage published 2026-09-28. No dateModified in JSON-LD."
+          "note": "9 of 9 key pages show a modified date, a time tag or a sitemap lastmod."
         },
         {
           "check": "FAQ section or FAQPage schema",
           "status": "pass",
-          "note": "FAQPage JSON-LD plus about 9 on-page FAQ questions."
+          "note": "3 of 9 key pages have one (one page is enough)."
         },
         {
-          "check": "≥3 in-body internal links per key page",
+          "check": "3 or more in-body internal links per key page",
           "status": "pass",
-          "note": "Homepage and /careers link to curriculum, professional learning, webinars, resources and blog. Contextual versus nav and footer links not strictly separated."
+          "note": "9 of 9 key pages."
         },
         {
-          "check": "≥2 external citation links on long-form pages",
-          "status": "partial",
-          "note": "Not verified. No blog post fetched in full and no clear outbound citation links seen on the homepage."
+          "check": "2 or more external citation links on long-form posts",
+          "status": "pass",
+          "note": "4 of 4 posts checked."
         }
       ]
     }
   ],
   "fixes": {
-    "p0": [
-      "Add named customer proof to the homepage and a /customers page: district names as text (not only images), each with a short outcome or quote. Currently only Detroit Public Schools is findable and no logo wall exists.",
-      "Publish pricing guidance, even a \"starts at\" range or a per-student pricing model explanation, on a public /pricing page. Pricing is currently not findable anywhere on the site."
-    ],
+    "p0": [],
     "p1": [
-      "Add descriptive alt text to homepage images. About 82% of the first 40 img tags have `alt=\"\"`. Use \"[District or product] logo\" for logos and describe classroom photos. Fix \"inkwell-logo-white\" and the trailing space in \"Great First Eight \".",
-      "Add `/llms.txt` at the site root with a one-paragraph company summary and links to each curriculum page (Great First Eight, Inkwell, Inquiry Journeys, World History), professional learning, about-us and the FAQ.",
-      "Add explicit User-agent rules to robots.txt for GPTBot, ClaudeBot, anthropic-ai, PerplexityBot, Google-Extended, CCBot and Applebot-Extended (Allow: / if you want visibility) and keep the Sitemap line.",
-      "Resume blog publishing. The newest posts shown are from Dec 2025. Add publish dates and `Article` JSON-LD with `datePublished` and `dateModified` to blog posts.",
-      "Add `Course` or `Product` JSON-LD for each curriculum page (Inkwell, Great First Eight, Inquiry Journeys, World History) with name, description, audience (grade levels) and provider.",
-      "Add `foundingDate` to the Organization JSON-LD on the homepage."
+      "Pages without exactly one H1: /inquiry-based-social-studies/elementary-curriculum, /post/inkwell-essa-tier-iv-evidence, /post/background-knowledge-and-the-science-of-reading and 2 more.",
+      "No Article or BlogPosting markup on the blog posts checked.",
+      "Only 34% of images have alt text. Describe the curriculum and classroom images."
     ],
     "p2": [
-      "Fix /careers to have a single H1 (change \"Current openings\" to an H2) and either list open roles or state that none are open.",
-      "Clean up the homepage heading order: make the H1 the first heading, use non-heading styling for the repeated \"Contact sales\" CTA, and turn the cookie banner heading into a non-heading element.",
-      "Add `og:url` to the homepage and interior pages.",
-      "Add `BreadcrumbList` JSON-LD to blog posts and the /inquiry-based-social-studies pages.",
-      "Add a changelog or \"What's new\" page for product releases and curriculum updates.",
-      "Add 2 or more outbound citation links to credible research sources in long-form blog posts, and verify the count on interior pages.",
-      "Add /compare or \"how we differ\" pages covering alternatives in the HQIM category.",
-      "Add `dateModified` to page-level JSON-LD, and confirm canonical tags on interior pages match their own URLs."
+      "Add /llms.txt listing the Inkwell, Inquiry Journeys and Great First Eight pages, the evidence page and the curriculum maps.",
+      "Heading levels skipped (for example H2 to H4): /integrated-ela-curriculum/integrated-hqim, /integrated-ela-curriculum/elementary-curriculum.",
+      "Meta description missing or outside 50 to 160 characters: /integrated-ela-curriculum/elementary-curriculum, /post/background-knowledge-and-the-science-of-reading, /post/acquire-connect-transfer-a-framework-for-deeper-knowledge-building."
     ]
-  }
+  },
+  "pages_checked": [
+    "https://inquired.com",
+    "https://inquired.com/integrated-ela-curriculum/integrated-hqim",
+    "https://inquired.com/integrated-ela-curriculum/elementary-curriculum",
+    "https://inquired.com/inquiry-based-social-studies/elementary-curriculum",
+    "https://inquired.com/early-childhood-curriculum/pre-k-tk-curriculum",
+    "https://inquired.com/post/inkwell-essa-tier-iv-evidence",
+    "https://inquired.com/post/background-knowledge-and-the-science-of-reading",
+    "https://inquired.com/post/acquire-connect-transfer-a-framework-for-deeper-knowledge-building",
+    "https://inquired.com/post/choosing-your-path-advice-from-district-leaders-on-elementary-social-studies-curriculum"
+  ],
+  "pages_failed": []
 }
