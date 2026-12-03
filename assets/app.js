@@ -533,13 +533,13 @@ function renderMonthly(d) {
         ${rdCtx("Context", seoNarrative(d))}
         ${rdAbout("How these keywords are chosen", "The full set of keywords in our Semrush Position Tracking project, not a hand-picked list. Keywords are auto-grouped into topics by matching the keyword text (ela/reading → ELA, social studies → Social Studies, pre-k/preschool → ECE, product/brand names → Brand). Position is the current Google rank; “—” means tracked but not ranking. Volume is estimated US monthly searches. To add or remove keywords, edit the Semrush project. MoM starts once there's a prior month to compare.")}`,
         { open: true, tag: "SEO", cls: "ch-seo", src: "Semrush" })}
-      ${rdDz("AI &amp; answer engines", last.ai_visibility ? `Visibility score <b>${last.ai_visibility.score}</b> ${last.ai_visibility.label} · ${fmtN(last.ai_visibility.citations)} citations` : "Data pending", `
-        <div class="rd-grid g2" id="sec-aeo">
-          <div><div class="eyebrow" style="margin-bottom:6px">AI visibility</div>${aiVisSection(last)}</div>
-          <div><div class="eyebrow" style="margin-bottom:6px">Keyword gap · ELA &amp; SS only</div>${kwGapSection(last)}</div>
+      ${rdDz("AI &amp; answer engines", last.ai_visibility ? `Visibility score <b>${last.ai_visibility.score}</b> ${last.ai_visibility.label} · ${fmtN(last.ai_visibility.citations)} citations` : `<span id="aeo-dz-head">Data pending</span>`, `
+        <div class="${last.keyword_gap ? "rd-grid g2" : ""}" id="sec-aeo">
+          <div><div class="eyebrow" style="margin-bottom:6px">AI visibility</div><div id="aeo-sum-box">${last.ai_visibility ? aiVisSection(last) : '<p class="data-empty">Loading AEO numbers…</p>'}</div></div>
+          ${last.keyword_gap ? `<div><div class="eyebrow" style="margin-bottom:6px">Keyword gap · ELA &amp; SS only</div>${kwGapSection(last)}</div>` : ""}
         </div>
         <div id="aeo-audit-box" class="rd-sub"><p class="data-empty">Loading site AEO audit…</p></div>`,
-        { open: true, tag: "AEO", cls: "ch-aeo", src: "Semrush" })}
+        { open: true, tag: "AEO", cls: "ch-aeo", src: "HubSpot AEO" })}
       ${d.brand_lift ? rdDz("Brand lift", d.brand_lift.status === "collecting" || !(d.brand_lift.series || []).length ? `<span class="cap">Collecting · baseline month</span>` : `<b>${fmtN(((d.brand_lift.series.slice(-1)[0] || {}).branded || {}).clicks)}</b> branded clicks`,
         rdBrandBlock(d.brand_lift, "MoM", "mBrandLift"), { open: d.brand_lift.status !== "collecting" && (d.brand_lift.series || []).length > 0, tag: "Brand", cls: "ch-brand", src: "Google Search Console" }) : ""}
     </div>
@@ -554,6 +554,7 @@ function renderMonthly(d) {
   document.querySelectorAll(".chip[data-p]").forEach((b) => b.onclick = () => { PRODUCT = b.dataset.p; renderMonthly(DATA); });
 
   loadAeoAudit();
+  if (!last.ai_visibility) loadAeoSummary();
   buildJumpRail([
     { id: "sec-hih", label: "HIH" },
     { id: "sec-funnel", label: "Funnel" },
@@ -718,7 +719,7 @@ function aeoAuditSection(a) {
   const rows = (a.pillars || []).flatMap((p) => p.checks.map((c) => `<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(c.check)}</td><td>${pill(c.status)}</td><td>${escapeHtml(c.note || "")}</td></tr>`)).join("");
   const f = a.fixes || {};
   const list = (items) => (items || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
-  return `<div class="eyebrow" style="margin-bottom:6px">Site AEO audit · ${escapeHtml(a.updated || "")} <span class="source-badge">MKT1 AEO audit</span></div>
+  return `<div class="eyebrow" style="margin-bottom:6px">Site AEO audit · ${escapeHtml(a.updated || "")} <span class="source-badge">MKT1 AEO audit</span> ${aeoStale("Audit", a.updated, 40, 60)}</div>
     <div class="rd-grid g3">${pillars}</div>
     ${(f.p0 || []).length ? `<div class="rd-sub"><div class="eyebrow" style="margin-bottom:4px">Fix first (P0)</div><ul class="cap" style="margin:0;padding-left:18px">${list(f.p0)}</ul></div>` : `<p class="cap">No P0 fixes this run.</p>`}
     ${rdDz("All checks and fixes", `${(f.p1 || []).length} P1 · ${(f.p2 || []).length} P2 fixes`, `<div class="tscroll"><table><thead><tr><th>Pillar</th><th>Check</th><th>Status</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -731,7 +732,7 @@ function loadAeoAudit() {
   if (!box) return;
   fetch("data/aeo-audit.json", { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((a) => { box.innerHTML = aeoAuditSection(a); const ag = document.getElementById("aeo-audit-age"); if (ag) ag.innerHTML = aeoStale("Site audit", a.updated, 40, 60); })
+    .then((a) => { box.innerHTML = aeoAuditSection(a); })
     .catch(() => { box.innerHTML = '<p class="data-empty">Site AEO audit pending. The monthly cloud routine runs on the 8th (next: Tue Dec 8, 2026, 8:15 a.m. ET).</p>'; });
 }
 
@@ -742,6 +743,19 @@ function aeoStale(label, iso, amber, red) {
   const c = d > red ? "#c53030" : d > amber ? "#b7791f" : "var(--iq-green)";
   return `<span class="source-badge" style="color:${c}">${label} updated ${d} day${d === 1 ? "" : "s"} ago${d > amber ? " · overdue" : ""}</span>`;
 }
+// Monthly tab: summary of the AEO tab's numbers when the Semrush AI visibility data is not there.
+function loadAeoSummary() {
+  const box = document.getElementById("aeo-sum-box"), head = document.getElementById("aeo-dz-head");
+  fetch("data/aeo-visibility.json", { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => {
+      const pc = (x) => x == null ? "—" : (x * 100).toFixed(1) + "%", ink = d.product.Inkwell;
+      if (head) head.innerHTML = `Inkwell named <b>${pc(ink.named_rate)}</b> · cited <b>${pc(ink.cited_rate)}</b> ${aeoStale("Numbers", d.updated, 40, 60)}`;
+      if (box) box.innerHTML = `<div class="ai-vis-stats">${[["Inkwell named", pc(ink.named_rate)], ["Inkwell cited", pc(ink.cited_rate)], ["Awareness named", pc(d.phase.Awareness.named_rate)]].map(([l, v]) => `<div class="ai-vis-stat"><span class="ai-vis-stat-label">${l}</span><span class="ai-vis-stat-val">${v}</span></div>`).join("")}</div>
+        <p class="cap">${escapeHtml(d.window.start)} to ${escapeHtml(d.window.end)}, 3 AI engines, ${fmtN(ink.runs)} Inkwell runs. <strong>Full detail: the AEO tab.</strong></p>`;
+    })
+    .catch(() => { if (box) box.innerHTML = '<p class="data-empty">AEO numbers pending. See the AEO tab.</p>'; });
+}
 function renderAeo(d) {
   const view = document.getElementById("view");
   const pc = (x) => x == null ? "—" : (x * 100).toFixed(1) + "%";
@@ -750,7 +764,7 @@ function renderAeo(d) {
   const tbl = (obj, order) => `<div class="tscroll"><table><thead><tr><th></th><th class="num">Runs</th><th class="num">Named</th><th class="num"></th><th class="num">Cited</th><th class="num">Cited, not named</th></tr></thead><tbody>${(order || Object.keys(obj)).filter((k) => obj[k]).map((k) => row(k, obj[k])).join("")}</tbody></table></div>`;
   const P = d.portfolio, ink = d.product.Inkwell, T = d.targets || {};
   const verdict = `Baseline, ${d.window.start} to ${d.window.end}: Inkwell is named in ${pc(ink.named_rate)} of ${fmtN(ink.runs)} AI answers and cited in ${pc(ink.cited_rate)}. Awareness questions name it ${pc(d.phase.Awareness.named_rate)} of the time. ${fmtN(P.cited_not_named)} answers used an inquirED page without naming us.`;
-  view.innerHTML = `<div class="panel insight"><strong>Where AEO stands:</strong> ${verdict} ${aeoStale("Visibility", d.updated, 40, 60)} <span id="aeo-audit-age"></span></div>
+  view.innerHTML = `<div class="panel insight"><strong>Where AEO stands:</strong> ${verdict} ${aeoStale("Visibility", d.updated, 40, 60)}</div>
     <div class="cards">
       ${card("Inkwell named", pc(ink.named_rate), "", `Target ${pc((T.inkwell_named_rate || {}).apr_30_proposed)} by Apr 30 (proposed)`)}
       ${card("Inkwell cited", pc(ink.cited_rate), "", `${fmtN(ink.cited)} of ${fmtN(ink.runs)} runs`)}
