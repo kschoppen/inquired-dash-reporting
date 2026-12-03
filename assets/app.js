@@ -23,6 +23,9 @@ const TABS = [
   { id: "search",     label: "Search",             data: "data/search.json",            render: renderSearch,
     meta: { desc: "Google Ads and organic search together: the change plan, weekly results, audit findings, and where paid and organic overlap or leave gaps.", cadence: "Weekly · Mondays", next: "Monday",
       sources: ["Google Ads API (read-only reporting)", "google-ads-advisor audit (growth-marketing plugin)", "Google Search Console", "Semrush Position Tracking (via the monthly digest)", "Change plan (data/search-plan.json)", "Refreshed by the Monday search routine (SEARCH_ROUTINE.md)"] } },
+  { id: "aeo",        label: "AEO",                data: "data/aeo-visibility.json",    render: renderAeo,
+    meta: { desc: "Answer engine optimization: how often ChatGPT, Gemini and Perplexity name and cite inquirED, by product and buying phase, plus the monthly site audit.", cadence: "Monthly", next: "First week of the month",
+      sources: ["HubSpot AEO prompt export (monthly CSV), rolled up by the aeo-coach skill", "MKT1 AEO site audit (monthly cloud routine, AEO_ROUTINE.md)", "Targets and decisions: Reporting/aeo-coach/tracker.json (growth-marketing)"] } },
   { id: "competitive", label: "Competitive Intel",  static: true,                        render: renderCompetitiveIntel,
     metaFile: "data/competitive-intel.json",
     meta: { desc: "Competitive landscape scan across Inkwell (ELA), Inquiry Journeys (SS), and GF8 (PreK) — K–5 scope.", cadence: "Bi-monthly", next: "Sep 2026",
@@ -701,7 +704,7 @@ function aiVisSection(m) {
     </div>` : ""}`;
 }
 
-// ---- site AEO audit (monthly mkt1_aeo_audit, clean-context local task) ----
+// ---- site AEO audit (monthly mkt1_aeo_audit, clean-context cloud routine) ----
 const AEO_STATUS = { pass: ["Pass", "var(--iq-green)"], partial: ["Partial", "#b7791f"], fail: ["Fail", "#c53030"] };
 function aeoAuditSection(a) {
   const pill = (st) => { const [t, c] = AEO_STATUS[st] || [st, "var(--muted)"]; return `<span style="font-size:11px;font-weight:700;color:${c}">${t}</span>`; };
@@ -716,15 +719,46 @@ function aeoAuditSection(a) {
     ${rdDz("All checks and fixes", `${(f.p1 || []).length} P1 · ${(f.p2 || []).length} P2 fixes`, `<div class="tscroll"><table><thead><tr><th>Pillar</th><th>Check</th><th>Status</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${(f.p1 || []).length ? `<div class="eyebrow" style="margin:10px 0 4px">P1</div><ul class="cap" style="padding-left:18px">${list(f.p1)}</ul>` : ""}
       ${(f.p2 || []).length ? `<div class="eyebrow" style="margin:10px 0 4px">P2</div><ul class="cap" style="padding-left:18px">${list(f.p2)}</ul>` : ""}`)}
-    ${rdAbout("About this audit", `Monthly run of the MKT1 AEO audit on ${escapeHtml(a.site || "inquired.com")}, from a clean context (no memory or internal docs), so it only reports what an AI crawler can learn from the public site. Source: ${escapeHtml(a.source || "local task monthly-aeo-audit")}. HubSpot AEO prompt tracking stays off until the HubSpot AEO permission is granted.`)}`;
+    ${rdAbout("About this audit", `Monthly run of the MKT1 AEO audit on ${escapeHtml(a.site || "inquired.com")}, from a clean context (no memory or internal docs), so it only reports what an AI crawler can learn from the public site. Source: ${escapeHtml(a.source || "monthly AEO cloud routine")}. HubSpot AEO prompt tracking stays off until the HubSpot AEO permission is granted.`)}`;
 }
 function loadAeoAudit() {
   const box = document.getElementById("aeo-audit-box");
   if (!box) return;
   fetch("data/aeo-audit.json", { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((a) => { box.innerHTML = aeoAuditSection(a); })
-    .catch(() => { box.innerHTML = '<p class="data-empty">Site AEO audit pending. The first monthly run is the second Tuesday of the month (next: Tue Oct 13, 2026).</p>'; });
+    .then((a) => { box.innerHTML = aeoAuditSection(a); const ag = document.getElementById("aeo-audit-age"); if (ag) ag.innerHTML = aeoStale("Site audit", a.updated, 40, 60); })
+    .catch(() => { box.innerHTML = '<p class="data-empty">Site AEO audit pending. The monthly cloud routine runs on the 8th (next: Tue Dec 8, 2026, 8:15 a.m. ET).</p>'; });
+}
+
+// ---- AEO tab (Search > AEO): visibility numbers from aeo-coach, site audit from the monthly routine ----
+function aeoAge(iso) { const d = Math.floor((Date.now() - new Date(iso + "T12:00:00").getTime()) / 864e5); return Number.isFinite(d) ? d : null; }
+function aeoStale(label, iso, amber, red) {
+  const d = aeoAge(iso); if (d == null) return "";
+  const c = d > red ? "#c53030" : d > amber ? "#b7791f" : "var(--iq-green)";
+  return `<span class="source-badge" style="color:${c}">${label} updated ${d} day${d === 1 ? "" : "s"} ago${d > amber ? " · overdue" : ""}</span>`;
+}
+function renderAeo(d) {
+  const view = document.getElementById("view");
+  const pc = (x) => x == null ? "—" : (x * 100).toFixed(1) + "%";
+  const ci = (a) => a ? `<span class="cap">95% range ${pc(a[0])} to ${pc(a[1])}</span>` : "";
+  const row = (name, x) => `<tr><td>${escapeHtml(name)}</td><td class="num">${fmtN(x.runs)}</td><td class="num">${pc(x.named_rate)}</td><td class="num">${ci(x.named_ci)}</td><td class="num">${pc(x.cited_rate)}</td><td class="num">${fmtN(x.cited_not_named)}</td></tr>`;
+  const tbl = (obj, order) => `<div class="tscroll"><table><thead><tr><th></th><th class="num">Runs</th><th class="num">Named</th><th class="num"></th><th class="num">Cited</th><th class="num">Cited, not named</th></tr></thead><tbody>${(order || Object.keys(obj)).filter((k) => obj[k]).map((k) => row(k, obj[k])).join("")}</tbody></table></div>`;
+  const P = d.portfolio, ink = d.product.Inkwell, T = d.targets || {};
+  const verdict = `Baseline, ${d.window.start} to ${d.window.end}: Inkwell is named in ${pc(ink.named_rate)} of ${fmtN(ink.runs)} AI answers and cited in ${pc(ink.cited_rate)}. Awareness questions name it ${pc(d.phase.Awareness.named_rate)} of the time. ${fmtN(P.cited_not_named)} answers used an inquirED page without naming us.`;
+  view.innerHTML = `<div class="panel insight"><strong>Where AEO stands:</strong> ${verdict} ${aeoStale("Visibility", d.updated, 40, 60)} <span id="aeo-audit-age"></span></div>
+    <div class="cards">
+      ${card("Inkwell named", pc(ink.named_rate), "", `Target ${pc((T.inkwell_named_rate || {}).apr_30_proposed)} by Apr 30 (proposed)`)}
+      ${card("Inkwell cited", pc(ink.cited_rate), "", `${fmtN(ink.cited)} of ${fmtN(ink.runs)} runs`)}
+      ${card("Inkwell prompts above zero", `${d.prompts_above_zero.inkwell} of ${d.prompts_above_zero.of}`, "", `Target ${(T.inkwell_prompts_above_zero || {}).apr_30_proposed} by Apr 30 (proposed)`)}
+      ${card("Awareness named", pc(d.phase.Awareness.named_rate), "", `Target ${pc((T.awareness_named_rate || {}).apr_30_proposed)} by Apr 30 (proposed)`)}
+    </div>
+    <div class="panel"><h3>By product</h3>${tbl(d.product)}<p class="cap">Named means the answer text says the brand. Cited means one of our pages is in the sources. Great First Eight and Inquiry Journeys have few prompts, so read them loosely.</p></div>
+    <div class="panel"><h3>By buying phase</h3>${tbl(d.phase, ["Awareness", "Consideration", "Evaluation", "Decision"])}<p class="cap">Read at phase level. A single prompt has too few runs a month to call a change.</p></div>
+    <div class="panel"><h3>By AI engine</h3>${tbl(d.engine)}</div>
+    ${(d.open_decisions || []).length ? `<div class="panel"><h3>Waiting on a decision</h3><ul class="cap" style="padding-left:18px">${d.open_decisions.map((x) => `<li><strong>${escapeHtml(x.id)}</strong> ${escapeHtml(x.text)}</li>`).join("")}</ul></div>` : ""}
+    <div class="panel"><div id="aeo-audit-box"><p class="data-empty">Loading site audit…</p></div></div>
+    <p class="cap">${escapeHtml(d.source)}. Next measurement: ${escapeHtml(d.next_measure_due || "")}. Baseline numbers are from one export; changes are called only when a significance test passes.</p>`;
+  loadAeoAudit();
 }
 
 // ---- keyword gap section ----

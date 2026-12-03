@@ -1,0 +1,280 @@
+{
+  "updated": "2026-12-03",
+  "window": {
+    "start": "2026-11-04",
+    "end": "2026-12-02",
+    "days": 29
+  },
+  "status": "baseline",
+  "source": "HubSpot AEO prompt export (manual CSV), rolled up by aeo-coach scripts/aeo_rollup.py",
+  "portfolio": {
+    "runs": 2150,
+    "named": 365,
+    "cited": 482,
+    "attributed": 315,
+    "cited_not_named": 167,
+    "named_rate": 0.169767,
+    "named_ci": [
+      0.15449,
+      0.186222
+    ],
+    "cited_rate": 0.224186,
+    "cited_ci": [
+      0.207058,
+      0.242297
+    ]
+  },
+  "product": {
+    "Inkwell": {
+      "runs": 1720,
+      "named": 222,
+      "cited": 307,
+      "attributed": 202,
+      "cited_not_named": 105,
+      "named_rate": 0.12907,
+      "named_ci": [
+        0.114048,
+        0.145745
+      ],
+      "cited_rate": 0.178488,
+      "cited_ci": [
+        0.161114,
+        0.197295
+      ]
+    },
+    "Inquiry Journeys": {
+      "runs": 344,
+      "named": 143,
+      "cited": 175,
+      "attributed": 113,
+      "cited_not_named": 62,
+      "named_rate": 0.415698,
+      "named_ci": [
+        0.364828,
+        0.468429
+      ],
+      "cited_rate": 0.508721,
+      "cited_ci": [
+        0.456088,
+        0.561161
+      ]
+    },
+    "Great First Eight": {
+      "runs": 86,
+      "named": 0,
+      "cited": 0,
+      "attributed": 0,
+      "cited_not_named": 0,
+      "named_rate": 0.0,
+      "named_ci": [
+        0.0,
+        0.042758
+      ],
+      "cited_rate": 0.0,
+      "cited_ci": [
+        0.0,
+        0.042758
+      ]
+    }
+  },
+  "phase": {
+    "Evaluation": {
+      "runs": 430,
+      "named": 77,
+      "cited": 83,
+      "attributed": 63,
+      "cited_not_named": 20,
+      "named_rate": 0.17907,
+      "named_ci": [
+        0.145721,
+        0.218102
+      ],
+      "cited_rate": 0.193023,
+      "cited_ci": [
+        0.158504,
+        0.232979
+      ]
+    },
+    "Awareness": {
+      "runs": 946,
+      "named": 8,
+      "cited": 119,
+      "attributed": 1,
+      "cited_not_named": 118,
+      "named_rate": 0.008457,
+      "named_ci": [
+        0.004291,
+        0.016598
+      ],
+      "cited_rate": 0.125793,
+      "cited_ci": [
+        0.106163,
+        0.14845
+      ]
+    },
+    "Consideration": {
+      "runs": 688,
+      "named": 208,
+      "cited": 195,
+      "attributed": 180,
+      "cited_not_named": 15,
+      "named_rate": 0.302326,
+      "named_ci": [
+        0.269183,
+        0.337663
+      ],
+      "cited_rate": 0.28343,
+      "cited_ci": [
+        0.25103,
+        0.318236
+      ]
+    },
+    "Decision": {
+      "runs": 86,
+      "named": 72,
+      "cited": 85,
+      "attributed": 71,
+      "cited_not_named": 14,
+      "named_rate": 0.837209,
+      "named_ci": [
+        0.745103,
+        0.900479
+      ],
+      "cited_rate": 0.988372,
+      "cited_ci": [
+        0.937036,
+        0.997944
+      ]
+    }
+  },
+  "engine": {
+    "Gemini": {
+      "runs": 725,
+      "named": 134,
+      "cited": 173,
+      "attributed": 119,
+      "cited_not_named": 54,
+      "named_rate": 0.184828,
+      "named_ci": [
+        0.15826,
+        0.214718
+      ],
+      "cited_rate": 0.238621,
+      "cited_ci": [
+        0.209023,
+        0.270974
+      ]
+    },
+    "Perplexity": {
+      "runs": 725,
+      "named": 112,
+      "cited": 196,
+      "attributed": 89,
+      "cited_not_named": 107,
+      "named_rate": 0.154483,
+      "named_ci": [
+        0.130003,
+        0.182605
+      ],
+      "cited_rate": 0.270345,
+      "cited_ci": [
+        0.239289,
+        0.303822
+      ]
+    },
+    "ChatGPT": {
+      "runs": 700,
+      "named": 119,
+      "cited": 113,
+      "attributed": 107,
+      "cited_not_named": 6,
+      "named_rate": 0.17,
+      "named_ci": [
+        0.143992,
+        0.19961
+      ],
+      "cited_rate": 0.161429,
+      "cited_ci": [
+        0.136032,
+        0.190521
+      ]
+    }
+  },
+  "prompts_above_zero": {
+    "inkwell": 4,
+    "of": 20
+  },
+  "prev": null,
+  "targets": {
+    "inkwell_named_rate": {
+      "baseline": 0.129,
+      "apr_30_proposed": 0.2,
+      "jun_30_proposed": 0.3
+    },
+    "inkwell_prompts_above_zero": {
+      "baseline": "4 of 20",
+      "apr_30_proposed": 8,
+      "jun_30_proposed": 12
+    },
+    "awareness_named_rate": {
+      "baseline": 0.008,
+      "apr_30_proposed": 0.05,
+      "jun_30_proposed": 0.12
+    },
+    "attributed_citations_inkwell_runs": {
+      "baseline": 222,
+      "apr_30_proposed": "up 50%",
+      "jun_30_proposed": "up 100%"
+    },
+    "evaluator_pages_live": {
+      "baseline": 0,
+      "apr_30_proposed": 4,
+      "jun_30_proposed": 7
+    },
+    "directory_or_list_submissions": {
+      "baseline": 0,
+      "apr_30_proposed": 3,
+      "jun_30_proposed": 5
+    },
+    "status": "Targets are proposals. Kelsey sets them after wave 2 has run two weeks."
+  },
+  "open_decisions": [
+    {
+      "id": "D1",
+      "text": "Who can grant the HubSpot AEO permission (SUMMARY, CITATIONS, COMPETITORS, SENTIMENT, ICPS_AND_PRODUCTS, LIMITS are blocked for Kelsey's connection)?"
+    },
+    {
+      "id": "D2",
+      "text": "Load wave 2 into HubSpot. Proposed: 15 Inkwell prompts (ledger status 'proposed'), capacity is 15. HubSpot shows a preview first; nothing loads without Kelsey's yes."
+    },
+    {
+      "id": "D3",
+      "text": "Add three ICPs so results split by buyer: District ELA curriculum director, Elementary principal, District social studies leader."
+    },
+    {
+      "id": "D4",
+      "text": "Name an approved source of competitor facts. Comparison posts (Blog Board 03, 04, 08) stay blocked until then."
+    },
+    {
+      "id": "D5",
+      "text": "Semrush Enterprise for AIO prompt tracking. Recommendation: no for now."
+    },
+    {
+      "id": "D6",
+      "text": "Confirm the Inquiry Journeys EdReports fact and the 'former EdReports ELA specialists' team claim before either is repeated anywhere. Both appear in AI answers (team claim: 1 sentence, EdReports-for-IJ: 1 sentence in the baseline export)."
+    },
+    {
+      "id": "D7",
+      "text": "Pursue state-list and directory submissions this spring, and name the owner (Kelsey now, adoption-strategy hire later)."
+    },
+    {
+      "id": "D8",
+      "text": "Slack reply to Elizabeth Maki on top-of-funnel engagement: undrafted. Needs a draft and Kelsey's OK before any send."
+    },
+    {
+      "id": "D9",
+      "text": "Do school and district names stay on the shared case-study page?"
+    }
+  ],
+  "next_measure_due": "2027-01-05"
+}
