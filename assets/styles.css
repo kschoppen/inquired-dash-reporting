@@ -914,3 +914,4 @@ table.cp-tbl tr.cp-sec td { font-size: 11px; text-transform: uppercase; letter-s
 .sr-fstep:nth-child(n+3) .sr-fbar { background: #5B5A9E; }
 .sr-fnum { font-weight: 700; font-size: 13px; }
 .sr-fpct { font-size: 11.5px; color: var(--muted); }
+.sr-funnel-svg { width: 100%; max-width: 560px; height: auto; color: var(--ink); display: block; margin: 4px auto 0; }

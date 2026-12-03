@@ -1235,12 +1235,28 @@ function srTarget(t, actual, pending) {
   const st = ok == null ? "" : ok ? "On track" : "Off track";
   return `<div class="sr-target ${ok == null ? "" : ok ? "on" : "off"}" title="${srEsc(t.why || "")}">${srEsc(t.label)}${st ? ` · <b>${st}</b>` : ""}${pending ? ` <span class="sr-prop">proposed</span>` : ""}</div>`;
 }
+// Tapered funnel (SVG): fixed taper so small stages stay readable; the numbers carry the scale.
 function srFunnel(c) {
   const steps = [["Contacts from Google Ads", c.contacts], ["Reached MQL", c.reached.mql], ["Reached SQL", c.reached.sql], ["Reached opportunity", c.reached.opportunity], ["Reached customer", c.reached.customer]];
-  const max = c.contacts || 1;
-  return `<div class="sr-funnel">${steps.map(([l, n], i) => `<div class="sr-fstep"><div class="sr-flabel">${l}</div>
-    <div class="sr-fbar-wrap"><div class="sr-fbar" style="width:${Math.max(2, n / max * 100)}%"></div><span class="sr-fnum">${fmtN(n)}</span></div>
-    <div class="sr-fpct">${i ? `${Math.round(n / max * 100)}% of contacts${i > 1 && steps[i - 1][1] ? ` · ${Math.round(n / steps[i - 1][1] * 100)}% of the step before` : ""}` : ""}</div></div>`).join("")}</div>`;
+  const fills = ["#144745", "#5B5A9E", "#1C2660", "#F99792", "#1a7f5a"], ink = ["#fff", "#fff", "#fff", "#1C2660", "#fff"];
+  const H = 64, gap = 8, cx = 390, top = 320, shrink = 46, n = steps.length, max = c.contacts || 1;
+  const width = (k) => top - k * shrink;
+  const layers = steps.map(([label, v], k) => {
+    const y = k * (H + gap) + 10, w1 = width(k) / 2, w2 = (width(k) - shrink * 0.8) / 2;
+    const pct = Math.round(v / max * 100), mid = y + H / 2;
+    const prev = k ? steps[k - 1][1] : null;
+    return `<g>
+      <path d="M${cx - w1},${y} L${cx + w1},${y} L${cx + w2},${y + H} L${cx - w2},${y + H} Z" fill="${fills[k]}"/>
+      <ellipse cx="${cx}" cy="${y}" rx="${w1}" ry="7" fill="${fills[k]}" opacity="0.75"/>
+      <ellipse cx="${cx}" cy="${y + H}" rx="${w2}" ry="7" fill="${fills[k]}"/>
+      <text x="${cx}" y="${mid + 2}" text-anchor="middle" fill="${ink[k]}" font-size="22" font-weight="800">${pct}%</text>
+      <text x="${cx}" y="${mid + 20}" text-anchor="middle" fill="${ink[k]}" font-size="12" opacity="0.9">${fmtN(v)} contacts</text>
+      <line x1="196" y1="${mid}" x2="${cx - (w1 + w2) / 2 - 6}" y2="${mid}" stroke="${fills[k]}" stroke-width="1.5"/>
+      <text x="190" y="${mid - 2}" text-anchor="end" font-size="13.5" font-weight="700" fill="currentColor">${label}</text>
+      ${prev ? `<text x="190" y="${mid + 14}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.65">${Math.round(v / prev * 100)}% of the step before</text>` : ""}
+    </g>`;
+  }).join("");
+  return `<svg class="sr-funnel-svg" viewBox="0 0 560 ${n * (H + gap) + 20}" role="img" aria-label="Funnel: ${steps.map(([l, v]) => `${l} ${v}`).join(", ")}">${layers}</svg>`;
 }
 const SR_TIER = { green: "Low risk", yellow: "One per campaign, then 14 days", red: "One at a time in the account", held: "Held", done: "Done" };
 function renderSearch(d) {
@@ -1294,9 +1310,9 @@ function renderSearch(d) {
 
     ${c ? `<div class="panel"><h3>Where Google Ads contacts end up in HubSpot</h3>
       <p class="insight">${fmtN(c.contacts)} contacts came in from Google Ads between ${c.window.start} and ${c.window.end}. ${fmtN(c.reached.mql)} reached MQL and ${fmtN(c.reached.customer)} reached customer. Deals created in that year on those contacts: ${c.deals.won.count} won (${usd(c.deals.won.amount)}), ${c.deals.open.count} open (${usd(c.deals.open.amount)}) and ${c.deals.lost.count} lost.</p>
-      <div class="grid2"><div>${srFunnel(c)}</div>
+      ${srFunnel(c)}
       <div><h4>Current stage by Google Ads campaign</h4><table class="cp-tbl"><thead><tr><th>Campaign</th><th class="num">Lead</th><th class="num">MQL</th><th class="num">Opp.</th><th class="num">Customer</th></tr></thead>
-        <tbody>${c.by_campaign.map((r) => `<tr><td>${srEsc(r.source)}</td><td class="num">${r.lead}</td><td class="num">${r.mql}</td><td class="num">${r.opportunity}</td><td class="num">${r.customer}</td></tr>`).join("")}</tbody></table></div></div>
+        <tbody>${c.by_campaign.map((r) => `<tr><td>${srEsc(r.source)}</td><td class="num">${r.lead}</td><td class="num">${r.mql}</td><td class="num">${r.opportunity}</td><td class="num">${r.customer}</td></tr>`).join("")}</tbody></table></div>
       <p class="muted">Read with care: a contact counts as "customer" when their school or district is a customer, so some were customers before they clicked (seven came through brand search). Deals are associated with these contacts, not proven to come from the ad. Most opportunities and customers so far came from the older social studies campaign (14 of 15 opportunities, 16 of 26 customers); the Sonar campaigns started in April 2026, and district deals take months.</p>
       ${srSrc(`HubSpot CRM (contacts by original source = paid search, Google Ads campaign drill-down; lifecycle "date entered" fields; associated deals), pulled ${c.pulled}. ${srEsc(c.definition)}`)}</div>` : ""}
 
