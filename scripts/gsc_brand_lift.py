@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""Brand lift (GSC) — weekly WoW updater for the dashboard.
+"""Brand search (GSC) — weekly and monthly updater for the dashboard.
 
-Pulls Google Search Console Search Analytics data and updates the two
-weekly-owned brand_lift blocks in place:
+Pulls Google Search Console Search Analytics data and writes:
 
   - data/weekly-digest.json  → brand_lift.series[]  (Weekly tab trend)
-  - data/overview.json       → brand_lift.metrics[] (Overview tiles)
+  - data/brand.json          → months[]              (Brand tab, the long-term
+                                                       record: Search Console keeps
+                                                       only 16 months, so months are
+                                                       never trimmed)
 
-It NEVER touches data/monthly-digest.json (monthly digest owns that block).
+It does not write data/overview.json or data/monthly-digest.json (the brand
+blocks moved to the Brand tab on 2026-12-04).
+
+Query filters are the brand awareness tracker's (data/brand.json → measured):
+  brand      — BRAND_RE matches and CAREERS_RE does not
+  inkwell    — INKWELL_RE
+  careers    — CAREERS_RE (stored, not shown)
+  bare_word  — the query is exactly "inquired" (mostly the English word; stored, not shown)
 
 Channels (see DASH_ROUTINE.md / weekly-marketing-digest SKILL):
-  branded    — clicks/impressions on branded queries, inquired.com property
-               (query contains: inquired / inquiry journeys / inkwell /
-                great first eight / gf8)
+  branded    — the "brand" filter above, inquired.com property
   youtube    — totals for the YouTube GSC Social Signals property
   instagram  — totals for the Instagram GSC Social Signals property
 
@@ -54,15 +61,41 @@ from datetime import date, timedelta
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEEKLY_PATH = os.path.join(REPO_ROOT, "data", "weekly-digest.json")
-OVERVIEW_PATH = os.path.join(REPO_ROOT, "data", "overview.json")
+BRAND_PATH = os.path.join(REPO_ROOT, "data", "brand.json")
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 SITES_URL = "https://www.googleapis.com/webmasters/v3/sites"
 QUERY_URL = "https://www.googleapis.com/webmasters/v3/sites/{site}/searchAnalytics/query"
 
-# Branded-query rule — keep in sync with weekly-marketing-digest SKILL.md
-# and the monthly digest's Brand SEO-topic rule.
-BRANDED_TERMS = ["inquired", "inquiry journeys", "inkwell", "great first eight", "gf8"]
+# Query filters from the brand awareness tracker (data/brand.json → measured).
+# Change them only together with that text, and re-pull the weeks (FILTER_VERSION).
+BRAND_RE = re.compile(
+    r"inquire\s?ed|inquiry\s?ed|inquir ed|inquired\s?(\.com|com\b|ed\b|curric|login|"
+    r"social|company|ela\b|english|pre-?k|early|inkwell|journeys|careers?|jobs?|"
+    r"reviews?|pricing|lesson|program|k-?5|sample|demo)|inkwell inquired|"
+    r"inquiry journeys|great first eight")
+CAREERS_RE = re.compile(r"(inquire\s?ed|inquiry\s?ed|inquired).*(career|job)")
+INKWELL_RE = re.compile(
+    r"inkwell.*(inquir|curric|ela\b|literacy|k.?2|elementary|demo|reading|phonics)"
+    r"|inquir\w*.*inkwell")
+BUCKETS = ("brand", "inkwell", "careers", "bare_word")
+# Weekly entries written with older filters are re-pulled until all carry this.
+FILTER_VERSION = 2
+
+
+def classify(q):
+    """Which tracker buckets a lowercased query counts in (can be several)."""
+    out = []
+    careers = bool(CAREERS_RE.search(q))
+    if BRAND_RE.search(q) and not careers:
+        out.append("brand")
+    if INKWELL_RE.search(q):
+        out.append("inkwell")
+    if careers:
+        out.append("careers")
+    if q.strip() == "inquired":
+        out.append("bare_word")
+    return out
 
 # Social Signals collection start (verified 2026-07-30; no backfill).
 # First fully-covered social week is the one starting Mon 2026-08-03.
@@ -81,21 +114,15 @@ GSC_LAG_DAYS = 3
 
 LIVE_NOTE_WEEKLY = (
     "These are Google Search numbers, not social engagement — how often our "
-    "brand and channels surface when people search. Branded search covers "
-    "branded queries on the inquired.com property. YouTube and Instagram are "
+    "brand and channels surface when people search. Branded search counts "
+    "searches that name inquirED on the inquired.com property, using the "
+    "same filters as the Brand tab (careers and jobs searches and the bare "
+    "word \"inquired\" are left out). YouTube and Instagram are "
     "Search Console platform properties: they exist in the Search Console UI "
     "but are not returned by the Search Analytics API, so those two channels "
     "cannot be filled automatically and stay blank. LinkedIn has no GSC "
     "connector at all: it's owned by Microsoft and isn't integrated with "
     "Google."
-)
-LIVE_NOTE_OVERVIEW = (
-    "These are Google Search numbers, not social engagement — how often our "
-    "brand and channels surface when people search. YouTube and Instagram are "
-    "Search Console platform properties, visible in the Search Console UI but "
-    "not exposed by the Search Analytics API, so those tiles stay blank rather "
-    "than showing a fabricated zero. LinkedIn has no GSC connector — it's "
-    "owned by Microsoft and isn't integrated with Google."
 )
 # Appended to the note when the newest week is still inside the GSC lag.
 PROVISIONAL_NOTE = (
@@ -224,24 +251,39 @@ def sa_query(token, site, body):
     return http_json(url, payload=body, token=token)
 
 
-def branded_week(token, site, start, end):
-    """Sum clicks/impressions over branded queries for one week."""
-    clicks = impressions = 0
+def bucket_totals(token, site, start, end):
+    """Clicks/impressions per tracker bucket over a date range (web search)."""
+    tot = {b: [0, 0] for b in BUCKETS}
     start_row = 0
     while True:
         body = {"startDate": start.isoformat(), "endDate": end.isoformat(),
-                "dimensions": ["query"], "rowLimit": 25000,
+                "dimensions": ["query"], "type": "web", "rowLimit": 25000,
                 "startRow": start_row, "dataState": "all"}
         rows = sa_query(token, site, body).get("rows", [])
         for r in rows:
             q = (r.get("keys") or [""])[0].lower()
-            if any(t in q for t in BRANDED_TERMS):
-                clicks += r.get("clicks", 0)
-                impressions += r.get("impressions", 0)
+            for b in classify(q):
+                tot[b][0] += r.get("clicks", 0)
+                tot[b][1] += r.get("impressions", 0)
         if len(rows) < 25000:
             break
         start_row += 25000
-    return {"clicks": int(round(clicks)), "impressions": int(round(impressions))}
+    return {b: {"clicks": int(round(c)), "impressions": int(round(i))}
+            for b, (c, i) in tot.items()}
+
+
+def branded_week(token, site, start, end):
+    """The "brand" bucket for one date range (weekly series and WoW)."""
+    return bucket_totals(token, site, start, end)["brand"]
+
+
+def all_google(token, site, start, end):
+    body = {"startDate": start.isoformat(), "endDate": end.isoformat(),
+            "type": "web", "dataState": "all"}
+    rows = sa_query(token, site, body).get("rows", [])
+    r = rows[0] if rows else {}
+    return {"clicks": int(round(r.get("clicks", 0))),
+            "impressions": int(round(r.get("impressions", 0)))}
 
 
 def totals_week(token, site, start, end):
@@ -272,12 +314,29 @@ def settled_days(start, end, today):
     return (settled_through - start).days + 1
 
 
-def completed_weeks(today):
-    """The two most recently completed ISO weeks as (monday, sunday)."""
+def completed_weeks(today, n=2):
+    """The n most recently completed ISO weeks as (monday, sunday), oldest first."""
     this_monday = today - timedelta(days=today.weekday())
-    cur = this_monday - timedelta(days=7)
-    prior = this_monday - timedelta(days=14)
-    return [(prior, prior + timedelta(days=6)), (cur, cur + timedelta(days=6))]
+    out = []
+    for k in range(n, 0, -1):
+        mon = this_monday - timedelta(days=7 * k)
+        out.append((mon, mon + timedelta(days=6)))
+    return out
+
+
+def settled_months(today, n=2):
+    """The n most recent calendar months whose last day GSC has finalized."""
+    settled_through = today - timedelta(days=GSC_LAG_DAYS)
+    first = settled_through.replace(day=1)
+    last_full_end = settled_through if (settled_through + timedelta(days=1)).day == 1 \
+        else first - timedelta(days=1)
+    out = []
+    end = last_full_end
+    for _ in range(n):
+        start = end.replace(day=1)
+        out.append((start, end))
+        end = start - timedelta(days=1)
+    return list(reversed(out))
 
 
 def detect_indent(text):
@@ -308,7 +367,7 @@ def merge_entry(existing, fresh):
             existing[k] = None
     existing["label"] = fresh["label"]
     # a re-pulled week can go provisional -> settled; always take the fresher
-    for k in ("settled_days", "provisional"):
+    for k in ("settled_days", "provisional", "filter_version"):
         if k in fresh:
             existing[k] = fresh[k]
     return existing
@@ -366,12 +425,23 @@ def main():
     weeks_written = []
     fresh_entries = []
     weeks = completed_weeks(today)
-    for start, end in weeks:
+    # Weeks in the series written with older filters get re-pulled once, so
+    # the trend never mixes two definitions of a brand search.
+    try:
+        old = (load_json(WEEKLY_PATH)[0].get("brand_lift") or {}).get("series") or []
+    except (OSError, ValueError):
+        old = []
+    stale = {e["period"] for e in old
+             if e.get("filter_version") != FILTER_VERSION and e.get("branded") is not None}
+    pull = [w for w in completed_weeks(today, SERIES_CAP)
+            if w[0].isoformat() in stale and w not in weeks] + weeks
+    for start, end in pull:
         sd = settled_days(start, end, today)
         entry = {"period": start.isoformat(),
                  "label": "%s %d" % (start.strftime("%b"), start.day),
                  "branded": None, "youtube": None, "instagram": None,
-                 "settled_days": sd, "provisional": sd < 7}
+                 "settled_days": sd, "provisional": sd < 7,
+                 "filter_version": FILTER_VERSION}
         try:
             entry["branded"] = branded_week(token, prop["branded"], start, end)
         except urllib.error.HTTPError as e:
@@ -425,15 +495,6 @@ def main():
             comparable["channels"][ch] = {
                 "current": cur["clicks"], "previous": pre["clicks"]}
 
-    def wow(ch, full_cur, full_prev):
-        """(delta text, dir, basis) — aligned window while provisional."""
-        if comparable and ch in comparable["channels"]:
-            c = comparable["channels"][ch]
-            txt, dirn = delta_fields(c["current"], c["previous"])
-            return txt, dirn, comparable["window"]
-        txt, dirn = delta_fields(full_cur, full_prev)
-        return txt, dirn, "full week"
-
     # --- data/weekly-digest.json → brand_lift.series[] -------------------
     weekly, w_indent = load_json(WEEKLY_PATH)
     bl_w = weekly.setdefault("brand_lift", {})
@@ -460,7 +521,6 @@ def main():
     clk = lambda e, ch: (e.get(ch) or {}).get("clicks") if e.get(ch) else None
 
     note_w = LIVE_NOTE_WEEKLY
-    note_o = LIVE_NOTE_OVERVIEW
     if comparable:
         full_txt = clk(last, "branded")
         prov = PROVISIONAL_NOTE % (
@@ -468,32 +528,43 @@ def main():
             "%s branded clicks" % full_txt if full_txt is not None else "partial",
             "WoW", sd_latest)
         note_w += prov
-        note_o += prov
     bl_w["note"] = note_w
     save_json(WEEKLY_PATH, weekly, w_indent)
 
-    # --- data/overview.json → brand_lift.metrics[] ------------------------
-    overview, o_indent = load_json(OVERVIEW_PATH)
-    bl_o = overview.setdefault("brand_lift", {})
-    channel_of = {"branded_search": "branded", "youtube": "youtube",
-                  "instagram": "instagram"}
-    for m in bl_o.get("metrics", []):
-        ch = channel_of.get(m.get("key"))
-        if not ch:
+    # --- data/brand.json → months[] (Brand tab) --------------------------
+    months_written = []
+    brand, b_indent = load_json(BRAND_PATH)
+    by_month = {m["period"]: m for m in brand.get("months", [])}
+    for start, end in settled_months(today):
+        period = start.strftime("%Y-%m")
+        try:
+            fresh = bucket_totals(token, prop["branded"], start, end)
+            fresh["all_google"] = all_google(token, prop["branded"], start, end)
+        except urllib.error.HTTPError as e:
+            flags.append("monthly pull failed for %s (HTTP %d): %s"
+                         % (period, e.code, http_error_detail(e)))
             continue
-        cur_v, prev_v = clk(last, ch), clk(prev, ch)
-        m["value"] = cur_v
-        m["delta"], m["delta_dir"], basis = wow(ch, cur_v, prev_v)
-        m["delta_basis"] = basis
-        m["provisional"] = bool(last.get("provisional")) and cur_v is not None
-        m["unavailable"] = not prop[ch]
-        m["spark"] = [c for c in (clk(e, ch) for e in series) if c is not None][-SERIES_CAP:]
-    bl_o["status"] = "live"
-    bl_o["updated"] = today.isoformat()
-    bl_o["lag_days"] = GSC_LAG_DAYS
-    bl_o["unavailable"] = [k for k in ("youtube", "instagram") if not prop[k]]
-    bl_o["note"] = note_o
-    save_json(OVERVIEW_PATH, overview, o_indent)
+        have = by_month.get(period)
+        if have and have.get("source") == "sheet":
+            # Months copied from the tracker sheet stay as recorded. Compare
+            # once so a filter drift shows up in the run's flags.
+            was = have["brand"]["impressions"]
+            now = fresh["brand"]["impressions"]
+            if was and abs(now - was) / was > 0.05:
+                flags.append(
+                    "brand searches for %s: script %s vs tracker %s (%+d%%) — "
+                    "filters may differ from the tracker's; sheet value kept"
+                    % (period, now, was, round((now - was) / was * 100)))
+            continue
+        entry = {"period": period, "label": start.strftime("%b %Y")}
+        entry.update(fresh)
+        entry["source"] = "gsc_brand_lift.py %s" % today.isoformat()
+        by_month[period] = entry
+        months_written.append(period)
+    brand["months"] = sorted(by_month.values(), key=lambda m: m["period"])
+    if months_written:
+        brand["updated"] = today.isoformat()
+    save_json(BRAND_PATH, brand, b_indent)
 
     if len(series) < 2:
         flags.append("baseline building — WoW deltas start once a second "
@@ -504,6 +575,7 @@ def main():
             "on the aligned %d-day window, full-week totals revise next run."
             % (last.get("label", ""), sd_latest, sd_latest))
     summary_exit(0, "updated", weeks_upserted=weeks_written,
+                 months_upserted=months_written,
                  provisional_days_settled=sd_latest,
                  properties={k: bool(v) for k, v in prop.items()})
 

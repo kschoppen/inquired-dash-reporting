@@ -1,0 +1,437 @@
+{
+  "updated": "2026-12-03",
+  "status": "live",
+  "note": "Google Search numbers for searches that name inquirED or Inkwell. Months are compared with the same month a year earlier.",
+  "measured": [
+    {
+      "item": "Headline number",
+      "detail": "Brand searches: how many times a month Google showed inquired.com for a search that names us (impressions). Each month is compared with the same month a year earlier, never with the month before, because the school year moves the numbers."
+    },
+    {
+      "item": "Why impressions, not clicks",
+      "detail": "Clicks fall when Google answers on the results page or when a page ranks lower. Impressions follow how often people search. Clicks are kept as a second number."
+    },
+    {
+      "item": "Source",
+      "detail": "Google Search Console, property sc-domain:inquired.com, web search, summed by calendar month."
+    },
+    {
+      "item": "Data starts",
+      "detail": "September 2025, when the site moved from inquired.org to inquired.com. September 2025 has 29 days of data."
+    },
+    {
+      "item": "inquirED brand searches",
+      "detail": "Searches that match the brand pattern, minus careers and jobs searches."
+    },
+    {
+      "item": "Brand pattern",
+      "detail": "inquire\\s?ed|inquiry\\s?ed|inquir ed|inquired\\s?(\\.com|com\\b|ed\\b|curric|login|social|company|ela\\b|english|pre-?k|early|inkwell|journeys|careers?|jobs?|reviews?|pricing|lesson|program|k-?5|sample|demo)|inkwell inquired|inquiry journeys|great first eight"
+    },
+    {
+      "item": "Careers and jobs",
+      "detail": "(inquire\\s?ed|inquiry\\s?ed|inquired).*(career|job)"
+    },
+    {
+      "item": "Inkwell searches",
+      "detail": "inkwell.*(inquir|curric|ela\\b|literacy|k.?2|elementary|demo|reading|phonics)|inquir\\w*.*inkwell"
+    },
+    {
+      "item": "Bare word \"inquired\"",
+      "detail": "^inquired$. Kept apart because most of these searches are for the English word."
+    },
+    {
+      "item": "Left out on purpose",
+      "detail": "Misspellings of the word (inquiered, inquried), \"inquired about\", \"what is inquired\", and one spam query that alone had 28,510 impressions. Plain \"inkwell\" is left out because other companies and products share the name."
+    },
+    {
+      "item": "Overlap",
+      "detail": "\"inkwell inquired\" counts in both inquirED and Inkwell searches."
+    },
+    {
+      "item": "Updates",
+      "detail": "scripts/gsc_brand_lift.py runs in the Monday Dash routine and adds each finished month with the same filters. Search Console keeps only 16 months, so this file is the long-term record. September 2025 to November 2026 came from the brand awareness tracker sheet, pulled 2026-12-03."
+    },
+    {
+      "item": "Other measures, not here",
+      "detail": "Google Trends inquirED company topic (from July 2022); HubSpot direct visits (usable January 2023 to April 2026); Semrush AI visibility (AEO tab)."
+    }
+  ],
+  "months": [
+    {
+      "period": "2025-09",
+      "label": "Sep 2025",
+      "brand": {
+        "impressions": 2166,
+        "clicks": 1258
+      },
+      "inkwell": {
+        "impressions": 0,
+        "clicks": 0
+      },
+      "careers": {
+        "impressions": 53,
+        "clicks": 28
+      },
+      "bare_word": {
+        "impressions": 13160,
+        "clicks": 1206
+      },
+      "all_google": {
+        "impressions": 76871,
+        "clicks": 3816
+      },
+      "source": "sheet",
+      "partial_days": 29
+    },
+    {
+      "period": "2025-10",
+      "label": "Oct 2025",
+      "brand": {
+        "impressions": 2082,
+        "clicks": 1484
+      },
+      "inkwell": {
+        "impressions": 0,
+        "clicks": 0
+      },
+      "careers": {
+        "impressions": 134,
+        "clicks": 105
+      },
+      "bare_word": {
+        "impressions": 13696,
+        "clicks": 1429
+      },
+      "all_google": {
+        "impressions": 152421,
+        "clicks": 5464
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2025-11",
+      "label": "Nov 2025",
+      "brand": {
+        "impressions": 1484,
+        "clicks": 1074
+      },
+      "inkwell": {
+        "impressions": 0,
+        "clicks": 0
+      },
+      "careers": {
+        "impressions": 89,
+        "clicks": 64
+      },
+      "bare_word": {
+        "impressions": 12255,
+        "clicks": 928
+      },
+      "all_google": {
+        "impressions": 153357,
+        "clicks": 3954
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2025-12",
+      "label": "Dec 2025",
+      "brand": {
+        "impressions": 874,
+        "clicks": 529
+      },
+      "inkwell": {
+        "impressions": 0,
+        "clicks": 0
+      },
+      "careers": {
+        "impressions": 60,
+        "clicks": 35
+      },
+      "bare_word": {
+        "impressions": 10726,
+        "clicks": 563
+      },
+      "all_google": {
+        "impressions": 132612,
+        "clicks": 2427
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-01",
+      "label": "Jan 2026",
+      "brand": {
+        "impressions": 1949,
+        "clicks": 936
+      },
+      "inkwell": {
+        "impressions": 3,
+        "clicks": 3
+      },
+      "careers": {
+        "impressions": 135,
+        "clicks": 100
+      },
+      "bare_word": {
+        "impressions": 12056,
+        "clicks": 1032
+      },
+      "all_google": {
+        "impressions": 183532,
+        "clicks": 3945
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-02",
+      "label": "Feb 2026",
+      "brand": {
+        "impressions": 1556,
+        "clicks": 825
+      },
+      "inkwell": {
+        "impressions": 9,
+        "clicks": 6
+      },
+      "careers": {
+        "impressions": 246,
+        "clicks": 194
+      },
+      "bare_word": {
+        "impressions": 11617,
+        "clicks": 1237
+      },
+      "all_google": {
+        "impressions": 249350,
+        "clicks": 4260
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-03",
+      "label": "Mar 2026",
+      "brand": {
+        "impressions": 1503,
+        "clicks": 766
+      },
+      "inkwell": {
+        "impressions": 4,
+        "clicks": 4
+      },
+      "careers": {
+        "impressions": 353,
+        "clicks": 299
+      },
+      "bare_word": {
+        "impressions": 12469,
+        "clicks": 1360
+      },
+      "all_google": {
+        "impressions": 162704,
+        "clicks": 4367
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-04",
+      "label": "Apr 2026",
+      "brand": {
+        "impressions": 1724,
+        "clicks": 933
+      },
+      "inkwell": {
+        "impressions": 25,
+        "clicks": 10
+      },
+      "careers": {
+        "impressions": 351,
+        "clicks": 281
+      },
+      "bare_word": {
+        "impressions": 12182,
+        "clicks": 1395
+      },
+      "all_google": {
+        "impressions": 166700,
+        "clicks": 4470
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-05",
+      "label": "May 2026",
+      "brand": {
+        "impressions": 1810,
+        "clicks": 752
+      },
+      "inkwell": {
+        "impressions": 30,
+        "clicks": 11
+      },
+      "careers": {
+        "impressions": 436,
+        "clicks": 368
+      },
+      "bare_word": {
+        "impressions": 12205,
+        "clicks": 1552
+      },
+      "all_google": {
+        "impressions": 200412,
+        "clicks": 4505
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-06",
+      "label": "Jun 2026",
+      "brand": {
+        "impressions": 1362,
+        "clicks": 261
+      },
+      "inkwell": {
+        "impressions": 61,
+        "clicks": 9
+      },
+      "careers": {
+        "impressions": 278,
+        "clicks": 148
+      },
+      "bare_word": {
+        "impressions": 9945,
+        "clicks": 380
+      },
+      "all_google": {
+        "impressions": 153361,
+        "clicks": 2160
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-07",
+      "label": "Jul 2026",
+      "brand": {
+        "impressions": 1512,
+        "clicks": 171
+      },
+      "inkwell": {
+        "impressions": 153,
+        "clicks": 13
+      },
+      "careers": {
+        "impressions": 175,
+        "clicks": 155
+      },
+      "bare_word": {
+        "impressions": 9497,
+        "clicks": 250
+      },
+      "all_google": {
+        "impressions": 125350,
+        "clicks": 1876
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-08",
+      "label": "Aug 2026",
+      "brand": {
+        "impressions": 2222,
+        "clicks": 523
+      },
+      "inkwell": {
+        "impressions": 190,
+        "clicks": 32
+      },
+      "careers": {
+        "impressions": 356,
+        "clicks": 226
+      },
+      "bare_word": {
+        "impressions": 10808,
+        "clicks": 474
+      },
+      "all_google": {
+        "impressions": 193771,
+        "clicks": 3427
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-09",
+      "label": "Sep 2026",
+      "brand": {
+        "impressions": 3037,
+        "clicks": 1207
+      },
+      "inkwell": {
+        "impressions": 204,
+        "clicks": 45
+      },
+      "careers": {
+        "impressions": 540,
+        "clicks": 413
+      },
+      "bare_word": {
+        "impressions": 20056,
+        "clicks": 1114
+      },
+      "all_google": {
+        "impressions": 219696,
+        "clicks": 5275
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-10",
+      "label": "Oct 2026",
+      "brand": {
+        "impressions": 3817,
+        "clicks": 1149
+      },
+      "inkwell": {
+        "impressions": 272,
+        "clicks": 62
+      },
+      "careers": {
+        "impressions": 681,
+        "clicks": 545
+      },
+      "bare_word": {
+        "impressions": 20953,
+        "clicks": 1033
+      },
+      "all_google": {
+        "impressions": 215413,
+        "clicks": 5583
+      },
+      "source": "sheet"
+    },
+    {
+      "period": "2026-11",
+      "label": "Nov 2026",
+      "brand": {
+        "impressions": 2782,
+        "clicks": 720
+      },
+      "inkwell": {
+        "impressions": 193,
+        "clicks": 19
+      },
+      "careers": {
+        "impressions": 318,
+        "clicks": 272
+      },
+      "bare_word": {
+        "impressions": 11515,
+        "clicks": 455
+      },
+      "all_google": {
+        "impressions": 156500,
+        "clicks": 3168
+      },
+      "source": "sheet"
+    }
+  ]
+}

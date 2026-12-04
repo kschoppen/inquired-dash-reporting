@@ -38,7 +38,7 @@
    "choices": [
     {
      "rule": "Key ownership",
-     "value": "Monthly digest owns `summary`; weekly routine owns `weekly_signal`, `kpis`, `brand_lift` and `pipeline_goal`",
+     "value": "Monthly digest owns `summary`; weekly routine owns `weekly_signal`, `kpis` and `pipeline_goal`",
      "why": "Two routines share one file, so each updates only its own keys and preserves the rest"
     },
     {
@@ -81,7 +81,6 @@
     "The two summary cards come from different cadences: the monthly card covers the last full calendar month, the weekly cards cover the last full ISO week, so their numbers will not match.",
     "The monthly card's \"Generated\" date and \"Data month of\" label come from `monthly_summary_updated` in overview.json, which only the monthly digest run stamps. The weekly routine stamps `updated` and its own `weekly_signal` and `brand_lift` blocks, never this field.",
     "The KPI strip takes whichever shape was written last: the weekly routine writes three flat tiles (HIH Pool, MQL to SQL, Closed Won MTD) and the monthly skill's spec writes four tiles with sparklines (HIH Velocity, MQL to SQL, Active Campaigns, MQA Accounts). Flat tiles show no delta or sparkline.",
-    "`brand_lift` (Google Search Console) is written to this file each week but the Overview does not render it; branded search appears on the Weekly and Monthly tabs.",
     "Pipeline and closed-won figures are directional; RevOps owns the official numbers, and the SY25-26 reference year does not match the ~$7.1M figure from goal setting (unresolved)."
    ]
   },
@@ -117,11 +116,6 @@
      "source": "MKT1 AEO audit",
      "what": "Site AEO audit pillars, checks and P0 to P2 fixes",
      "how": "Loaded from `data/aeo-audit.json`, written by the monthly-aeo-audit local task from a clean-context `mkt1_aeo_audit` run on inquired.com"
-    },
-    {
-     "source": "Google Search Console",
-     "what": "Brand lift block (branded search clicks by month)",
-     "how": "Search Analytics API, branded queries on inquired.com; the monthly block stays in its collecting state until the monthly GSC pull is wired"
     }
    ],
    "choices": [
@@ -187,7 +181,6 @@
     "GA4 channel grouping is GA4's own session attribution and is independent of HubSpot lead-source UTMs; AI tools land under Referral in the default grouping.",
     "The Semrush History API is not on the current plan, so top organic pages are a snapshot at run time, and keyword MoM columns show a baseline until month-over-month history is wired in.",
     "AI Visibility and Keyword Gap depend on monthly Semrush emails reaching Google Drive; when a PDF is missing the section shows data pending.",
-    "Brand lift on this tab stays in the collecting state; the monthly GSC pull is not wired, and YouTube and Instagram are not available through the Search Console API.",
     "HubSpot AEO tracked-prompt data is not shown while the HubSpot AEO permission is pending.",
     "HubSpot marketing email, Google Ads and LinkedIn Ads data feed the Slack post and run log when available, but this tab does not render them."
    ]
@@ -218,7 +211,7 @@
     {
      "source": "Google Search Console",
      "what": "Branded search clicks and impressions by week",
-     "how": "`scripts/gsc_brand_lift.py` calls the Search Analytics API on inquired.com, counting queries that contain inquired, inquiry journeys, inkwell, great first eight or gf8"
+     "how": "`scripts/gsc_brand_lift.py` calls the Search Analytics API on inquired.com with the Brand tab's filters: searches that name inquirED, Inquiry Journeys or Great First Eight, leaving out careers and jobs searches and the bare word \"inquired\""
     },
     {
      "source": "Weekly run log",
@@ -560,6 +553,31 @@
      "what": "One 90-day snapshot a week of every live page's views, form submits, sessions, engaged sessions and search clicks",
      "how": "Written by marketing-ops' Page metrics Action (Mondays 11:47 UTC) from GA4 (property 326695663) and Search Console; copied in by `scripts/content_from_ops.py`"
     }
+   ]
+  },
+  "brand": {
+   "built_by": {
+    "skill": "weekly-marketing-digest",
+    "routine": "Dash weekly funnel routine, Mondays 6am ET (PHASE 2.5)",
+    "instructions": "DASH_ROUTINE.md"
+   },
+   "intro": "Shows brand awareness as search demand: how many times a month Google showed inquired.com for a search that names inquirED or Inkwell. Each month is compared with the same month a year earlier, because the school year moves the numbers. This file is the long-term record, since Search Console keeps only 16 months.",
+   "sources": [
+    {
+     "source": "Google Search Console",
+     "what": "Brand, Inkwell, careers and jobs, and bare-word \"inquired\" searches and clicks by calendar month, plus all-Google totals",
+     "how": "`scripts/gsc_brand_lift.py` (Search Analytics API, sc-domain:inquired.com, web search) adds each month once Google has finalized it, using the filters in \"How it's measured\" on the tab"
+    },
+    {
+     "source": "Brand awareness tracker sheet (retired)",
+     "what": "September 2025 to November 2026",
+     "how": "Pulled by hand from Search Console on 2026-12-03 with the same filters and copied into data/brand.json; the script never overwrites these months and flags any month where its own count differs by more than 5%"
+    }
+   ],
+   "limits": [
+    "Data starts September 2025, when the site moved to inquired.com; September 2025 has 29 days.",
+    "Year-over-year comparisons start September 2026.",
+    "Plain \"inkwell\" is left out because other companies and products share the name, so Inkwell searches undercount anyone who searches the bare word."
    ]
   },
   "competitive": {

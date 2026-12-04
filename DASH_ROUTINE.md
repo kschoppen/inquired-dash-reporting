@@ -188,7 +188,7 @@ State Signal (MQA) and Content Performance run in `SIGNALS_ROUTINE.md` (Monday 8
 
 ## PHASE 2.5: Brand lift metrics (GSC)
 
-Wired via **`scripts/gsc_brand_lift.py`** (stdlib-only, no pip installs). It pulls the GSC Search Analytics API and updates BOTH weekly-owned blocks in place: `brand_lift.metrics` in `data/overview.json` (Overview tiles: value = latest-week clicks, WoW delta with standard emoji thresholds, spark capped at 13) and `brand_lift.series[]` in `data/weekly-digest.json` (Weekly tab trend, upserted by `period` = week Monday, capped at 13 weeks). These measure how our brand and channels surface in **Google Search**, NOT social engagement. The Monthly tab's block in `data/monthly-digest.json` belongs to the monthly digest — never touch it here (the script doesn't).
+Wired via **`scripts/gsc_brand_lift.py`** (stdlib-only, no pip installs). It pulls the GSC Search Analytics API and writes two files in place: `brand_lift.series[]` in `data/weekly-digest.json` (Weekly tab trend, upserted by `period` = week Monday, capped at 13 weeks) and `months[]` in `data/brand.json` (the **Brand** tab: the two most recent finished months, never trimmed, because Search Console keeps only 16 months and this file is the long-term record). It no longer writes `data/overview.json` or `data/monthly-digest.json` (brand blocks moved to the Brand tab, 2026-12-04). The query filters are the Brand tab's "How it's measured" (`data/brand.json` → `measured`). Months with `source: "sheet"` came from the retired tracker sheet and are never overwritten; if the script's own count for one differs by more than 5%, it flags it. These measure how our brand surfaces in **Google Search**, NOT social engagement.
 
 **Credentials (env vars, never echo):** `GSC_CLIENT_ID` / `GSC_CLIENT_SECRET` (the GA4 OAuth client) + `GSC_REFRESH_TOKEN` (refresh token minted with the `https://www.googleapis.com/auth/webmasters.readonly` scope).
 
@@ -196,7 +196,7 @@ Wired via **`scripts/gsc_brand_lift.py`** (stdlib-only, no pip installs). It pul
 
 ```bash
 cd inquired-dash-reporting
-python3 scripts/gsc_brand_lift.py   # edits the two data files in place; prints a JSON summary
+python3 scripts/gsc_brand_lift.py   # edits weekly-digest.json and brand.json in place; prints a JSON summary
 ```
 
 **Exit codes → STEP 6 checklist line:**
@@ -210,7 +210,7 @@ The script upserts the TWO most recently completed ISO weeks each run — re-pul
 
 **YouTube / Instagram are not fillable via the API.** They are Search Console **platform properties** (the property type Google launched July 2026 for Instagram / TikTok / X / YouTube). They show in the Search Console UI — and inquirED has both connected — but `sites.list` returns only `sc-domain:inquired.com` and `https://www.inquired.org/`, so the Search Analytics API cannot query them. This is not a credential or API-enablement gap and more OAuth scopes will not fix it. The script auto-detects their absence, lists them in `unavailable`, leaves the channels null (never a fabricated zero), and both surfaces render "Not in API" with an explanation. Revisit if Google exposes platform properties through the API. First meaningful WoW is the Aug 17, 2026 run.
 
-No extra git step: the two files are already in PHASE 3's `git add`.
+No extra git step: both files are in PHASE 3's `git add`.
 
 ---
 
@@ -336,7 +336,7 @@ Fetch current `data/overview.json` from GitHub. Update ONLY these keys — prese
 
 **Never write `summary` in overview.json.** It is the Overview's "AI Monthly Digest Summary" card and belongs to the monthly digest. The 2026-09-21 run overwrote it with a weekly narrative. The weekly talk-track goes in `weekly_signal` only.
 
-**Never touch top-level `updated` or `monthly_summary_updated` in overview.json.** They drive the monthly card's "Generated · Data month of" stamp and belong to the monthly digest. The 2026-10-05 run bumped `updated` and made the card read October over August's text. Only `weekly_signal.current.updated` and `brand_lift.updated` carry the weekly date.
+**Never touch top-level `updated` or `monthly_summary_updated` in overview.json.** They drive the monthly card's "Generated · Data month of" stamp and belong to the monthly digest. The 2026-10-05 run bumped `updated` and made the card read October over August's text. Only `weekly_signal.current.updated` carries the weekly date.
 
 ```json
 "weekly_signal": {
@@ -372,7 +372,7 @@ Fetch current `data/overview.json` from GitHub. Update ONLY these keys — prese
 
 ```bash
 cd inquired-dash-reporting
-git add data/weekly-digest.json data/overview.json data/run-logs/weekly-marketing-digest-run-log.json
+git add data/weekly-digest.json data/overview.json data/brand.json data/run-logs/weekly-marketing-digest-run-log.json
 git commit -m "Weekly dash update — $(date +%Y-%m-%d)"
 git push origin main
 git fetch origin && git log --oneline -2 origin/main
@@ -465,7 +465,7 @@ CH=$(curl -sS -X POST https://slack.com/api/conversations.open \
 *Updated this run:*
 • [✓/✗] Weekly overview + funnel data → data/overview.json + data/weekly-digest.json [N records]
 • [✓/✗] Run log updated → data/run-logs/weekly-marketing-digest-run-log.json [run N]
-• [✓/—/✗] Brand lift (GSC) → data/overview.json + data/weekly-digest.json [N weeks upserted / deferred: creds not set / error]
+• [✓/—/✗] Brand lift (GSC) → data/weekly-digest.json + data/brand.json [N weeks, N months upserted / deferred: creds not set / error]
 • [✓/✗] Reporting dash deployed → inquired-marketing-dash.netlify.app [SHA]
 • [✓/✗] #marketing-reporting posted → Weekly Marketing Data [ts]
 ```

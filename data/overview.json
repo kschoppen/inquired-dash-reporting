@@ -30,68 +30,6 @@
     "mql_to_sql_pct": 10.7,
     "closed_won_mtd": "$4,103"
   },
-  "brand_lift": {
-    "updated": "2026-11-30",
-    "status": "live",
-    "note": "These are Google Search numbers, not social engagement — how often our brand and channels surface when people search. YouTube and Instagram are Search Console platform properties, visible in the Search Console UI but not exposed by the Search Analytics API, so those tiles stay blank rather than showing a fabricated zero. LinkedIn has no GSC connector — it's owned by Microsoft and isn't integrated with Google. ⏳ The week of Nov 23 is still provisional: Google has finalized only 5 of its 7 days, so its full-week total (76 branded clicks) is understated and will revise upward on the next run. The WoW figure shown compares the same 5 settled days in each week, which is the like-for-like read; the full-week comparison would be misleading until the week settles.",
-    "metrics": [
-      {
-        "key": "branded_search",
-        "label": "Branded Search Clicks",
-        "sub": "Organic clicks on branded queries · inquired.com property",
-        "value": 76,
-        "delta": "-61% WoW 🚨",
-        "delta_dir": "down",
-        "spark": [
-          307,
-          510,
-          441,
-          402,
-          610,
-          491,
-          498,
-          323,
-          401,
-          305,
-          241,
-          163,
-          76
-        ],
-        "delta_basis": "first 5 days of each week",
-        "provisional": true,
-        "unavailable": false
-      },
-      {
-        "key": "youtube",
-        "label": "YouTube in Google Search",
-        "sub": "Clicks on our YouTube channel in Google Search",
-        "value": null,
-        "delta": null,
-        "delta_dir": "flat",
-        "spark": [],
-        "delta_basis": "full week",
-        "provisional": false,
-        "unavailable": true
-      },
-      {
-        "key": "instagram",
-        "label": "Instagram in Google Search",
-        "sub": "Clicks on our Instagram profile in Google Search",
-        "value": null,
-        "delta": null,
-        "delta_dir": "flat",
-        "spark": [],
-        "delta_basis": "full week",
-        "provisional": false,
-        "unavailable": true
-      }
-    ],
-    "lag_days": 3,
-    "unavailable": [
-      "youtube",
-      "instagram"
-    ]
-  },
   "weekly_signal": {
     "current": {
       "week_label": "Week of Nov 23",

@@ -3,10 +3,10 @@
 const TABS = [
   { id: "overview",    label: "Overview",           data: "data/overview.json",          render: renderOverview,
     meta: { desc: "Command center — funnel health, campaign signals, and weekly pulse across all products.", cadence: "Live", next: "Always current",
-      sources: ["HubSpot CRM (contacts + deals)", "Google Search Console (brand lift)"] } },
+      sources: ["HubSpot CRM (contacts + deals)"] } },
   { id: "monthly",    label: "Monthly Digest",      data: "data/monthly-digest.json",    render: renderMonthly,
     meta: { desc: "Full-funnel monthly report: new contacts, MQLs, SQLs, revenue, win rate by segment, and SEO.", cadence: "Monthly", next: "~Aug 1, 2026",
-      sources: ["HubSpot CRM", "HubSpot Marketing Email", "MKT1 AEO site audit (monthly)", "GA4", "Semrush (Position Tracking · AI Visibility · Keyword Gap)", "Google Ads", "LinkedIn Ads", "Google Search Console (brand lift)"] } },
+      sources: ["HubSpot CRM", "HubSpot Marketing Email", "MKT1 AEO site audit (monthly)", "GA4", "Semrush (Position Tracking · AI Visibility · Keyword Gap)", "Google Ads", "LinkedIn Ads"] } },
   { id: "weekly",     label: "Weekly Digest",       data: "data/weekly-digest.json",     render: renderWeekly,
     meta: { desc: "Weekly funnel snapshot: stage entries, MQL velocity, open pipeline, and active account list.", cadence: "Weekly · Mondays", next: "Jul 21, 2026",
       sources: ["HubSpot CRM (contacts + deals)", "Google Search Console (brand lift)"] } },
@@ -25,6 +25,9 @@ const TABS = [
   { id: "content",    label: "Content Performance", data: "data/content-performance.json", render: renderContentPerformance,
     meta: { desc: "How inquired.com content performs week to week, by product and content type: 90-day views, form submits, engagement and search clicks, with the pages that moved most. The same marketing-ops numbers as the GTM hub's Performance page, which has every page.", cadence: "Weekly · Mondays", next: "",
       sources: ["marketing-ops performance-history.json (GA4 views, form submits and engagement; Search Console clicks), written by its Page metrics Action"] } },
+  { id: "brand",      label: "Brand",              data: "data/brand.json",             render: renderBrand,
+    meta: { desc: "Brand awareness: how often people search Google for inquirED and Inkwell by name, each month against the same month a year earlier.", cadence: "Monthly", next: "First Monday of the month",
+      sources: ["Google Search Console (sc-domain:inquired.com, web search), pulled by scripts/gsc_brand_lift.py in the Monday Dash routine", "September 2025 to November 2026 from the brand awareness tracker sheet (retired), pulled 2026-12-03"] } },
   { id: "search",     label: "Search",             data: "data/search.json",            render: renderSearch,
     meta: { desc: "Google Ads and organic search together: the change plan, weekly results, audit findings, and where paid and organic overlap or leave gaps.", cadence: "Weekly · Mondays", next: "Monday",
       sources: ["Google Ads API (read-only reporting)", "google-ads-advisor audit (growth-marketing plugin)", "Google Search Console", "Semrush Position Tracking (via the monthly digest)", "Change plan (data/search-plan.json)", "Refreshed by the Monday search routine (SEARCH_ROUTINE.md)"] } },
@@ -540,8 +543,6 @@ function renderMonthly(d) {
         </div>
         <div id="aeo-audit-box" class="rd-sub"><p class="data-empty">Loading site AEO audit…</p></div>`,
         { open: true, tag: "AEO", cls: "ch-aeo", src: "HubSpot AEO" })}
-      ${d.brand_lift ? rdDz("Brand lift", d.brand_lift.status === "collecting" || !(d.brand_lift.series || []).length ? `<span class="cap">Collecting · baseline month</span>` : `<b>${fmtN(((d.brand_lift.series.slice(-1)[0] || {}).branded || {}).clicks)}</b> branded clicks`,
-        rdBrandBlock(d.brand_lift, "MoM", "mBrandLift"), { open: d.brand_lift.status !== "collecting" && (d.brand_lift.series || []).length > 0, tag: "Brand", cls: "ch-brand", src: "Google Search Console" }) : ""}
     </div>
 
     <div id="sec-detail">${rdTier(4, "Reference", "")}</div>
@@ -589,7 +590,6 @@ function renderMonthly(d) {
       { label: "Last year", data: wt.prior, borderColor: "#999", borderDash: [5, 4], borderWidth: 1.5, tension: 0.3, pointRadius: 0 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10 } } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid, ticks: { maxTicksLimit: 5 } } } } });
 
-  rdBrandChart(d.brand_lift, "mBrandLift");
 
   mkChart("cRev", { type: "bar", data: { labels: short, datasets: [
     { label: "District", data: m.map((x) => rv(x, "district_won")), backgroundColor: IJ, stack: "r" },
@@ -1314,6 +1314,57 @@ function srFunnel(c) {
   return `<svg class="sr-funnel-svg" viewBox="0 0 560 ${n * (H + gap) + 20}" role="img" aria-label="Funnel: ${steps.map(([l, v]) => `${l} ${v}`).join(", ")}">${layers}</svg>`;
 }
 const SR_TIER = { green: "Low risk", yellow: "One per campaign, then 14 days", red: "One at a time in the account", held: "Held", done: "Done" };
+// ---- Brand tab ---- Google searches that name inquirED or Inkwell, by month (data/brand.json, scripts/gsc_brand_lift.py).
+// Months are compared with the same month a year earlier, never the month before: the school year moves the numbers.
+function renderBrand(d) {
+  charts.forEach((c) => c.destroy()); charts.length = 0;
+  const view = document.getElementById("view"), m = d.months || [];
+  if (!m.length) { view.innerHTML = `<div class="panel"><h3>Brand: awaiting first run</h3></div>`; return; }
+  const by = Object.fromEntries(m.map((x) => [x.period, x]));
+  const lyOf = (x) => x ? by[`${+x.period.slice(0, 4) - 1}${x.period.slice(4)}`] || null : null;
+  const v = (x, k, f = "impressions") => x && x[k] ? x[k][f] : null;
+  const last = m[m.length - 1], ly = lyOf(last);
+  const yoy = (x, k, f, lbl = "YoY") => { const l = lyOf(x); return l && v(l, k, f) ? rdPct(v(x, k, f), v(l, k, f), lbl) : `<span class="d flat">No year-earlier month</span>`; };
+
+  // school years run Aug–Jul; the chart lays this one over last
+  const syOf = (p) => +p.slice(5) >= 8 ? +p.slice(0, 4) : +p.slice(0, 4) - 1;
+  const cur = syOf(last.period), MM = ["08", "09", "10", "11", "12", "01", "02", "03", "04", "05", "06", "07"];
+  const syData = (y) => MM.map((mm) => v(by[`${+mm >= 8 ? y : y + 1}-${mm}`], "brand"));
+  const syName = (y) => `${y}–${String(y + 1).slice(2)}`;
+  const monthName = (x) => new Date(x.period + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+
+  const pB = ly && v(ly, "brand") ? Math.round((v(last, "brand") - v(ly, "brand")) / v(ly, "brand") * 100) : null;
+  const read = `Google showed inquired.com ${fmtN(v(last, "brand"))} times in ${monthName(last)} for searches that name us${pB != null ? `, ${pB >= 0 ? "up" : "down"} ${Math.abs(pB)}% from ${monthName(ly)}` : ""}. Inkwell searches: ${fmtN(v(last, "inkwell"))}${ly && v(ly, "inkwell") ? `, against ${fmtN(v(ly, "inkwell"))} a year earlier` : ` (Inkwell had almost no searches a year earlier)`}.`;
+
+  const rows = m.slice().reverse().map((x) => `<tr><td>${x.label}${x.partial_days ? ` <span class="muted">${x.partial_days} days</span>` : ""}</td><td class="num">${fmtN(v(x, "brand"))}</td><td class="num">${lyOf(x) ? yoy(x, "brand", "impressions", "") : `<span class="muted">—</span>`}</td><td class="num">${fmtN(v(x, "brand", "clicks"))}</td><td class="num">${fmtN(v(x, "inkwell"))}</td><td class="num">${fmtN(v(x, "inkwell", "clicks"))}</td></tr>`).join("");
+  const RX = ["Brand pattern", "Careers and jobs", "Inkwell searches"];
+  const how = (d.measured || []).length ? `<table class="cp-tbl"><tbody>${d.measured.map((r) => `<tr><td><b>${escapeHtml(r.item)}</b></td><td>${RX.includes(r.item) ? `<code style="word-break:break-all">${escapeHtml(r.detail)}</code>` : escapeHtml(r.detail)}</td></tr>`).join("")}</tbody></table>` : "";
+
+  view.innerHTML = `<div class="rd">
+    ${rdTier(1, "Brand searches", `${monthName(last)}, compared with the same month a year earlier`)}
+    <p class="cap" style="margin:0 0 12px">${read}</p>
+    <div class="rd-grid g3">
+      ${rdKpi({ label: "inquirED brand searches", value: fmtN(v(last, "brand")), delta: yoy(last, "brand", "impressions"), cmp: ly ? `vs ${fmtN(v(ly, "brand"))}` : "", cap: "Times Google showed inquired.com for a search that names us" })}
+      ${rdKpi({ label: "Brand search clicks", value: fmtN(v(last, "brand", "clicks")), delta: yoy(last, "brand", "clicks"), cmp: ly ? `vs ${fmtN(v(ly, "brand", "clicks"))}` : "", cap: "Clicks fall when Google answers on the results page, so searches lead" })}
+      ${rdKpi({ label: "Inkwell searches", value: fmtN(v(last, "inkwell")), delta: yoy(last, "inkwell", "impressions"), cmp: ly && v(ly, "inkwell") ? `vs ${fmtN(v(ly, "inkwell"))}` : "", cap: `${fmtN(v(last, "inkwell", "clicks"))} clicks · plain “inkwell” is left out` })}
+    </div>
+    <div class="rd-grid g2" style="margin-top:12px">
+      <div class="rd-card"><div class="eyebrow">Brand searches by month, school year ${syName(cur)} against ${syName(cur - 1)}</div><div class="chartbox"><canvas id="brSy"></canvas></div></div>
+      <div class="rd-card"><div class="eyebrow">Inkwell searches by month</div><div class="chartbox"><canvas id="brInk"></canvas></div></div>
+    </div>
+    ${rdTier(2, "Every month", "The long-term record: Search Console keeps only 16 months")}
+    <div class="rd-card"><table class="cp-tbl"><thead><tr><th>Month</th><th class="num">Brand searches</th><th class="num">Change from a year earlier</th><th class="num">Brand clicks</th><th class="num">Inkwell searches</th><th class="num">Inkwell clicks</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${rdAbout("How it's measured", how)}
+  </div>`;
+
+  mkChart("brSy", { type: "line", data: { labels: MM.map((mm) => new Date(`2000-${mm}-15T12:00:00Z`).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })), datasets: [
+      { label: syName(cur), data: syData(cur), borderColor: IJ, backgroundColor: "rgba(20,71,69,0.08)", fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 3, pointBackgroundColor: IJ, spanGaps: false },
+      { label: syName(cur - 1), data: syData(cur - 1), borderColor: GREY, borderDash: [5, 4], borderWidth: 2, pointRadius: 2, pointBackgroundColor: GREY, tension: 0.3, rdNoLabel: true }] },
+    options: { maintainAspectRatio: false, layout: { padding: { top: 16 } }, plugins: { legend: { display: true, position: "bottom", labels: { boxWidth: 14 } }, rdLabels: { on: true, fmt: (n) => n >= 1000 ? (n / 1000).toFixed(1) + "K" : n } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { maxTicksLimit: 5 } } } } });
+  mkChart("brInk", { type: "bar", data: { labels: m.map((x) => x.label.replace(" 20", " ’")), datasets: [{ data: m.map((x) => v(x, "inkwell")), backgroundColor: "#63245F", borderRadius: 3 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { maxTicksLimit: 5 } } } } });
+}
+
 function renderSearch(d) {
   charts.forEach((c) => c.destroy()); charts.length = 0;
   const view = document.getElementById("view");
