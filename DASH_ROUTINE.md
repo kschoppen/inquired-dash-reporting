@@ -48,7 +48,7 @@ Spell out "High Intent Handraisers [HIH]" on first mention in any Slack post; us
 
 **HIH is list-based, with exclusions (added 2026-09-28).** Don't use the `total` for HIH. Page the full current-window HIH list (`limit: 200`; properties `hs_email_domain`, `company`, `segment__company_`, `product_interest`, `hs_analytics_source`) and drop:
 - **internal:** `hs_email_domain` = `inquired.com`
-- **competitor:** domain equals or ends in `.`+ any of `amplify.com`, `greatminds.org`, `imaginelearning.com`, `mheducation.com`, `hmhco.com`, `teachtci.com`, `teachingstrategies.com`, `savvas.com`, `benchmarkeducation.com`, `highscope.org`, `cengage.com`
+- **competitor:** domain equals or ends in `.`+ any of `amplify.com`, `greatminds.org`, `imaginelearning.com`, `mheducation.com`, `hmhco.com`, `teachtci.com`, `teachingstrategies.com`, `savvas.com`, `benchmarkeducation.com`, `highscope.org`, `cengage.com`, `sadlier.com`
 - **higher_ed:** never when `segment__company_` is a K-12 size (Single Site / Small / Medium / Large / Enterprise District). Otherwise: `company` matches `/\b(universit|college)/i`, OR domain ends in `.edu` and `company` doesn't match `/school|district|education|academy|public/i`. K-12 bodies use `.edu` too (Chicago Public Schools is `cps.edu`, the Bureau of Indian Education is `bie.edu`), so both guards are required.
 - **junk:** `firstname` is `Subscriber` and `lastname` is `User`, the placeholder name spam form fills arrive with (3 bot fills on the homepage Contact Sales form on 2026-12-02, all gmail, same city). Pull `firstname` and `lastname` with the list.
 

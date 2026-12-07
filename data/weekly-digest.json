@@ -13951,14 +13951,14 @@
       "period": "2026-11-30",
       "label": "Nov 30",
       "funnel": {
-        "hih": 38,
+        "hih": 37,
         "mql": 114,
         "sql": 6,
         "opp": 5,
         "hih_excluded": {
           "internal": 0,
           "higher_ed": 1,
-          "competitor": 0,
+          "competitor": 1,
           "junk": 3
         }
       },
@@ -13970,7 +13970,7 @@
           "opp": 0
         },
         "inkwell": {
-          "hih": 25,
+          "hih": 24,
           "mql": 57,
           "sql": 3,
           "opp": 3
@@ -14198,7 +14198,7 @@
         }
       ],
       "read": {
-        "up": "<b>38 HIH</b> and <b>114 MQL</b> this week, both far above their 8-week averages (21 and 79), driven by the Inkwell Integrated Instructional Block download (20 HIH) and sales and contact forms. Lit Talk sign-ups were high (195) but are low intent and added just 1 HIH.",
+        "up": "<b>37 HIH</b> and <b>114 MQL</b> this week, both far above their 8-week averages (21 and 79), driven by the Inkwell Integrated Instructional Block download (19 HIH) and sales and contact forms. Lit Talk sign-ups were high (195) but are low intent and added just 1 HIH.",
         "down": "SQL and Opp stayed thin at <b>6</b> and <b>5</b>, 59-64% below their 8-week averages -- lower funnel hasn't caught up to the top-of-funnel rebound yet.",
         "watch": "Closed-won MTD is just <b>1 deal / $0</b> seven days into December; watch whether New Business momentum (6 new Sales Qualified deals, 1 Closed Won) converts to real dollars this month."
       },
@@ -14227,12 +14227,6 @@
             "Medium",
             "Organic",
             "GF8"
-          ],
-          [
-            267258139014,
-            "",
-            "Campaign",
-            "Inkwell"
           ],
           [
             267234462359,
