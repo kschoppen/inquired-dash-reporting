@@ -6665,5 +6665,452 @@
       "PHASE 5 FAILED again: chat.postMessage to #marketing-reporting (C0AMQ22F9UY) returned channel_not_found, identical to the Nov 23 run. DASH_BOT_TOKEN verified valid via auth.test (bot 'dash'). The channel is not among the 418 public channels the bot can see; bot lacks groups:read to check private channels. slack_message_ts left blank for the channel post. Kelsey DMed via Eddie bot with narrative + checklist, flagging this needs a fix (recreate channel, rename reference, or re-invite/reprivilege the Dash bot) before next Monday.",
       "Follow-up Dec 1: Kelsey invited the Dash bot to #marketing-reporting (it was private, confirmed via slack_search_channels -- not deleted or renamed). Posted the previously-failed Nov 30 weekly report successfully (ts above). No HubSpot data was re-pulled; this is the same Nov 23-29 week content from the original run."
     ]
+  },
+  {
+    "run_date": "2026-12-07",
+    "period_label": "2026-W49",
+    "window_current": [
+      "2026-11-30",
+      "2026-12-06"
+    ],
+    "window_prior": [
+      "2026-11-23",
+      "2026-11-29"
+    ],
+    "slack_message_ts": "",
+    "totals": {
+      "hih_current": 41,
+      "hih_prior": 6,
+      "hih_wow_pct": 583.3,
+      "mql_current": 114,
+      "mql_prior": 28,
+      "mql_wow_pct": 307.1,
+      "sql_current": 6,
+      "sql_prior": 6,
+      "sql_wow_pct": 0.0,
+      "opp_current": 5,
+      "opp_prior": 6,
+      "opp_wow_pct": -16.7
+    },
+    "by_product": {
+      "ij": {
+        "hih": [
+          5,
+          0
+        ],
+        "mql": [
+          13,
+          2
+        ],
+        "sql": [
+          0,
+          2
+        ],
+        "opp": [
+          0,
+          2
+        ]
+      },
+      "inkwell": {
+        "hih": [
+          25,
+          3
+        ],
+        "mql": [
+          57,
+          17
+        ],
+        "sql": [
+          3,
+          1
+        ],
+        "opp": [
+          3,
+          1
+        ]
+      },
+      "wh": {
+        "hih": [
+          2,
+          0
+        ],
+        "mql": [
+          5,
+          1
+        ],
+        "sql": [
+          2,
+          0
+        ],
+        "opp": [
+          2,
+          0
+        ]
+      },
+      "gf8": {
+        "hih": [
+          4,
+          2
+        ],
+        "mql": [
+          4,
+          3
+        ],
+        "sql": [
+          1,
+          0
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      }
+    },
+    "by_segment": {
+      "single_small": {
+        "hih": [
+          12,
+          0
+        ],
+        "mql": [
+          25,
+          7
+        ],
+        "sql": [
+          3,
+          4
+        ],
+        "opp": [
+          3,
+          4
+        ]
+      },
+      "medium": {
+        "hih": [
+          8,
+          0
+        ],
+        "mql": [
+          16,
+          0
+        ],
+        "sql": [
+          0,
+          0
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      },
+      "large": {
+        "hih": [
+          1,
+          0
+        ],
+        "mql": [
+          8,
+          0
+        ],
+        "sql": [
+          0,
+          0
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      },
+      "enterprise": {
+        "hih": [
+          4,
+          1
+        ],
+        "mql": [
+          8,
+          2
+        ],
+        "sql": [
+          2,
+          1
+        ],
+        "opp": [
+          2,
+          1
+        ]
+      }
+    },
+    "coverage_pct": {
+      "product": {
+        "hih": 87.8,
+        "mql": 69.3,
+        "sql": 100.0,
+        "opp": 100.0
+      },
+      "segment": {
+        "hih": 61.0,
+        "mql": 50.0,
+        "sql": 83.3,
+        "opp": 100.0
+      }
+    },
+    "disposition": {
+      "disqualified_current": 175,
+      "disqualified_prior": 643,
+      "entered_nurture_current": 80,
+      "entered_nurture_prior": 427,
+      "by_product_current": {
+        "ij": {
+          "disqualified": 8,
+          "entered_nurture": 6
+        },
+        "inkwell": {
+          "disqualified": 46,
+          "entered_nurture": 17
+        },
+        "wh": {
+          "disqualified": 4,
+          "entered_nurture": 3
+        },
+        "gf8": {
+          "disqualified": 9,
+          "entered_nurture": 4
+        }
+      }
+    },
+    "pipeline": {
+      "new_business_open_deals": 182,
+      "account_growth_open_deals": 14,
+      "renewal_open_deals": 289,
+      "district_open_deals": 6,
+      "school_open_deals": 3,
+      "by_product": {
+        "ij": {
+          "count": 417,
+          "amount": 8612472.68
+        },
+        "inkwell": {
+          "count": 27,
+          "amount": 1004120.0
+        },
+        "wh": {
+          "count": 80,
+          "amount": 776996.93
+        },
+        "gf8": {
+          "count": 34,
+          "amount": 1727396.0
+        },
+        "untagged": {
+          "count": 20,
+          "amount": 517026.48
+        }
+      },
+      "by_stage": {
+        "new_business": [
+          {
+            "stage": "Sales Qualified",
+            "count": 11,
+            "amount": 0.0
+          },
+          {
+            "stage": "Interest",
+            "count": 147,
+            "amount": 3995274.33
+          },
+          {
+            "stage": "Consideration",
+            "count": 19,
+            "amount": 1470737.0
+          },
+          {
+            "stage": "Conviction",
+            "count": 3,
+            "amount": 17120.0
+          },
+          {
+            "stage": "Desire",
+            "count": 1,
+            "amount": 0.0
+          },
+          {
+            "stage": "Validation/Approval",
+            "count": 1,
+            "amount": 0.0
+          }
+        ],
+        "account_growth": [
+          {
+            "stage": "Sales Qualified",
+            "count": 4,
+            "amount": 0.0
+          },
+          {
+            "stage": "Interest",
+            "count": 10,
+            "amount": 200100.0
+          }
+        ],
+        "renewal": [
+          {
+            "stage": "Engaged",
+            "count": 9,
+            "amount": 132357.17
+          },
+          {
+            "stage": "Nurture",
+            "count": 275,
+            "amount": 5748149.35
+          },
+          {
+            "stage": "Validation/Approval",
+            "count": 5,
+            "amount": 155582.44
+          }
+        ],
+        "district": [
+          {
+            "stage": "Sales Qualified",
+            "count": 2,
+            "amount": 0.0
+          },
+          {
+            "stage": "Interest",
+            "count": 1,
+            "amount": 10000.0
+          },
+          {
+            "stage": "Consideration",
+            "count": 2,
+            "amount": 6650.0
+          },
+          {
+            "stage": "Desire",
+            "count": 1,
+            "amount": 0.0
+          }
+        ],
+        "school": [
+          {
+            "stage": "Interest",
+            "count": 2,
+            "amount": 0.0
+          },
+          {
+            "stage": "Consideration",
+            "count": 1,
+            "amount": 1.0
+          }
+        ]
+      }
+    },
+    "top_pieces": [
+      {
+        "offer": "Lit Talk with Dr. Nell K. Duke (webinar)",
+        "fills": 195
+      },
+      {
+        "offer": "ELA-DL: Inkwell The Integrated Instructional Block",
+        "fills": 21
+      },
+      {
+        "offer": "IJ-DL: Scope & Sequence",
+        "fills": 19
+      },
+      {
+        "offer": "ELA-DL: Inkwell K2 Sample Lesson",
+        "fills": 11
+      },
+      {
+        "offer": "Tote bag_26",
+        "fills": 7
+      },
+      {
+        "offer": "Experience an Inquiry Journeys Lesson (demo webinar)",
+        "fills": 6
+      },
+      {
+        "offer": "Request an Inkwell K-2 ELA Demo",
+        "fills": 6
+      },
+      {
+        "offer": "ELA-DL: Inkwell K2 Curriculum Map",
+        "fills": 5
+      },
+      {
+        "offer": "Subscribe to Newsletter (website)",
+        "fills": 5
+      },
+      {
+        "offer": "Source Material Webinar Series",
+        "fills": 5
+      }
+    ],
+    "dq_reasons": [
+      {
+        "reason": "Gmail",
+        "count": 35
+      },
+      {
+        "reason": "Non-Sellable Company",
+        "count": 10
+      },
+      {
+        "reason": "Bounced/Opted Out",
+        "count": 3
+      },
+      {
+        "reason": "University Professor",
+        "count": 3
+      },
+      {
+        "reason": "Parent/Student",
+        "count": 1
+      }
+    ],
+    "nurture_reasons": [
+      {
+        "reason": "Did Not Engage",
+        "count": 62
+      },
+      {
+        "reason": "Recently Contacted",
+        "count": 5
+      },
+      {
+        "reason": "Timing (>6 months)",
+        "count": 4
+      },
+      {
+        "reason": "Open Opportunity",
+        "count": 3
+      },
+      {
+        "reason": "Not interested - no reason specified",
+        "count": 2
+      },
+      {
+        "reason": "Teacher - No influence",
+        "count": 2
+      },
+      {
+        "reason": "Curriculum or Standards Fit",
+        "count": 2
+      }
+    ],
+    "list_event_detected": false,
+    "acknowledged_events": [],
+    "data_flags": [
+      "query_crm_data's day-matched BETWEEN aggregation undercounted MQL by 8 records this week (106 vs the precise 114 from search_crm_objects epoch-ms GTE/LT), apparently a timezone day-boundary effect amplified by Sunday-evening volume from the Lit Talk webinar landing right at the window edge. funnel.hih/mql/sql/opp (41/114/6/5) all come from precise epoch-ms search_crm_objects totals. MQL/SQL/Opp by_product and by_segment were rebuilt from full record-level drill pulls (not query_crm_data aggregates) so they reconcile exactly to the totals -- recommend the routine switch Phase 1's product/segment breakdown method from query_crm_data GROUP BY to record-level pulls going forward to avoid this class of drift.",
+      "Disqualified total: precise search_crm_objects count is 175; the query_crm_data product-breakdown GROUP BY (disposition.by_product_current only) summed to 176, a 1-record live-data drift from pulls running seconds apart on an actively-updating dataset. Immaterial, kept as pulled; disqualified_current above uses the precise 175.",
+      "1 MQL contact has product_interest='Other' (not Unassigned, not one of the four tracked products) -- excluded from both by_product and untagged in the dashboard emit; by_product sums to 79, untagged (no value) = 34, plus this 1 'Other' = 114 total. Coverage_pct.product.mql (69.3%) is computed as 79/114.",
+      "Renewal Pipeline has a previously-undocumented 'Validation/Approval' stage (id 1284175711, 5 open deals, $155,582.44 total) distinct from the routine's documented Nurture/Engaged/Desire/Closed Won stage list for Renewal. Not a data error -- just not yet reflected in DASH_ROUTINE.md's Renewal stage-ID table; worth a doc update. No deals entered that stage this window.",
+      "List-event check did NOT trip this week: Disqualified (175) + Nurture (80) = 255, below 2x this week's combined funnel (41+114+6+5=166, threshold 332); neither total exceeds its rolling 8-week median x2.5 either (DQ 175 vs threshold 708.75; Nurture 80 vs threshold 338.75). The 3-consecutive-week flag from the Thanksgiving-affected prior weeks has resolved now that funnel volume rebounded sharply.",
+      "Stage movement (all 3 active pipelines, mandatory pull, 24 moved_deals rows): New Business most active -- 6 new deals entered Sales Qualified, 5 deals reached/passed through Interest, 1 reached Validation/Approval, 1 ($0 pilot expansion, Germantown School District) reached Closed Won, and 6 exited Closed Lost worth $146,301 combined (largest: Craven Co Schools NC $70,000, Lake Oswego School District IJ $51,301, Monticello School District MN $25,000). Account Growth: 2 forward moves (1 new Sales Qualified, 1 reaching Interest). Renewal: 1 forward move (Nurture -> Engaged). Not a mass-closure event (6 Closed Lost, below the 10-deal threshold).",
+      "Closed-lost reason worth noting (no named competitor): Monticello School District, MN ($25,000) -- 'we are too much for them. they want something easier, lower lift for teachers.' Craven Co Schools and Lake Oswego closed lost with no reason captured.",
+      "Closed-won MTD (Dec 1-7, all 5 pipelines): 1 deal / $0 (Mcminnville School District 40, OR - Add Ons), seven days into December -- thin so far, but December just started.",
+      "HIH segment coverage (61.0%) and MQL segment coverage (50.0%) both clear the 30% flag threshold this week (last week's HIH segment coverage of 16.7% was flagged; this week's larger, more segmented HIH cohort resolved it).",
+      "GSC brand lift (Phase 2.5): script exited 0. Weeks upserted: all 13 weeks in the rolling window (re-pull refreshes revision-adjusted historical data), with 2026-11-30 provisional (5/7 days settled) and 2026-11-23 now finalized. Aligned comparison not separately computed here -- see data/weekly-digest.json brand_lift.series for the week-by-week trend. YouTube and Instagram remain unavailable via the Search Analytics API (Search Console platform properties, not a credentials issue -- unchanged from prior weeks)."
+    ]
   }
 ]
