@@ -130,6 +130,34 @@
   .ws .fold > summary + * { margin-top: var(--s-3); }
   .ws .asks { font-size: var(--text-sm); max-width: var(--measure); }
   .ws .dots { display: grid; gap: 4px; padding-left: 16px; list-style: disc; font-size: var(--text-sm); max-width: var(--measure); }
+  .ws .tag { display: inline-block; font-size: var(--text-xs); font-weight: 700; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+  .ws .t-iw { background: var(--purple-bg); color: var(--purple-ink); } .ws .t-ij { background: var(--info-bg); color: var(--info-ink); }
+  .ws .t-gf8 { background: var(--warn-bg); color: var(--warn-ink); } .ws .t-wh { background: var(--neutral-bg); color: var(--neutral-ink); }
+  .ws .lede-box { padding: var(--s-4) var(--s-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); font-size: 1.0625rem; max-width: 900px; }
+  .ws .lede-box p { margin: 0; }
+  .ws .num { display: flex; align-items: baseline; gap: var(--s-2); margin-bottom: var(--s-1); }
+  .ws .num .n { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--green-800); color: #fff; font-size: var(--text-sm); }
+  .ws .why { margin: 0 0 var(--s-3); }
+  .ws .tiny { font-size: var(--text-sm); margin: 0; }
+  .ws .acct { padding: var(--s-4); margin-bottom: var(--s-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .ws .acct .top { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: baseline; margin-bottom: var(--s-3); }
+  .ws .acct .dist { font-size: 1.0625rem; font-weight: 900; }
+  .ws .acct .cols { display: grid; grid-template-columns: 1.1fr 1.3fr 1.2fr; gap: var(--s-4); }
+  .ws .lbl { margin: 0 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-500); font-weight: 900; }
+  .ws .acct .foot { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--text-sm); }
+  .ws .acct .foot .sp { flex: 1; }
+  .ws .moved { max-width: 900px; padding: var(--s-3) var(--s-4); background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius); font-size: var(--text-sm); color: var(--ink-700); }
+  .ws .prods { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-3); }
+  .ws .prod { padding: var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .ws .prod h3 { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); font-size: var(--text-md); font-weight: 900; margin: 0; }
+  .ws .prod ul { margin: var(--s-2) 0 0; padding-left: 18px; list-style: disc; font-size: var(--text-sm); display: grid; gap: 6px; }
+  .ws .use { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px dashed var(--line-strong); font-size: var(--text-sm); }
+  .ws .losses { padding: var(--s-1) var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); max-width: 900px; }
+  .ws .losses p { margin: var(--s-3) 0; }
+  .ws .tim { margin-top: var(--s-7); padding-top: var(--s-2); border-top: 2px solid var(--line-strong); }
+  .ws .tim .sec-h { color: var(--ink-700); margin-top: var(--s-4); }
+  .ws .pill { font-size: var(--text-xs); font-weight: 400; color: var(--ink-500); border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+  @media (max-width: 720px) { .ws .acct .cols { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -181,17 +209,17 @@ function weekly() {
 }
 const HS = "https://app.hubspot.com/contacts/4451852/record/0-2/";
 const acct = (r) => D.companyIds && D.companyIds[r[0]] ? `<strong>${ext(HS + D.companyIds[r[0]], r[1])}</strong>` : `<strong>${esc(r[1])}</strong>`;
-const nameCells = (k) => `<td class="who" data-k="${esc(k)}"><span class="muted">…</span></td><td class="def" data-k="${esc(k)}"></td>`;
+const nameBox = (k) => `<span class="who" data-k="${esc(k)}"><span class="muted">…</span></span><span class="def" data-k="${esc(k)}"></span>`;
 const WHEN = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 function showNames(rows) {
-  document.querySelectorAll("td.who").forEach((td) => {
-    const r = rows[td.dataset.k], dc = td.parentNode.querySelector("td.def");
-    td.innerHTML = r && r.taking ? `<strong>${esc(r.taking)}</strong><span class="muted small st">Saved by ${esc(r.by)}, ${WHEN(r.at)}</span>` : `<span class="muted">Not assigned</span>`;
+  document.querySelectorAll(".who[data-k]").forEach((td) => {
+    const r = rows[td.dataset.k], dc = td.parentNode.querySelector(".def[data-k]");
+    td.innerHTML = r && r.taking ? `Who has it: <strong>${esc(r.taking)}</strong> <span class="muted">(${esc(r.by)}, ${WHEN(r.at)})</span>` : `<span class="muted">Who has it: not assigned</span>`;
     dc.innerHTML = (r && r.deferred ? `<span class="v v-warn">Deferred</span> ` : "") + (r && r.actioned ? `<span class="v v-ok">Actioned</span><span class="muted small st">${esc(r.actionedBy || r.by)}, ${WHEN(r.actionedAt || r.at)}</span>` : "");
   });
 }
 function namesUnavailable() {
-  document.querySelectorAll("td.who").forEach((td) => { td.innerHTML = `<span class="muted">Not shown here</span>`; });
+  document.querySelectorAll(".who[data-k]").forEach((td) => { td.innerHTML = `<span class="muted">Who has it: not shown here</span>`; });
   document.getElementById("names-note").textContent = "Saved names could not be loaded. Open the hub page to see them.";
 }
 function loadNames() {
@@ -200,37 +228,36 @@ function loadNames() {
     .then((j) => showNames(j.rows || {}))
     .catch(namesUnavailable);
 }
+const TAG = { iw: "t-iw", ij: "t-ij", gf8: "t-gf8", wh: "t-wh" };
+function card(r) {
+  const dist = D.companyIds && D.companyIds[r.key] ? `<span class="dist">${ext(HS + D.companyIds[r.key], r.district)}</span>` : `<strong class="dist">${esc(r.district)}</strong>`;
+  const who = r.contact.id ? ext("https://app.hubspot.com/contacts/4451852/record/0-1/" + r.contact.id, r.contact.name) : `<strong>${esc(r.contact.name)}</strong>`;
+  return `<article class="acct"><div class="top">${dist}<span class="muted small">${esc(r.meta)}</span><span class="tag ${TAG[r.productTag] || ""}">${esc(r.product)}</span>${r.owner ? `<span class="muted small">HubSpot owner: ${esc(r.owner)}</span>` : ""}</div>
+    <div class="cols"><div><p class="lbl">Contact</p>${who}<p class="tiny ${r.contact.title ? "" : "muted"}">${esc(r.contact.title || "No title in HubSpot")}</p></div>
+    <div><p class="lbl">What they did</p>${esc(r.did)}${r.didNote ? `<p class="tiny muted">${esc(r.didNote)}</p>` : ""}</div>
+    <div><p class="lbl">Context</p><p class="tiny ${r.context ? "" : "muted"}">${esc(r.context || "No other recent activity at the district.")}</p></div></div>
+    <div class="foot"><span><strong>Last sales contact:</strong> ${esc(r.lastContact)}</span><span class="sp"></span>${nameBox(r.key)}</div></article>`;
+}
 function render() {
   const d = D;
   document.getElementById("meta-updated").textContent = longDate(d.asOf);
   document.getElementById("meta-week").textContent = "Week of " + longDate(d.week);
-  const accounts = (o, cells) => `<section><h2 class="sec-h">${esc(o.title || "Accounts to look at")}</h2><p class="muted small">${esc(o.intro)}</p>` +
-    tbl(o.head, o.rows.map((r) => `<tr>${cells(r)}</tr>`).join("")) + (o.note ? `<p class="note">${esc(o.note)}</p>` : "") + `<p class="src">${esc(o.src || "")}</p></section>`;
-  const states = `<section><h2 class="sec-h">States moving</h2><p class="muted small">${esc(d.states.intro)}</p>` + tbl(d.states.head, d.states.rows.map((r) =>
-    `<tr><td><strong>${esc(r[0])}</strong></td><td><span class="${r[1].startsWith("Up") ? "v v-ok" : "v v-warn"}">${esc(r[1])}</span></td><td class="did">${esc(r[2])}</td><td>${esc(r[3])}</td><td><ul class="links">${r[4].map((l) => `<li>${ext(l[1], l[0])}</li>`).join("")}</ul></td></tr>`).join("")) +
-    `<p class="note">${esc(d.states.caveat)}</p><p class="src">${esc(d.states.src)}</p></section>`;
-  const cal = `<section><h2 class="sec-h">${esc(d.calendar.title)}</h2><p class="muted small">${esc(d.calendar.intro)}</p><p class="small">${ext(hubUrl(d.calendar.linkUrl), d.calendar.linkLabel)}</p>` +
-    tbl(d.calendar.head, d.calendar.rows.map((r) => `<tr><td class="nw"><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")) + `<p class="src">${esc(d.calendar.src)}</p></section>`;
-  const flags = `<section><details class="fold"><summary><h2 class="sec-h">Data flags for RevOps</h2></summary><p class="muted small">${esc(d.tim.intro)}</p>` +
-    tbl(d.tim.head, d.tim.rows.map((r) => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="nw">${ext(hubUrl(r[3]), "Handoff file")}</td></tr>`).join("")) + `</details></section>`;
-  const asks = `<section><h2 class="sec-h">Asks</h2><ol class="asks">${d.asks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` +
-    (d.lastWeekAsks.length ? `<h3 class="sub">Last week's asks</h3><ol class="asks">${d.lastWeekAsks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : `<p class="muted small">Last week's asks: none yet (first edition).</p>`) + `</section>`;
-  const cl = d.closedLost;
-  const lost = `<section><details class="fold"><summary><h2 class="sec-h">Closed lost since Nov. 16</h2></summary><p class="muted small">${esc(cl.intro)}</p>` +
-    tbl(cl.head, cl.rows.map((r) => `<tr><td><strong>${esc(r[0])}</strong></td><td class="n">${esc(r[1])}</td><td class="nw">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="rs">${esc(r[4])}</td><td class="nw">${esc(r[5])}</td><td>${esc(r[6])}</td></tr>`).join(""), { th: (i) => i === 1 ? "n" : "" }) +
-    `<p class="note">${esc(cl.note)}</p><p class="src">${esc(cl.src)}</p></details></section>`;
-  document.getElementById("app").innerHTML =
-    `<header class="head"><p class="eyebrow purple">Weekly sync</p><h1>Week of ${longDate(d.week)}</h1>
-      <p class="muted lede">The same numbers every Monday: who to look at, which states are moving, and what we need from RevOps. Data as of ${longDate(d.asOf)}.</p>
+  const head = `<header class="head"><p class="eyebrow purple">Weekly sync</p><h1>Week of ${longDate(d.week)}</h1>
+      <p class="muted lede">What to share with sales this week, in the order to say it. HubSpot and the Weekly Digest, data as of ${longDate(d.asOf)}.</p>
       <p class="muted small" id="names-note"></p>
-      <p class="hublink">${ext(HUB + "/sales/weekly-sync/", "Open on the hub to assign or mark actioned")}</p></header>` +
-    banners() + review() +
-    `<ul class="lead">${d.headline.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
-    `<section><h2 class="sec-h">Numbers</h2><p class="muted small def">${esc(d.hihDefinition || "")}</p><ul class="stats">${d.cards.map((c) => `<li class="stat s-${esc(c.tone)}"><strong class="big">${esc(c.big)}</strong><span class="lab">${esc(c.label)}</span><span class="muted small">${esc(c.note)}</span></li>`).join("")}</ul>${weekly()}</section>` +
-    accounts(d.accounts, (r) => `<td>${acct(r)}</td><td>${esc(r[2])}</td><td class="did">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
-    accounts(d.warm, (r) => `<td>${acct(r)}</td><td class="did">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td>${esc(r[5])}</td>${nameCells(r[0])}`) +
-    states + cal + flags + asks + lost +
-    `<section><h2 class="sec-h">Notes</h2><ul class="dots">${d.notes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>`;
+      <p class="hublink">${ext(HUB + "/sales/weekly-sync/", "Open on the hub to assign or mark actioned")}</p></header>`;
+  const tim = `<section class="tim"><h2 class="sec-h">For Tim <span class="pill">not for the sales call</span></h2><p class="muted small why">${esc(d.tim.intro)}</p>` +
+    tbl(["Flag", "Number", "Ask"], d.tim.rows.map((r) => `<tr><td><strong>${ext(hubUrl(r[3]), r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join(""), { cls: "" }) + `</section>`;
+  if (d.format !== "talk-v1") { document.getElementById("app").innerHTML = head + banners() + review() + `<p class="note">This edition uses the earlier layout. Open it on the hub.</p>`; return; }
+  const sec = (n, title, s) => `<section><h2 class="sec-h num"><span class="n">${n}</span>${esc(title)}</h2><p class="muted small why">${esc(s.why)}</p>` +
+    (s.rows.length ? s.rows.map(card).join("") : `<p class="muted small">Nobody this week.</p>`) + (s.moved ? `<p class="moved">${esc(s.moved)}</p>` : "") + `</section>`;
+  const prods = `<section><h2 class="sec-h num"><span class="n">3</span>What each product is pulling in</h2><p class="muted small why">${esc(d.products.why)}</p><div class="prods">` +
+    d.products.items.map((p) => `<div class="prod"><h3>${esc(p.name)} <span class="tag ${TAG[p.tag] || ""}">${esc(p.hih)} HIH</span></h3><ul>${p.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><div class="use"><p class="lbl">${esc(p.useLabel)}</p>${esc(p.use)}</div></div>`).join("") +
+    `</div><p class="src">${esc(d.products.src)}</p></section>`;
+  const losses = `<section><h2 class="sec-h num"><span class="n">4</span>From recent losses</h2><div class="losses">${d.losses.items.map((x) => `<p><strong>${esc(x.lead)}</strong> ${esc(x.text)}</p>`).join("")}</div><p class="src">${esc(d.losses.src)}</p></section>`;
+  document.getElementById("app").innerHTML = head + banners() + review() +
+    `<div class="lede-box"><p>${esc(d.lede)}</p></div>` + (d.hihDefinition ? `<p class="muted small">${esc(d.hihDefinition)}</p>` : "") +
+    sec(1, "Follow up", d.followUp) + sec(2, "Interest from districts we haven't talked to lately", d.quiet) + prods + losses + tim;
 }
 fetch("data/weekly-sync.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((j) => { D = j; render(); loadNames(); })

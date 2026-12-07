@@ -1,295 +1,170 @@
 {
+  "format": "talk-v1",
   "week": "2026-12-07",
   "asOf": "2026-12-07",
-  "headline": [
-    "37 high-intent handraisers in the week of Nov. 30, against an eight-week average of 21. The Inkwell Integrated Instructional Block download produced 19 of them; Lit Talk drew 195 sign-ups and 1.",
-    "Twelve accounts showed new interest since Nov. 27 that is newer than their last logged sales contact. Pewaukee used the Contact Sales form on Dec. 4, and Niagara Wheatfield asked for an Inquiry Journeys lesson.",
-    "New York and Massachusetts are the two states growing. About a third of district handraisers sit on an account with no stage; Tim has the list in the data flags."
-  ],
-  "accounts": {
-    "intro": "Accounts that showed new interest since Nov. 27 (a hand-raise or download, not webinar or tote bag only) after their last logged sales contact. Sales may already be talking to these, so name who has it or mark it deferred.",
-    "head": [
-      "Account",
-      "Stage",
-      "What they did",
-      "Last sales contact",
-      "Product",
-      "Who's taking action",
-      "Deferred"
-    ],
+  "status": "final",
+  "lede": "37 hand-raisers last week (eight-week average 21). Most came from one Inkwell download. One district asked for us directly and hasn't heard back yet.",
+  "hihDefinition": "HIH means High-Intent Handraiser: a contact whose marketing intent tier is High, mostly because they filled in a form that asks to talk to us (Contact Sales, Contact Us, a demo or an Experience a Lesson request). Counts leave out test addresses, blank or placeholder names, and personal email addresses with no company.",
+  "followUp": {
+    "why": "They asked for us directly after their last logged sales contact.",
     "rows": [
-      [
-        "pewaukee",
-        "Pewaukee, WI (Medium)",
-        "Opportunity",
-        "Contact Sales form, Dec. 4 (hand-raise)",
-        "Oct. 19",
-        "Inquiry Journeys"
-      ],
-      [
-        "niagara-wheatfield",
-        "Niagara Wheatfield, NY (Medium)",
-        "Engaged",
-        "Experience an Inquiry Journeys lesson, Dec. 2 (hand-raise)",
-        "Dec. 1, before the form",
-        "Inquiry Journeys"
-      ],
-      [
-        "south-western-city",
-        "South-Western City, OH (Enterprise)",
-        "Engaged",
-        "Inkwell K-2 sample lesson download, Dec. 7",
-        "Nov. 9",
-        "Inkwell"
-      ],
-      [
-        "madison-metropolitan",
-        "Madison Metropolitan, WI (Enterprise)",
-        "Engaged",
-        "Inquiry Journeys scope and sequence download, Nov. 28",
-        "Nov. 10",
-        "Inquiry Journeys"
-      ],
-      [
-        "new-bedford",
-        "New Bedford, MA (Large)",
-        "Engaged",
-        "Inquiry Journeys scope and sequence download, Nov. 30",
-        "Oct. 30",
-        "Inquiry Journeys"
-      ],
-      [
-        "irvington",
-        "Irvington, NJ (Medium)",
-        "MQA",
-        "Inkwell Integrated Instructional Block download, Dec. 3 (high intent)",
-        "Dec. 1",
-        "Inkwell"
-      ],
-      [
-        "antioch",
-        "Antioch, IL (Medium)",
-        "Engaged",
-        "Inquiry Journeys scope and sequence download, Dec. 5",
-        "Dec. 3, before the form",
-        "Inquiry Journeys"
-      ],
-      [
-        "glencoe",
-        "Glencoe, IL (Small)",
-        "MQA",
-        "Inquiry Journeys scope and sequence download, Dec. 6",
-        "Dec. 4, before the form",
-        "Inquiry Journeys"
-      ],
-      [
-        "herricks",
-        "Herricks, NY (size not set)",
-        "Engaged",
-        "Inquiry Journeys scope and sequence download, Dec. 6",
-        "Jan. 2024",
-        "Inquiry Journeys"
-      ],
-      [
-        "eaton",
-        "Eaton (Weld Re-2), CO (Small)",
-        "Engaged",
-        "Inquiry Journeys scope and sequence download, Dec. 4",
-        "None logged",
-        "Inquiry Journeys"
-      ],
-      [
-        "dolores-county",
-        "Dolores County, CO (Small)",
-        "Engaged",
-        "Inquiry Journeys scope and sequence download, Dec. 1",
-        "Jan. 2024",
-        "Inquiry Journeys"
-      ],
-      [
-        "mott-haven",
-        "Mott Haven Academy Charter, NY (Small)",
-        "Engaged",
-        "Inquiry Journeys scope and sequence download, Nov. 30",
-        "Mar. 2022",
-        "Inquiry Journeys"
-      ]
+      {
+        "key": "pewaukee",
+        "district": "Pewaukee, WI",
+        "meta": "Medium district · Opportunity stage, no open deal",
+        "product": "Inquiry Journeys",
+        "productTag": "ij",
+        "owner": "Gianna Miller (contact: Amanda Shroyer)",
+        "contact": {
+          "name": "Sandy Krukowski",
+          "title": "Director of Instruction and Curriculum",
+          "id": "22690503"
+        },
+        "did": "Contact Sales form on the website, Dec. 4.",
+        "didNote": "Her 4th form. First was the Inquiry Journeys scope and sequence.",
+        "context": "Kari Ridolfi (elementary learning coach) downloaded the pacing guide in March. No open deal on the account.",
+        "lastContact": "Oct. 19 (Sandy)"
+      }
     ],
-    "note": "Already in touch since they converted: Corvallis OR (open opportunity, contact Dec. 4), Acton-Boxborough MA, Riverside 96 IL (meeting Dec. 3), Knoxville IA (World History contact sales), Vaughn CA (Great First Eight contact us), Union OK, Portage MI, Lexington NE, Fontana CA, Mead WA, iLead CA, plus Hopkins MN, Rockwood MO, Quabbin MA, Belle Valley IL, Jackson Township NJ and Freehold Township NJ from last pull. Of the 13 accounts that asked for a demo, a meeting or a lesson since Nov. 27, 11 have sales activity logged after the form. This view is HubSpot only; email and Slack outside HubSpot aren't visible.",
-    "src": "Source: HubSpot contacts with a form conversion since Nov. 27, grouped by company; Small, Medium, Large and Enterprise districts at Engaged, MQA or Opportunity (county offices, private schools and universities left out); last contact is the company's last logged call, email or meeting. Pulled Dec. 7."
+    "moved": "Off the list after checking the contacts: Niagara Wheatfield (Jennifer Golias, Director of C&I, was contacted Dec. 2, the day of the lesson request) and Tootin' Hills (Sharyl Panyard, Language Arts Consultant, contacted Dec. 3 after her Dec. 1 download)."
   },
-  "hih": {
-    "intro": "High-intent contacts by original source, week starting Monday, from the Weekly Digest (staff, competitors, higher ed and junk fills removed).",
-    "head": [
-      "Week",
-      "Direct",
-      "Organic search",
-      "Other campaigns",
-      "Paid search",
-      "All other",
-      "Total"
-    ],
+  "quiet": {
+    "why": "Downloads from districts with no logged contact in months. Low pressure: a note or an invite, not a call.",
     "rows": [
-      [
-        "Nov. 2",
-        "9",
-        "5",
-        "0",
-        "0",
-        "1",
-        "15"
-      ],
-      [
-        "Nov. 9",
-        "10",
-        "3",
-        "5",
-        "2",
-        "0",
-        "20"
-      ],
-      [
-        "Nov. 16",
-        "10",
-        "5",
-        "4",
-        "2",
-        "2",
-        "23"
-      ],
-      [
-        "Nov. 23",
-        "3",
-        "1",
-        "1",
-        "1",
-        "0",
-        "6"
-      ],
-      [
-        "Nov. 30",
-        "11",
-        "6",
-        "16",
-        "0",
-        "4",
-        "37"
-      ]
+      {
+        "key": "south-western-city",
+        "district": "South-Western City, OH",
+        "meta": "Enterprise district · Engaged",
+        "product": "Inkwell",
+        "productTag": "iw",
+        "owner": "Jason Long",
+        "contact": {
+          "name": "Jackie Wissman",
+          "title": "",
+          "id": "267939719188"
+        },
+        "did": "Inkwell K-2 sample lesson, Dec. 7.",
+        "didNote": "Her first form.",
+        "context": "Also at the district: Margaret Towery, K-12 ELA Director (last contacted Apr. 2024), and Allison Hoffner, social studies teacher (Inquiry Journeys brief, Oct. 8).",
+        "lastContact": "Nov. 9 (district)"
+      },
+      {
+        "key": "herricks",
+        "district": "Herricks, NY",
+        "meta": "District, size not set · Engaged",
+        "product": "Inquiry Journeys",
+        "productTag": "ij",
+        "owner": "LJ Grab",
+        "contact": {
+          "name": "Nicole Fagnani",
+          "title": "",
+          "id": "267815040835"
+        },
+        "did": "Scope and sequence, from a paid search ad, Dec. 6.",
+        "didNote": "Her first form.",
+        "context": "",
+        "lastContact": "Jan. 2024 (district)"
+      },
+      {
+        "key": "dolores-county",
+        "district": "Dolores County, CO",
+        "meta": "Small district · Engaged",
+        "product": "Inquiry Journeys",
+        "productTag": "ij",
+        "owner": "LJ Grab",
+        "contact": {
+          "name": "Brandi Barnett",
+          "title": "",
+          "id": "266755546551"
+        },
+        "did": "Scope and sequence, Dec. 1.",
+        "didNote": "Her first form. Opened a marketing email Dec. 3.",
+        "context": "",
+        "lastContact": "Jan. 2024 (district)"
+      },
+      {
+        "key": "mott-haven",
+        "district": "Mott Haven Academy Charter, NY",
+        "meta": "Small district · Engaged",
+        "product": "Inquiry Journeys",
+        "productTag": "ij",
+        "owner": "LJ Grab",
+        "contact": {
+          "name": "Jasmine Robinson",
+          "title": "",
+          "id": "266348992410"
+        },
+        "did": "Scope and sequence, from a paid search ad, Nov. 30.",
+        "didNote": "Her first form.",
+        "context": "",
+        "lastContact": "Mar. 2022 (district)"
+      }
     ],
-    "landing": "Where they land, since Oct. 5 (225 raw contacts): 60 have no company, and all 60 use a personal or test email. Of those with a company, by the account's stage: no account stage 34%, Aware 25%, Engaged 24%, Customer 7%, MQA 5%, Opportunity 5%. By contact lifecycle stage, 1 of 225 is a Sales Qualified Lead (a personal-email contact), so the contact record doesn't show the handoff.",
-    "firstHead": [
-      "What they did first (Sept. to Nov., 322 contacts)",
-      "Contacts"
-    ],
-    "first": [
-      [
-        "Inkwell content downloads (the Integrated Instructional Block is 82)",
-        "about 90"
-      ],
-      [
-        "Contact-sales forms on website pages",
-        "about 77"
-      ],
-      [
-        "Great First Eight contact-us forms",
-        "about 43"
-      ],
-      [
-        "Website contact-us form",
-        "about 34"
-      ],
-      [
-        "Demo requests and Experience a Lesson",
-        "about 30"
-      ],
-      [
-        "Lit Talk registration",
-        "about 21"
-      ]
-    ],
-    "src": "Source: Weekly Digest drill (original source per HIH); landing from HubSpot contacts with marketing intent tier High, account stage is the company's MQA lifecycle stage. First-touch table pulled Dec. 3; the rest pulled Dec. 7."
+    "moved": "Left out: Eaton, CO. The contact's email is a number at the district domain (likely a student account)."
   },
-  "states": {
-    "intro": "Qualified accounts (MQA or Engaged) by state, four weeks ago against now, from the State Signal dashboard (refreshed Dec. 7).",
-    "head": [
-      "State",
-      "Direction",
-      "Signals",
-      "Product to warm",
-      "Sources"
+  "products": {
+    "why": "What brought people in last week, and how to use it.",
+    "items": [
+      {
+        "name": "Inkwell",
+        "tag": "iw",
+        "hih": 24,
+        "points": [
+          "Integrated Instructional Block download: 19 of the 37 hand-raisers.",
+          "6 demo requests.",
+          "Lit Talk: 195 sign-ups, 1 hand-raiser. Nurture, not hot."
+        ],
+        "useLabel": "Use it",
+        "use": "Lead with the Integrated Instructional Block in Inkwell outreach."
+      },
+      {
+        "name": "Inquiry Journeys",
+        "tag": "ij",
+        "hih": 5,
+        "points": [
+          "6 Experience a Lesson requests.",
+          "19 scope and sequence downloads (usual week: 18).",
+          "Source Material webinar quiet: 5 sign-ups (usual 25)."
+        ],
+        "useLabel": "Invite to",
+        "use": "Product demo, Dec. 8 · Experience a Lesson, Dec. 10. Good fit: Pewaukee, Madison, New Bedford, Antioch, Glencoe and the Inquiry Journeys districts in section 2."
+      },
+      {
+        "name": "Great First Eight",
+        "tag": "gf8",
+        "hih": 4,
+        "points": [
+          "Contact-us forms and a meeting booked through Grace's link.",
+          "No content piece stood out."
+        ],
+        "useLabel": "This week",
+        "use": "NAEYC, Dec. 7: Pre-K audience in the room."
+      },
+      {
+        "name": "World History",
+        "tag": "wh",
+        "hih": 2,
+        "points": [
+          "Contact Sales forms from Hopkins, MN and Knoxville, IA. Both already in touch."
+        ],
+        "useLabel": "Use it",
+        "use": "Nothing new to send this week."
+      }
     ],
-    "rows": [
-      [
-        "Massachusetts",
-        "Up 5 in four weeks (67 to 72), 1 this week",
-        "4 Warm Signals from board meetings, all early childhood (Lawrence expansion and curriculum review, Holyoke Pre-K expansion, Brookline early literacy, Holliston). 4 open RFPs as of the Nov. 19 Starbridge pull. Local: an Inquiry Journeys download at New Bedford and sales contact with Acton-Boxborough Dec. 3.",
-        "Great First Eight (all 4 signals). Contacts are asking for Inquiry Journeys.",
-        [
-          [
-            "Massachusetts DESE K-3 curriculum RFP, due Dec. 21",
-            "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-135338&external=true"
-          ],
-          [
-            "Guru: State Information, Massachusetts",
-            "https://app.getguru.com/cards/c5z7rEki/State-Information-Massachusetts"
-          ]
-        ]
-      ],
-      [
-        "New York",
-        "Up 6 (117 to 123), 2 this week",
-        "3 Warm Signals, all Pre-K (West Islip capacity planning, Byram Hills curriculum review). 8 open RFPs as of Nov. 19, several now past due. Niagara Wheatfield asked for an Inquiry Journeys lesson Dec. 2; Herricks downloaded the scope and sequence Dec. 6.",
-        "Great First Eight (3 signals) and Inkwell (7 of the 8 RFPs)",
-        [
-          [
-            "Guru: State Information, New York",
-            "https://app.getguru.com/cards/TdxBkRnc/State-Information-New-York"
-          ]
-        ]
-      ],
-      [
-        "Connecticut",
-        "Down 2 (42 to 40)",
-        "Norwalk is evaluating resources for new Fives. East Hartford Inkwell RFP is due Dec. 11.",
-        "Great First Eight (Norwalk) and Inkwell (East Hartford)",
-        [
-          [
-            "East Hartford bids and RFPs",
-            "https://www.easthartford.org/departments/purchasing/bids_request_for_proposals"
-          ],
-          [
-            "CT approved K-3 reading curricula",
-            "https://portal.ct.gov/SDE/Academic-Office/Center-for-Literacy-Research-and-Reading-Success/Connecticut-Approved-K-3-Reading-Curricula-Programs"
-          ],
-          [
-            "Guru: State Information, Connecticut",
-            "https://app.getguru.com/cards/cqzG8bki/State-Information-Connecticut"
-          ]
-        ]
-      ],
-      [
-        "Oregon",
-        "Down 2 (49 to 47)",
-        "No Warm Signals. Corvallis is the one live account (open opportunity, sales contact Dec. 4). New social studies standards, implementation year 2026.",
-        "Inquiry Journeys, once a signal returns",
-        [
-          [
-            "Oregon social science standards",
-            "https://www.oregon.gov/ode/educator-resources/standards/socialsciences/pages/default.aspx"
-          ],
-          [
-            "Oregon adopted instructional materials",
-            "https://www.oregon.gov/ode/educator-resources/teachingcontent/instructional-materials/pages/adopted-instructional-materials.aspx"
-          ],
-          [
-            "Guru: State Information, Oregon",
-            "https://app.getguru.com/card/T7Xnzkdc/State-Information-Oregon"
-          ]
-        ]
-      ]
+    "src": "HubSpot contacts with marketing intent tier High, created Nov. 30 to Dec. 6, by most recent form; Weekly Digest for the eight-week average and usual weeks; Asana Editorial Calendar for events. Pulled Dec. 7."
+  },
+  "losses": {
+    "items": [
+      {
+        "lead": "County offices and agencies can't buy.",
+        "text": "Mendocino COE and Green Hills AEA closed for no purchasing power. Marketing will stop handing these over."
+      },
+      {
+        "lead": "“Too much lift for teachers.”",
+        "text": "Monticello, MN chose something lighter. An objection to prepare for."
+      }
     ],
-    "caveat": "The product is a state policy or procurement tag, not what a specific account wants. Tim has a request open since Sept. 16 for an account-level product field. Warm Signals (board meetings) and RFPs come from Starbridge; RFP counts are from the Nov. 19 pull. Texas is also down 2 (52 to 50).",
-    "src": "Source: State Signal dashboard history (qualified pool by state), Starbridge Warm Signals and open RFPs, HubSpot conversions."
+    "src": "HubSpot deals closed lost since Nov. 16, closed lost reason. Pulled Dec. 7."
   },
   "tim": {
     "intro": "Each flag has a handoff file with the problem, how to find the records and what done looks like.",
@@ -344,45 +219,6 @@
       ]
     ]
   },
-  "calendar": {
-    "title": "Comms going out this week",
-    "intro": "Open the Ed Cal to see each email, social post and send going out. Sales use is our suggestion for who to pair it with.",
-    "linkLabel": "Open the December Ed Cal",
-    "linkUrl": "/ed-cal/2026-12/",
-    "head": [
-      "Date",
-      "Going out or happening",
-      "Sales use"
-    ],
-    "rows": [
-      [
-        "Dec. 7",
-        "NAEYC",
-        "Great First Eight audience in the room"
-      ],
-      [
-        "Dec. 8",
-        "Inquiry Journeys Product Demo #4, Source Material Episode 2 recap emails, ESSA Tier IV blog and Evidence Packet page",
-        "Invite Pewaukee, Madison Metropolitan, New Bedford, Antioch and Glencoe"
-      ],
-      [
-        "Dec. 10",
-        "Experience a Lesson #3",
-        "Invite the Inquiry Journeys accounts above that don't attend Dec. 8, plus Herricks and Eaton"
-      ]
-    ],
-    "src": "Source: Asana Editorial Calendar, pulled Dec. 3 and not re-pulled. Dates and comms can move; the Ed Cal is the current view."
-  },
-  "asks": [
-    "Sales: tell us which of the 12 accounts are already in motion, so we only surface what's new. Logging next steps in HubSpot notes lets marketing see and support the work.",
-    "Tim: the first three data flags above."
-  ],
-  "lastWeekAsks": [],
-  "notes": [
-    "Last sales contact is what HubSpot shows (call, email or meeting on the account). Email and Slack outside HubSpot weren't reviewed, so sales activity is likely higher than shown.",
-    "State signals come from Starbridge (board meetings and RFPs). They say why now and which product, not whether anyone is in conversation.",
-    "HIH counts are the Weekly Digest's: staff, competitor, higher-ed and junk fills removed. The product lists in HubSpot can run slightly above the digest."
-  ],
   "people": [
     "Anne",
     "Gianna",
@@ -393,348 +229,13 @@
     "Kelsey",
     "Tim"
   ],
-  "cards": [
-    {
-      "big": "37",
-      "label": "High-intent handraisers last week",
-      "note": "Week of Nov. 30, against an eight-week average of 21. Inkwell 24, 19 of them from the Integrated Instructional Block",
-      "tone": "ok"
-    },
-    {
-      "big": "12",
-      "label": "Accounts with new interest to pick up",
-      "note": "A hand-raise or download since Nov. 27, newer than the last logged contact. Name who has each one below",
-      "tone": "ok"
-    },
-    {
-      "big": "7 / $53.6K",
-      "label": "New deals last week",
-      "note": "Deals that entered Interest the week of Nov. 30. Thanksgiving week was 4 / $137.7K",
-      "tone": "info"
-    },
-    {
-      "big": "2 up, 2 down",
-      "label": "States moving over four weeks",
-      "note": "New York +6 and Massachusetts +5 are up; Connecticut and Oregon are down 2",
-      "tone": "info"
-    }
-  ],
-  "weekly": {
-    "head": [
-      "",
-      "Nov. 2",
-      "Nov. 9",
-      "Nov. 16",
-      "Nov. 23",
-      "Nov. 30",
-      "Notes"
-    ],
-    "rows": [
-      [
-        "HIH total (digest)",
-        "15",
-        "20",
-        "23",
-        "6",
-        "37",
-        "Week of Nov. 30: 3 junk fills, 1 competitor and 1 higher-ed contact removed. Spike came from the Integrated Instructional Block download (19) plus demo, lesson and contact forms."
-      ],
-      [
-        "Inkwell",
-        "7",
-        "9",
-        "8",
-        "3",
-        "24",
-        "19 from the Integrated Instructional Block download; 6 Inkwell demo requests across the week."
-      ],
-      [
-        "Great First Eight",
-        "5",
-        "3",
-        "9",
-        "2",
-        "4",
-        "Great First Eight contact-us forms."
-      ],
-      [
-        "Inquiry Journeys",
-        "2",
-        "2",
-        "4",
-        "0",
-        "5",
-        "Experience a Lesson, demo requests and contact-sales forms."
-      ],
-      [
-        "World History",
-        "0",
-        "0",
-        "0",
-        "0",
-        "2",
-        "Contact-sales forms from Hopkins and Knoxville."
-      ],
-      [
-        "Not tagged to a product",
-        "1",
-        "6",
-        "2",
-        "1",
-        "2",
-        "Contact forms with no product interest set."
-      ],
-      [
-        "New deals created",
-        "21",
-        "7",
-        "16",
-        "4",
-        "7",
-        "Deals entering Interest in New Business or Account Growth."
-      ],
-      [
-        "New deal dollars",
-        "$214.5K",
-        "$428.2K",
-        "$190.8K",
-        "$137.7K",
-        "$53.6K",
-        "Interest-stage amounts; many deals open at $0."
-      ]
-    ],
-    "note": "HIH and deals are from the Weekly Digest (refreshed Dec. 7). Monthly HIH: September 110, October 119, November 71. Deals now use the digest's definition (deals that entered Interest), so the Nov. weeks differ from the Dec. 3 draft. Nov. 23 was Thanksgiving week. Product rows link to HubSpot lead lists of the last 30 days; a contact can count under more than one product.",
-    "listLabel": "Open the HIH list in HubSpot",
-    "listUrl": "https://app.hubspot.com/contacts/4451852/objectLists/10586/filters",
-    "listNote": "The list the Weekly Digest counts from. Add a Create date filter for this month.",
-    "links": {
-      "Inkwell": "https://app.hubspot.com/contacts/4451852/objectLists/11899/filters",
-      "Great First Eight": "https://app.hubspot.com/contacts/4451852/objectLists/11901/filters",
-      "Inquiry Journeys": "https://app.hubspot.com/contacts/4451852/objectLists/11903/filters",
-      "World History": "https://app.hubspot.com/contacts/4451852/objectLists/11905/filters",
-      "Not tagged to a product": "https://app.hubspot.com/contacts/4451852/objectLists/11907/filters"
-    }
+  "companyIds": {
+    "pewaukee": "5246865454",
+    "south-western-city": "1039102070",
+    "herricks": "5667579047",
+    "dolores-county": "8976224645",
+    "mott-haven": "8975991119"
   },
-  "closedLost": {
-    "intro": "All 18 since Nov. 16. The seven largest total $223.5K. Reasons: no show or unengaged, no purchasing power, product fit, teacher lift and timing. Marketing can use these to tighten who we hand over.",
-    "head": [
-      "Account",
-      "Amount",
-      "Opened",
-      "Closed",
-      "Reason",
-      "First seen",
-      "Most recent conversion"
-    ],
-    "rows": [
-      [
-        "Craven County, NC",
-        "$70,000",
-        "Sept. 15",
-        "Dec. 4",
-        "No reason logged",
-        "Jun. 2022",
-        "Sept. 15, meeting link"
-      ],
-      [
-        "Lake Oswego, OR",
-        "$51,301",
-        "Apr. 2",
-        "Dec. 1",
-        "Product (Inquiry Journeys)",
-        "Mar. 2022",
-        "No conversion on file"
-      ],
-      [
-        "Simsbury, CT",
-        "$33,770",
-        "Oct. 2023",
-        "Nov. 24",
-        "Uninterested",
-        "May 2021",
-        "Nov. 18, meeting link"
-      ],
-      [
-        "Monticello, MN",
-        "$25,000",
-        "Sept. 21",
-        "Dec. 4",
-        "Product: wants a lower lift for teachers",
-        "Jun. 2022",
-        "Oct. 1, meeting link"
-      ],
-      [
-        "Council Bluffs, IA",
-        "$17,220",
-        "Aug. 27",
-        "Nov. 19",
-        "Product and need: wants 6 to 12 consistency, K-5 return in a couple of years",
-        "Sept. 2018",
-        "Nov. 18, Great First Eight meeting link"
-      ],
-      [
-        "Rock Island, IL",
-        "$16,000",
-        "Oct. 5",
-        "Nov. 24",
-        "Product",
-        "Jan. 2021",
-        "Oct. 7, Inquiry Journeys implementation brief"
-      ],
-      [
-        "Grace Childcare, MI",
-        "$10,200",
-        "Aug. 4",
-        "Nov. 19",
-        "Unengaged",
-        "Jul. 2026",
-        "Jul. 28, Great First Eight contact us"
-      ],
-      [
-        "Amherst-Pelham, MA",
-        "$10,000",
-        "Aug. 2025",
-        "Nov. 17",
-        "Timeline, not reviewing this year",
-        "Jun. 2022",
-        "Oct. 14, Source Material webinar"
-      ],
-      [
-        "Northern York County, PA",
-        "$10,000",
-        "Aug. 27",
-        "Nov. 17",
-        "Uninterested, never met",
-        "Aug. 2023",
-        "Sept. 21, Inquiry Journeys scope and sequence"
-      ],
-      [
-        "Kingsley-Pierson, IA",
-        "$2,500",
-        "Jul. 16",
-        "Nov. 16",
-        "Unengaged",
-        "Feb. 2019",
-        "Jul. 10, contact sales"
-      ],
-      [
-        "Windham Northeast, VT",
-        "$2,000",
-        "Sept. 4",
-        "Nov. 16",
-        "Budget: $20 per student against a site minimum",
-        "Oct. 2023",
-        "Sept. 14, Source Material webinar"
-      ],
-      [
-        "Tootin' Hills, CT",
-        "$0",
-        "Jul. 30",
-        "Nov. 16",
-        "Timeline",
-        "May 2021",
-        "Dec. 1, Inkwell curriculum map"
-      ],
-      [
-        "Mendocino COE, CA",
-        "$0",
-        "Nov. 4",
-        "Nov. 30",
-        "Budget: county office, no purchasing power",
-        "Jun. 2022",
-        "Oct. 29, Great First Eight meeting link"
-      ],
-      [
-        "Green Hills AEA, IA",
-        "none",
-        "Nov. 19",
-        "Nov. 23",
-        "Authority: agency, no purchasing power",
-        "Jan. 2021",
-        "Nov. 19, meeting link"
-      ],
-      [
-        "Live Oak, CA",
-        "none",
-        "Oct. 29",
-        "Nov. 19",
-        "No show, first meeting",
-        "Jun. 2022",
-        "Oct. 29, Inkwell curriculum map"
-      ],
-      [
-        "Pittsburgh, PA",
-        "none",
-        "Oct. 12",
-        "Nov. 30",
-        "No show, first meeting",
-        "Mar. 2022",
-        "Oct. 13, Lit Talk"
-      ],
-      [
-        "Excellent Schools, WA",
-        "none",
-        "Nov. 11",
-        "Nov. 19",
-        "Authority and product: wanted Great First Eight Kindergarten",
-        "Nov. 2026",
-        "Nov. 12, Great First Eight meeting link"
-      ],
-      [
-        "Delwood, IA",
-        "none",
-        "Oct. 20",
-        "Nov. 30",
-        "Unengaged",
-        "Feb. 2019",
-        "Oct. 20, meeting link"
-      ]
-    ],
-    "note": "Tootin' Hills closed lost Nov. 16 and downloaded an Inkwell curriculum map Dec. 1.",
-    "src": "Source: HubSpot deals, closed lost since Nov. 16; first seen is the company's first recorded activity, conversion is the latest form or meeting link on any contact at the company. Pulled Dec. 7."
-  },
-  "warm": {
-    "title": "Warm, no open deal",
-    "intro": "Accounts scoring high on the working warm-account model (form fills, people engaged, administrator titles) with no open deal. Each has a form newer than its last logged sales contact, which may just be new interest for sales to be aware of.",
-    "head": [
-      "Account",
-      "Why warm",
-      "Last form",
-      "Last sales contact",
-      "Product",
-      "Who's taking action",
-      "Deferred"
-    ],
-    "rows": [
-      [
-        "granite",
-        "Granite, UT (Enterprise)",
-        "Evaluation and content forms, 7 people, 2 administrators",
-        "Nov. 30",
-        "Nov. 6",
-        "Inkwell, Lit Talk and tote bag"
-      ],
-      [
-        "aurora",
-        "Aurora, CO (Enterprise)",
-        "Chief Academic Officer attended Lit Talk Nov. 30 and downloaded the Inkwell sample lesson, the Inquiry Journeys brief and the Curriculum Review Guide",
-        "Nov. 30",
-        "Nov. 21",
-        "Inkwell and Inquiry Journeys"
-      ],
-      [
-        "palm-beach",
-        "Palm Beach County, FL (Enterprise)",
-        "Evaluation and content forms, 4 people",
-        "Dec. 1",
-        "Nov. 9",
-        "Not clear from the forms"
-      ]
-    ],
-    "note": "Jenison MI and Grand Ledge MI dropped off: both have a logged contact Dec. 3, after their latest form. Hopkins MN and Bellingham WA were already in touch.",
-    "src": "Source: warm-account model (working view, not the MQA definition), last run Nov. 30; the Account Pulse is paused, so this list isn't refreshed. Last contact rechecked in HubSpot Dec. 7."
-  },
-  "status": "final",
   "review": {
     "changes": [
       "HIH and deals now come from the completed Nov. 30 digest week (37 HIH, 7 deals / $53.6K) instead of the Dec. 3 raw count (14). The source table now uses the digest drill, so its weeks changed too.",
@@ -754,23 +255,5 @@
       "Warm list is from the paused Account Pulse (Nov. 30); only last-contact dates were refreshed.",
       "HIH product list sizes (11899 to 11907) were not compared against the digest this run."
     ]
-  },
-  "companyIds": {
-    "niagara-wheatfield": "5667588871",
-    "new-bedford": "5135945077",
-    "madison-metropolitan": "5246868553",
-    "irvington": "3206708915",
-    "dolores-county": "8976224645",
-    "granite": "4016843373",
-    "aurora": "3258869623",
-    "palm-beach": "60928100247",
-    "pewaukee": "5246865454",
-    "south-western-city": "1039102070",
-    "antioch": "1036640116",
-    "glencoe": "5246875170",
-    "herricks": "5667579047",
-    "eaton": "8976265525",
-    "mott-haven": "8975991119"
-  },
-  "hihDefinition": "HIH means High-Intent Handraiser: a contact whose marketing intent tier is High, mostly because they filled in a form that asks to talk to us (Contact Sales, Contact Us, a demo or an Experience a Lesson request). Counts leave out test addresses, blank or placeholder names, and personal email addresses with no company."
+  }
 }
