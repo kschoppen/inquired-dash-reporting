@@ -132,7 +132,7 @@ Two `query_crm_data` pulls, no window: `SELECT marketing_intent_tier, COUNT(*) F
 ### Drill product + "The read" (added 2026-09-25)
 
 - Add a 4th element to every `drill` row: primary product short (`IJ` / `Inkwell` / `WH` / `GF8` / `""`), same Inkwell > IJ > WH > GF8 priority as the dashboard `by_product` emit.
-- Compose `read` for the week entry: three short sentences, `up` / `down` / `watch`, built from the same facts as the verdict, bright spots and watch items above. Compare to the prior 8-week average (not WoW) to match the dashboard tiles. Rates move in points, counts in % or "× avg". Wrap the key number in `<b>`. No em dashes. Never state a number that isn't in this run's pulls.
+- Compose `read` for the week entry: three short sentences, `up` / `down` / `watch`, built from the same facts as the verdict, bright spots and watch items above. Compare to the prior 8-week average (not WoW) to match the dashboard tiles. Rates move in points, counts in % or "× avg". Wrap the key number in `<b>`. No em dashes. Never state a number that isn't in this run's pulls. Attribute a spike only to the pieces that actually produced it: use each piece's `to_hih` / `to_mql` (or the HIH list's conversion forms), never `fills`. A low-intent piece with high fills (for example a webinar registration) does not drive HIH or MQL; say so if it's the volume story.
 
 Also pull: open pipeline total VALUE + deal count (active stages), closed-won MTD (value + count), and latest 3 closed-lost deals (pull `reason` field — scan for competitive mentions to include in Kelsey DM context).
 
@@ -175,6 +175,7 @@ Flag current week if: `Disqualified > 50` AND `(Disqualified + Nurture) > 2 × (
 **Compose the following before moving to Phase 2:**
 - **Verdict line** (1 sentence — the week's most important signal, product-level when coverage is decent)
 - **Bright spots** (max 3, 🔥 only) — append dominant segment in parens if ≥60% Single/Small
+- **Cause attribution:** when the verdict, a flag or a bright spot names what drove an HIH or MQL move, name only pieces with real `to_hih` / `to_mql` counts, never the piece with the most fills.
 - **Watch items** (max 2, ⚠️/🚨 only) — include the one-sentence "why"
 - **weekly_signal narrative** (2–4 sentences prose for `overview.json` — give the talk-track, not a metrics recitation; weave numbers in naturally)
 
