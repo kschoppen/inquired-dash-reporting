@@ -238,22 +238,12 @@
   },
   "review": {
     "changes": [
-      "HIH and deals now come from the completed Nov. 30 digest week (37 HIH, 7 deals / $53.6K) instead of the Dec. 3 raw count (14). The source table now uses the digest drill, so its weeks changed too.",
-      "Deals switched to the digest's definition (entered Interest). Nov. 2 moved from 11 / $97.5K to 21 / $214.5K; the other weeks moved similarly.",
-      "Accounts: 8 to 12. New: Pewaukee (Contact Sales), South-Western City, Antioch, Glencoe (re-converted Dec. 6), Herricks, Eaton. Off: Corvallis and Acton-Boxborough (sales contact logged after the form).",
-      "Warm, no open deal: Jenison and Grand Ledge dropped off (contact Dec. 3).",
-      "Closed lost: 16 to 18. Added Craven County ($70K) and Monticello MN ($25K), both Dec. 4.",
-      "States: Massachusetts now 67 to 72 and New York 117 to 123; Massachusetts Warm Signals fell from 8 to 4 as older signals aged out.",
-      "Data flags: the no-company flag is now all personal or test email, so the ask changed from enrich to decide. Stage and handoff numbers recounted on 225 raw contacts."
+      "First edition in the talk-track layout: follow up, quiet districts, products, recent losses, Tim's flags.",
+      "Follow up is Pewaukee alone. Niagara Wheatfield and Tootin' Hills dropped off after a contact-level check showed outreach Dec. 2 and Dec. 3."
     ],
     "spotCheck": [
-      "Junk: since Oct. 5, 60 of 225 raw HIH have no company and a personal or test email (2 are mailinator tests). The digest set aside 3 junk fills in the Nov. 30 week. Personal-email hand-raisers worth a look for a real teacher: contacts 267178864643 (Great First Eight contact us, Dec. 3), 267803360934 (Dec. 6) and 264149508747 (the one Sales Qualified Lead).",
-      "No-stage count (57 of 165) is approximate: HubSpot counts contact-company pairs (170), so a contact on two companies can count twice.",
-      "Hand-raise tally (11 of 13 in touch) builds on the Dec. 3 count of 7 of 9; the original nine weren't re-listed.",
-      "Herricks has no district size set in HubSpot; included because it is a public district.",
-      "Not rechecked today: the bulk call record (about 190 contacts), the Starbridge sync date (Jul. 28, from Nov. 11), the account product field, domain-named accounts, the first-touch table, and the Ed Cal rows (Dec. 3 pull).",
-      "Warm list is from the paused Account Pulse (Nov. 30); only last-contact dates were refreshed.",
-      "HIH product list sizes (11899 to 11907) were not compared against the digest this run."
+      "Product counts add to 35 of 37, so at least two hand-raisers have no product tag.",
+      "Eaton, CO left out as a likely student account (numeric email at the district domain)."
     ]
   }
 }
