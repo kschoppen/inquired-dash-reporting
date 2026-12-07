@@ -1017,7 +1017,7 @@ function renderWeekly(d) {
   const whoPanel = (s, label, def, i) => {
     const drill = (last.drill && last.drill[s]) || [], isH = s === "hih", segAllZero = RD_SEG.every(([k]) => !g(bs, k, s));
     return `<div class="rd-who" data-who-body="${s}"${i ? " hidden" : ""}>
-      <p class="cap" style="margin:0 0 8px"><b>${fmtN(f(last, s))}</b> ${label} this week ${rdRaw(f(last, s), f(prev, s))} · ${def}${isH && d.hih_exclusions ? ` ${d.hih_exclusions}${last.funnel && last.funnel.hih_excluded ? ` This week: ${["internal", "higher_ed", "competitor"].map((k) => `${last.funnel.hih_excluded[k] || 0} ${{ internal: "inquirED", higher_ed: "higher-ed", competitor: "competitor" }[k]}`).join(", ")} removed.` : ""}` : ""}</p>
+      <p class="cap" style="margin:0 0 8px"><b>${fmtN(f(last, s))}</b> ${label} this week ${rdRaw(f(last, s), f(prev, s))} · ${def}${isH && d.hih_exclusions ? ` ${d.hih_exclusions}${last.funnel && last.funnel.hih_excluded ? ` This week: ${["internal", "higher_ed", "competitor", "junk"].filter((k) => k !== "junk" || last.funnel.hih_excluded.junk).map((k) => `${last.funnel.hih_excluded[k] || 0} ${{ internal: "inquirED", higher_ed: "higher-ed", competitor: "competitor", junk: "junk" }[k]}`).join(", ")} removed.` : ""}` : ""}</p>
       <div class="rd-grid g2">
         <div class="rd-card"><div class="rd-row"><div class="eyebrow">${label} by product · vs last week</div>${rdCov(isH ? "Primary product per contact" : "Every product a contact is tagged with")}</div>
           ${rdBars(whoRows(RD_PROD, bp, bpp, s, true))}</div>

@@ -13951,10 +13951,16 @@
       "period": "2026-11-30",
       "label": "Nov 30",
       "funnel": {
-        "hih": 41,
+        "hih": 38,
         "mql": 114,
         "sql": 6,
-        "opp": 5
+        "opp": 5,
+        "hih_excluded": {
+          "internal": 0,
+          "higher_ed": 1,
+          "competitor": 0,
+          "junk": 3
+        }
       },
       "by_product": {
         "ij": {
@@ -14192,7 +14198,7 @@
         }
       ],
       "read": {
-        "up": "<b>41 HIH</b> and <b>114 MQL</b> this week, both far above their 8-week averages (21 and 79), driven by the Inkwell Integrated Instructional Block download (20 HIH) and sales and contact forms. Lit Talk sign-ups were high (195) but are low intent and added just 1 HIH.",
+        "up": "<b>38 HIH</b> and <b>114 MQL</b> this week, both far above their 8-week averages (21 and 79), driven by the Inkwell Integrated Instructional Block download (20 HIH) and sales and contact forms. Lit Talk sign-ups were high (195) but are low intent and added just 1 HIH.",
         "down": "SQL and Opp stayed thin at <b>6</b> and <b>5</b>, 59-64% below their 8-week averages -- lower funnel hasn't caught up to the top-of-funnel rebound yet.",
         "watch": "Closed-won MTD is just <b>1 deal / $0</b> seven days into December; watch whether New Business momentum (6 new Sales Qualified deals, 1 Closed Won) converts to real dollars this month."
       },
@@ -14371,24 +14377,6 @@
             "Small",
             "Direct",
             "Inkwell"
-          ],
-          [
-            266994959689,
-            "",
-            "Direct",
-            ""
-          ],
-          [
-            266995357544,
-            "",
-            "Direct",
-            ""
-          ],
-          [
-            266992925318,
-            "",
-            "Direct",
-            ""
           ],
           [
             266955201081,
@@ -15776,6 +15764,6 @@
     "hubspot_list_url": "https://app.hubspot.com/contacts/4451852/objects/0-3/views/69121201/list",
     "field_value": "27-28"
   },
-  "hih_exclusions": "HIH leaves out inquirED staff (inquired.com), competitor domains, and higher-ed contacts (University/College company names, or .edu domains that aren't a school, district or education agency). Anyone tagged with a K-12 company size stays, so cps.edu and bie.edu count.",
+  "hih_exclusions": "HIH leaves out inquirED staff (inquired.com), competitor domains, and higher-ed contacts (University/College company names, or .edu domains that aren't a school, district or education agency). Anyone tagged with a K-12 company size stays, so cps.edu and bie.edu count. Junk form fills (the placeholder name \"Subscriber User\") are also removed.",
   "hih_list_url": "https://app.hubspot.com/contacts/4451852/objectLists/10586/filters"
 }

@@ -6679,9 +6679,9 @@
     ],
     "slack_message_ts": "1796643095.103069",
     "totals": {
-      "hih_current": 41,
+      "hih_current": 38,
       "hih_prior": 6,
-      "hih_wow_pct": 583.3,
+      "hih_wow_pct": 533.3,
       "mql_current": 114,
       "mql_prior": 28,
       "mql_wow_pct": 307.1,
@@ -7111,6 +7111,7 @@
       "Closed-won MTD (Dec 1-7, all 5 pipelines): 1 deal / $0 (Mcminnville School District 40, OR - Add Ons), seven days into December -- thin so far, but December just started.",
       "HIH segment coverage (61.0%) and MQL segment coverage (50.0%) both clear the 30% flag threshold this week (last week's HIH segment coverage of 16.7% was flagged; this week's larger, more segmented HIH cohort resolved it).",
       "GSC brand lift (Phase 2.5): script exited 0. Weeks upserted: all 13 weeks in the rolling window (re-pull refreshes revision-adjusted historical data), with 2026-11-30 provisional (5/7 days settled) and 2026-11-23 now finalized. Aligned comparison not separately computed here -- see data/weekly-digest.json brand_lift.series for the week-by-week trend. YouTube and Instagram remain unavailable via the Search Analytics API (Search Console platform properties, not a credentials issue -- unchanged from prior weeks)."
-    ]
+    ],
+    "correction": "2026-12-07: HIH 41 -> 38 after dropping 3 'Subscriber User' junk form fills (new junk exclusion)."
   }
 ]
