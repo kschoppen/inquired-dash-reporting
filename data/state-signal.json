@@ -9,7 +9,7 @@
     "294 of 1937 MQA/Engaged companies (15%) have no state_st value set — shown as 'Unassigned', excluded from ranking.",
     "Product tag is a STATE POLICY / PROCUREMENT signal (which inquirED product that state's real legislation, adoption cycle, or open RFP relates to) — NOT yet which product a specific warm HubSpot account is interested in. Asked Tim (RevOps) for a company-level `primary_product_signal` rollup on 2026-09-16 — pending.",
     "All 50 states + DC now have real, WebSearch-verified policy research (2 rounds: 10 top-actionable states + a full 40-state sweep of the rest). Every claim has a real, checkable source URL — none fabricated. A handful of states (e.g. WY, VT on some dimensions) came back with an honest 'no verifiable signal found' rather than a stretched claim.",
-    "Starbridge (inquirED's buyer-intelligence tool) is now wired in: `starbridge_open_rfps` per watch state, and `top` RFP detail, come from live Starbridge Bridges (ELA RFPs, GF8 RFPs, IJ RFPs — 622 total rows scanned, 51 currently open/New or Saved). This is a real, concrete procurement signal, distinct from and stronger than state legislative policy alone.",
+    "Starbridge (inquirED's buyer-intelligence tool) is wired in: `starbridge_open_rfps` per watch state, and `top` RFP detail, come from live Starbridge Bridges (ELA RFPs, GF8 RFPs, IJ RFPs). RFP pull 2026-12-08: 1000 bridge rows scanned, 636 distinct postings after dedupe, 93 open (New or Saved, not past due). This is a real, concrete procurement signal, distinct from and stronger than state legislative policy alone.",
     "Draft outreach emails on the account drill-down are TEMPLATES generated from each account's real HubSpot signal + the state's real policy context — starting points for a rep to personalize, not finished copy.",
     "Warm Signals refresh (2026-10-26): live-pulled via listBridgeRows from the 3 [MASTER] Warm Signals bridges (GFE/IJ/Inkwell), scoped by Status (New/Saved) and sorted by triggeredAt descending, with the 90-day cutoff (>= 2026-07-28) applied client-side against each row's Added-to-Bridge value since the server-side op:added_date filter remains broken (confirmed again this run) -- 2958 rows scanned in that window (843 GFE, 605 IJ, 1510 Inkwell), of which 32 clear the Meeting_Score >= 10 quality bar (8 GFE, 7 IJ, 17 Inkwell). The 90-day window is a display-scope decision for the warm_signals_90d_total KPI only -- the per-account match (HubSpot starbridge_id = Starbridge buyerId) is NOT time-boxed and covers full bridge history; of the 70 starbridge_ids resolved across this run's 10 top_states (70 of 100 drilled-down accounts had a starbridge_id set), only 1 (Byram Hills High School / NY) currently clears the score>=10 bar, same as last run.",
     "Warm Signals refresh (2026-11-09): SKIPPED this run — Starbridge requires an OAuth authorization this unattended session could not start. warm_signals_by_state, warm_signals_90d_total (32), warm_signals_audit, and each account's warm_signal field are left at last week's values. Needs a session with Starbridge authorized to retry.",
@@ -28,11 +28,11 @@
     "watch_states": 41
   },
   "ai_summary": {
-    "state": "CT",
+    "state": "AZ",
     "product": "inkwell",
-    "headline": "CT has 1 open Starbridge RFP and 1 live Warm Signal for Inkwell, giving it the strongest combined priority score (68/100) of any watch-list state right now.",
+    "headline": "AZ has 1 open Starbridge RFP and 2 live Warm Signals for Inkwell, giving it the strongest combined priority score (74/100) of any watch-list state right now.",
     "starbridge_open_rfps": 1,
-    "note": "Picked automatically: highest priority_score (68/100, act_now tier) among all watch states as of this refresh. See Methodology below for the full formula. Recomputed by scripts/score_watch_states.py -- this pick moves on its own as scores change, never a fixed choice."
+    "note": "Picked automatically: highest priority_score (74/100, act_now tier) among all watch states as of this refresh. See Methodology below for the full formula. Recomputed by scripts/score_watch_states.py -- this pick moves on its own as scores change, never a fixed choice."
   },
   "history": [
     {
@@ -3675,6 +3675,30 @@
   ],
   "watch_states": [
     {
+      "state": "AZ",
+      "product": "inkwell",
+      "since": "2025-08",
+      "headline": "Arizona requires all K-5 teachers to earn a science-of-reading-based Literacy K-5 Endorsement starting August 1, 2025, alongside the May 2025 'Say Dyslexia' law.",
+      "sources": [
+        {
+          "title": "Literacy, K-5 Endorsement - Arizona Department of Education",
+          "url": "https://www.azed.gov/educator-certification/literacy-k-5-endorsement"
+        }
+      ],
+      "qualified": 39,
+      "actionable": 27,
+      "starbridge_open_rfps": 1,
+      "priority_score": 74,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_rfp": 18,
+        "warm_signal": 24,
+        "policy_recency": 12,
+        "hubspot_footprint": 20
+      },
+      "starbridge_open_rfps_product": 1
+    },
+    {
       "state": "CT",
       "product": "inkwell",
       "since": "2025-07",
@@ -3711,7 +3735,7 @@
       ],
       "qualified": 50,
       "actionable": 30,
-      "starbridge_open_rfps": 28,
+      "starbridge_open_rfps": 31,
       "priority_score": 62,
       "priority_tier": "act_now",
       "priority_breakdown": {
@@ -3720,81 +3744,29 @@
         "policy_recency": 12,
         "hubspot_footprint": 20
       },
-      "starbridge_open_rfps_product": 15
+      "starbridge_open_rfps_product": 18
     },
     {
-      "state": "AZ",
+      "state": "NC",
       "product": "inkwell",
-      "since": "2025-08",
-      "headline": "Arizona requires all K-5 teachers to earn a science-of-reading-based Literacy K-5 Endorsement starting August 1, 2025, alongside the May 2025 'Say Dyslexia' law.",
+      "since": "2021-04",
+      "headline": "North Carolina's 2021 Excellent Public Schools Act mandated science-of-reading K-5 instruction and funded LETRS training for ~44,000 teachers; a new ELA Standard Course of Study is approved for SY2027-28.",
       "sources": [
         {
-          "title": "Literacy, K-5 Endorsement - Arizona Department of Education",
-          "url": "https://www.azed.gov/educator-certification/literacy-k-5-endorsement"
+          "title": "North Carolina science of reading instruction bill, explained - EdNC",
+          "url": "https://www.ednc.org/2021-04-06-science-reading-bill-nc-north-carolina-instruction-explain-educators-teacherss/"
         }
       ],
-      "qualified": 39,
-      "actionable": 27,
-      "starbridge_open_rfps": 1,
-      "priority_score": 56,
+      "qualified": 28,
+      "actionable": 16,
+      "starbridge_open_rfps": 2,
+      "priority_score": 58,
       "priority_tier": "act_now",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 24,
-        "policy_recency": 12,
-        "hubspot_footprint": 20
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "WA",
-      "product": "inkwell",
-      "since": "2026-03",
-      "headline": "Washington passed HB 1295 mandating evidence-based (science-of-reading) literacy instruction for public elementary students; signed March 24, 2026, effective June 11, 2026.",
-      "sources": [
-        {
-          "title": "HB 1295 Bill Summary - Washington State Legislature",
-          "url": "https://app.leg.wa.gov/BillSummary/?BillNumber=1295&Year=2025&Initiative=false"
-        }
-      ],
-      "qualified": 52,
-      "actionable": 21,
-      "starbridge_open_rfps": 1,
-      "priority_score": 54,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
-        "policy_recency": 16,
-        "hubspot_footprint": 20
-      },
-      "starbridge_open_rfps_product": 1
-    },
-    {
-      "state": "DE",
-      "product": "gf8",
-      "since": "2026-06",
-      "headline": "Gov. Meyer signed Delaware's FY2027 budget June 30, 2026, raising early-childhood (Purchase of Care) investment to $107.3M (from $76.3M FY26), plus $8M one-time for pre-K expansion, part of a stated 40%-by-2028 public pre-K enrollment goal.",
-      "sources": [
-        {
-          "title": "Gov. Meyer Signs FY2027 Budget - State of Delaware News",
-          "url": "https://news.delaware.gov/2026/06/30/gov-meyer-signs-fy2027-budget-investing-in-education-affordability-and-opportunity/"
-        },
-        {
-          "title": "Delaware announces Early Literacy Plan - State of Delaware News",
-          "url": "https://news.delaware.gov/2025/10/10/delaware-announces-early-literacy-plan-to-strengthen-classroom-instruction/"
-        }
-      ],
-      "qualified": 4,
-      "actionable": 4,
-      "starbridge_open_rfps": 2,
-      "priority_score": 49,
-      "priority_tier": "watch",
-      "priority_breakdown": {
         "open_rfp": 24,
-        "warm_signal": 0,
-        "policy_recency": 20,
-        "hubspot_footprint": 5
+        "warm_signal": 18,
+        "policy_recency": 1,
+        "hubspot_footprint": 15
       },
       "starbridge_open_rfps_product": 2
     },
@@ -3855,6 +3827,34 @@
       "starbridge_open_rfps_product": 1
     },
     {
+      "state": "DE",
+      "product": "gf8",
+      "since": "2026-06",
+      "headline": "Gov. Meyer signed Delaware's FY2027 budget June 30, 2026, raising early-childhood (Purchase of Care) investment to $107.3M (from $76.3M FY26), plus $8M one-time for pre-K expansion, part of a stated 40%-by-2028 public pre-K enrollment goal.",
+      "sources": [
+        {
+          "title": "Gov. Meyer Signs FY2027 Budget - State of Delaware News",
+          "url": "https://news.delaware.gov/2026/06/30/gov-meyer-signs-fy2027-budget-investing-in-education-affordability-and-opportunity/"
+        },
+        {
+          "title": "Delaware announces Early Literacy Plan - State of Delaware News",
+          "url": "https://news.delaware.gov/2025/10/10/delaware-announces-early-literacy-plan-to-strengthen-classroom-instruction/"
+        }
+      ],
+      "qualified": 4,
+      "actionable": 4,
+      "starbridge_open_rfps": 1,
+      "priority_score": 43,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_rfp": 18,
+        "warm_signal": 0,
+        "policy_recency": 20,
+        "hubspot_footprint": 5
+      },
+      "starbridge_open_rfps_product": 1
+    },
+    {
       "state": "GA",
       "product": "inkwell",
       "since": "2023-03",
@@ -3879,28 +3879,28 @@
       "starbridge_open_rfps_product": 1
     },
     {
-      "state": "FL",
-      "product": "ij",
-      "since": "2023-07",
-      "headline": "Florida's State Board approved updated B.E.S.T. Standards for Social Studies in 2023, expanding civics content, full implementation from SY2023-24; next state materials adoption cycle is 2027-2028.",
+      "state": "WA",
+      "product": "inkwell",
+      "since": "2026-03",
+      "headline": "Washington passed HB 1295 mandating evidence-based (science-of-reading) literacy instruction for public elementary students; signed March 24, 2026, effective June 11, 2026.",
       "sources": [
         {
-          "title": "Florida's State Academic Standards - Social Studies, 2023",
-          "url": "https://www.fldoe.org/core/fileparse.php/20578/urlt/5-3.pdf"
+          "title": "HB 1295 Bill Summary - Washington State Legislature",
+          "url": "https://app.leg.wa.gov/BillSummary/?BillNumber=1295&Year=2025&Initiative=false"
         }
       ],
-      "qualified": 23,
-      "actionable": 17,
-      "starbridge_open_rfps": 1,
-      "priority_score": 37,
+      "qualified": 52,
+      "actionable": 21,
+      "starbridge_open_rfps": 0,
+      "priority_score": 36,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 18,
+        "open_rfp": 0,
         "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 15
+        "policy_recency": 16,
+        "hubspot_footprint": 20
       },
-      "starbridge_open_rfps_product": 1
+      "starbridge_open_rfps_product": 0
     },
     {
       "state": "IA",
@@ -3975,28 +3975,28 @@
       "starbridge_open_rfps_product": 4
     },
     {
-      "state": "NC",
+      "state": "TN",
       "product": "inkwell",
-      "since": "2021-04",
-      "headline": "North Carolina's 2021 Excellent Public Schools Act mandated science-of-reading K-5 instruction and funded LETRS training for ~44,000 teachers; a new ELA Standard Course of Study is approved for SY2027-28.",
+      "since": "2021-01",
+      "headline": "Tennessee's Literacy Success Act (enacted January 2021) requires phonics-based K-3 foundational literacy instruction with reading interventions through grade 5, and mandates districts adopt approved ELA instructional materials.",
       "sources": [
         {
-          "title": "North Carolina science of reading instruction bill, explained - EdNC",
-          "url": "https://www.ednc.org/2021-04-06-science-reading-bill-nc-north-carolina-instruction-explain-educators-teacherss/"
+          "title": "Tennessee Literacy Success Act - Comptroller",
+          "url": "https://comptroller.tn.gov/office-functions/research-and-education-accountability/prek-12-collection/literacy-success-act--lsa-.html"
         }
       ],
-      "qualified": 28,
+      "qualified": 18,
       "actionable": 16,
       "starbridge_open_rfps": 1,
       "priority_score": 34,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 18,
+        "open_rfp": 18,
+        "warm_signal": 0,
         "policy_recency": 1,
         "hubspot_footprint": 15
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 1
     },
     {
       "state": "MO",
@@ -4051,50 +4051,26 @@
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "VT",
-      "product": "inkwell",
-      "since": "2024-05",
-      "headline": "Vermont's Act 139 (May 2024) created the state's first dyslexia-screening requirement + universal K-3 reading screening; Act 72 (June 2025) extended supplemental reading instruction requirements to grades K-12.",
+      "state": "MS",
+      "product": "ij",
+      "since": "2025-08",
+      "headline": "Mississippi newly adopted social studies instructional materials for the 2025-26 school year.",
       "sources": [
         {
-          "title": "Act 139 of 2024 Annual Report",
-          "url": "https://legislature.vermont.gov/assets/Legislative-Reports/edu-act-139-improving-literacy-annual-report-2026.pdf"
-        }
-      ],
-      "qualified": 6,
-      "actionable": 5,
-      "starbridge_open_rfps": 1,
-      "priority_score": 31,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
-        "policy_recency": 8,
-        "hubspot_footprint": 5
-      },
-      "starbridge_open_rfps_product": 1
-    },
-    {
-      "state": "NM",
-      "product": "inkwell",
-      "since": "2024-02",
-      "headline": "New Mexico has a standing universal K-3 dyslexia-screening/structured-literacy law (2019 SB398); a 2024 push (SB242) to embed structured literacy into teacher-prep stalled but is expected to return.",
-      "sources": [
-        {
-          "title": "New Mexico Statutes Chapter 22A - Literacy for Children at Risk",
-          "url": "https://law.justia.com/codes/new-mexico/chapter-22a/article-1/"
+          "title": "MS Instructional Materials Matter - Social Studies Adopted Materials",
+          "url": "https://msinstructionalmaterials.org/adopted-materials/social-studies-adopted-materials/"
         }
       ],
       "qualified": 3,
-      "actionable": 3,
-      "starbridge_open_rfps": 1,
-      "priority_score": 31,
-      "priority_tier": "low_priority",
+      "actionable": 2,
+      "starbridge_open_rfps": 2,
+      "priority_score": 32,
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_rfp": 18,
         "warm_signal": 0,
-        "policy_recency": 8,
-        "hubspot_footprint": 5
+        "policy_recency": 12,
+        "hubspot_footprint": 2
       },
       "starbridge_open_rfps_product": 1
     },
@@ -4143,7 +4119,7 @@
       ],
       "qualified": 31,
       "actionable": 27,
-      "starbridge_open_rfps": 0,
+      "starbridge_open_rfps": 1,
       "priority_score": 28,
       "priority_tier": "low_priority",
       "priority_breakdown": {
@@ -4215,7 +4191,7 @@
       ],
       "qualified": 9,
       "actionable": 7,
-      "starbridge_open_rfps": 0,
+      "starbridge_open_rfps": 1,
       "priority_score": 26,
       "priority_tier": "low_priority",
       "priority_breakdown": {
@@ -4287,7 +4263,7 @@
       ],
       "qualified": 14,
       "actionable": 10,
-      "starbridge_open_rfps": 0,
+      "starbridge_open_rfps": 1,
       "priority_score": 22,
       "priority_tier": "low_priority",
       "priority_breakdown": {
@@ -4311,7 +4287,7 @@
       ],
       "qualified": 10,
       "actionable": 8,
-      "starbridge_open_rfps": 3,
+      "starbridge_open_rfps": 2,
       "priority_score": 22,
       "priority_tier": "low_priority",
       "priority_breakdown": {
@@ -4395,6 +4371,30 @@
       "starbridge_open_rfps_product": 0
     },
     {
+      "state": "FL",
+      "product": "ij",
+      "since": "2023-07",
+      "headline": "Florida's State Board approved updated B.E.S.T. Standards for Social Studies in 2023, expanding civics content, full implementation from SY2023-24; next state materials adoption cycle is 2027-2028.",
+      "sources": [
+        {
+          "title": "Florida's State Academic Standards - Social Studies, 2023",
+          "url": "https://www.fldoe.org/core/fileparse.php/20578/urlt/5-3.pdf"
+        }
+      ],
+      "qualified": 23,
+      "actionable": 17,
+      "starbridge_open_rfps": 1,
+      "priority_score": 19,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_rfp": 0,
+        "warm_signal": 0,
+        "policy_recency": 4,
+        "hubspot_footprint": 15
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
       "state": "VA",
       "product": "inkwell",
       "since": "2022-01",
@@ -4467,30 +4467,6 @@
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "TN",
-      "product": "inkwell",
-      "since": "2021-01",
-      "headline": "Tennessee's Literacy Success Act (enacted January 2021) requires phonics-based K-3 foundational literacy instruction with reading interventions through grade 5, and mandates districts adopt approved ELA instructional materials.",
-      "sources": [
-        {
-          "title": "Tennessee Literacy Success Act - Comptroller",
-          "url": "https://comptroller.tn.gov/office-functions/research-and-education-accountability/prek-12-collection/literacy-success-act--lsa-.html"
-        }
-      ],
-      "qualified": 18,
-      "actionable": 16,
-      "starbridge_open_rfps": 0,
-      "priority_score": 16,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 1,
-        "hubspot_footprint": 15
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
       "state": "ME",
       "product": "ij",
       "since": "unknown",
@@ -4511,30 +4487,6 @@
         "warm_signal": 0,
         "policy_recency": 0,
         "hubspot_footprint": 15
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "MS",
-      "product": "ij",
-      "since": "2025-08",
-      "headline": "Mississippi newly adopted social studies instructional materials for the 2025-26 school year.",
-      "sources": [
-        {
-          "title": "MS Instructional Materials Matter - Social Studies Adopted Materials",
-          "url": "https://msinstructionalmaterials.org/adopted-materials/social-studies-adopted-materials/"
-        }
-      ],
-      "qualified": 3,
-      "actionable": 2,
-      "starbridge_open_rfps": 1,
-      "priority_score": 14,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 2
       },
       "starbridge_open_rfps_product": 0
     },
@@ -4611,6 +4563,54 @@
       "starbridge_open_rfps_product": 0
     },
     {
+      "state": "VT",
+      "product": "inkwell",
+      "since": "2024-05",
+      "headline": "Vermont's Act 139 (May 2024) created the state's first dyslexia-screening requirement + universal K-3 reading screening; Act 72 (June 2025) extended supplemental reading instruction requirements to grades K-12.",
+      "sources": [
+        {
+          "title": "Act 139 of 2024 Annual Report",
+          "url": "https://legislature.vermont.gov/assets/Legislative-Reports/edu-act-139-improving-literacy-annual-report-2026.pdf"
+        }
+      ],
+      "qualified": 6,
+      "actionable": 5,
+      "starbridge_open_rfps": 0,
+      "priority_score": 13,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_rfp": 0,
+        "warm_signal": 0,
+        "policy_recency": 8,
+        "hubspot_footprint": 5
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "NM",
+      "product": "inkwell",
+      "since": "2024-02",
+      "headline": "New Mexico has a standing universal K-3 dyslexia-screening/structured-literacy law (2019 SB398); a 2024 push (SB242) to embed structured literacy into teacher-prep stalled but is expected to return.",
+      "sources": [
+        {
+          "title": "New Mexico Statutes Chapter 22A - Literacy for Children at Risk",
+          "url": "https://law.justia.com/codes/new-mexico/chapter-22a/article-1/"
+        }
+      ],
+      "qualified": 3,
+      "actionable": 3,
+      "starbridge_open_rfps": 0,
+      "priority_score": 13,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_rfp": 0,
+        "warm_signal": 0,
+        "policy_recency": 8,
+        "hubspot_footprint": 5
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
       "state": "UT",
       "product": "ij",
       "since": "2024-08",
@@ -4623,7 +4623,7 @@
       ],
       "qualified": 8,
       "actionable": 4,
-      "starbridge_open_rfps": 0,
+      "starbridge_open_rfps": 1,
       "priority_score": 13,
       "priority_tier": "low_priority",
       "priority_breakdown": {
@@ -4647,7 +4647,7 @@
       ],
       "qualified": 5,
       "actionable": 4,
-      "starbridge_open_rfps": 3,
+      "starbridge_open_rfps": 0,
       "priority_score": 9,
       "priority_tier": "low_priority",
       "priority_breakdown": {
@@ -6260,112 +6260,158 @@
     }
   },
   "starbridge_by_state": {
-    "CA": {
-      "open_rfps_total": 4,
+    "AK": {
+      "open_rfps_total": 0,
       "by_product": {
-        "ij": 2,
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 1,
+        "past_due": 2,
+        "pulled": "2026-12-08"
+      }
+    },
+    "AL": {
+      "open_rfps_total": 2,
+      "by_product": {
+        "ij": 0,
         "inkwell": 1,
         "gf8": 2
       },
       "top": [
         {
-          "buyer": "Alum Rock Union School District",
-          "product": "inkwell",
+          "buyer": "Dallas County School District",
+          "product": "gf8",
           "products": [
             "inkwell",
             "gf8"
           ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://www.arusd.org/fs/resource-manager/view/ef13ea2e-7e06-4c20-b7f2-bb43a99afcc1",
-          "summary": "NOTICE IS HEREBY GIVEN that the Alum Rock Union Elementary School District (\"District\") is seeking proposals from qualified and experienced Expanded Learning Partners to deliver focused, standards-ali"
+          "due": "2027-01-01",
+          "score": 4,
+          "url": "https://www.dallask12.org/fs/resource-manager/view/919a7162-9b80-4203-986d-6c40b458c4a5",
+          "summary": "Solicits proposals from qualified nonprofit applicant groups to establish start-up public charter schools within the Dallas County School System."
         },
         {
-          "buyer": "Bakersfield City School District",
-          "product": "ij",
-          "products": [
-            "ij"
-          ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://vendors.planetbids.com/portal/84745/bo/bo-detail/148001",
-          "summary": "The Bakersfield City School District (“District”) is issuing this Request for Statements of Qualification and Proposals (RFQP) to solicit Statements of Qualifications from experienced and qualified ve"
-        },
-        {
-          "buyer": "Madera Unified School District",
+          "buyer": "State of Alabama",
           "product": "gf8",
           "products": [
             "gf8"
           ],
-          "due": "2026-11-20",
+          "due": "2027-01-04",
           "score": 3,
-          "url": "https://www.maderausd.org/bid/rfq-no-110626-expanded-learning-enrichment-services",
-          "summary": "This RFQ seeks to prequalify vendors to deliver out-of-school-time enrichment programs. Programs may focus on Adventure, Career Discovery, Creative Arts, Sports and Fitness, or STEM. They must integra"
+          "url": "https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46226",
+          "summary": "Code: SRC0000037829 Solicitation Name: PS - RFP for Statewide Early Childhood Needs Assessment and Strategic Planning Project for ADECE Solicitation Type: Request for Proposal Request for Proposal (Si"
+        }
+      ],
+      "status": {
+        "open": 2,
+        "reached_out": 0,
+        "dismissed": 4,
+        "past_due": 2,
+        "pulled": "2026-12-08"
+      }
+    },
+    "AZ": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 1,
+        "gf8": 0
+      },
+      "top": [
+        {
+          "buyer": "Pendergast Elementary School District 92",
+          "product": "inkwell",
+          "products": [
+            "inkwell"
+          ],
+          "due": "2027-01-22",
+          "score": 5,
+          "url": "https://procurement.opengov.com/portal/pesd/projects/329798",
+          "summary": "The District seeks proposals for a comprehensive K–8 core English Language Arts curriculum for the 2027–2028 school year, aligned with Arizona standards and supporting literacy, reading comprehension,"
+        }
+      ],
+      "status": {
+        "open": 1,
+        "reached_out": 0,
+        "dismissed": 3,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "CA": {
+      "open_rfps_total": 4,
+      "by_product": {
+        "ij": 1,
+        "inkwell": 0,
+        "gf8": 3
+      },
+      "top": [
+        {
+          "buyer": "Twin Rivers Unified School District",
+          "product": "gf8",
+          "products": [
+            "gf8"
+          ],
+          "due": "2027-01-11",
+          "score": 5,
+          "url": "https://securebids.com/o/trusd/27-018",
+          "summary": "NOTICE IS HEREBY GIVEN that the Twin Rivers Unified School District (“District”) will receive up to, but not later than 9:00 a.m. on January 11, 2027, sealed proposals for the award of contract for: R"
+        },
+        {
+          "buyer": "Newport-Mesa Unified School District",
+          "product": "gf8",
+          "products": [
+            "gf8"
+          ],
+          "due": "2027-01-15",
+          "score": 3,
+          "url": "https://vendors.planetbids.com/portal/46422/bo/bo-detail/148900",
+          "summary": "The California Department of Education (CDE) Expanded Learning Opportunities Programs\n(ELOP) funding require the establishment of after school education and enrichment\nprograms. These programs are cre"
+        },
+        {
+          "buyer": "Twin Rivers Unified School District",
+          "product": "gf8",
+          "products": [
+            "gf8"
+          ],
+          "due": "2027-01-11",
+          "score": 3,
+          "url": "https://securebids.com/o/trusd/27-020",
+          "summary": "NOTICE IS HEREBY GIVEN that the Twin Rivers Unified School District (“District”) will receive up to, but not later than 9:00 a.m. on January 11, 2027, sealed proposals for the award of contract for: R"
         }
       ],
       "status": {
         "open": 4,
         "reached_out": 0,
-        "dismissed": 36,
-        "past_due": 4,
-        "pulled": "2026-11-19"
+        "dismissed": 35,
+        "past_due": 8,
+        "pulled": "2026-12-08"
       }
     },
-    "DC": {
-      "open_rfps_total": 3,
+    "CO": {
+      "open_rfps_total": 0,
       "by_product": {
         "ij": 0,
-        "inkwell": 3,
-        "gf8": 3
+        "inkwell": 0,
+        "gf8": 0
       },
-      "top": [
-        {
-          "buyer": "Kipp Dc Pcs",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-11-30",
-          "score": 5,
-          "url": "https://kippdc.quickbase.com/up/bjhewtd2d/g/rnt/ecg/va/FINAL_KIPP%20DC%20RFP_Role-Differentiated%20Structured%20Literacy%20Training%20Development%20and%20Delivery%20for%20Educators_261113.pdf",
-          "summary": "KIPP DC is soliciting proposals from qualified vendors for Role-Differentiated Structured Literacy Training Development and Delivery for Educators. The RFP can be found on KIPP DC's website at [KIPP D"
-        },
-        {
-          "buyer": "Kipp Dc Pcs",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://dcregs.dc.gov/Common/NoticeDetail.aspx?NoticeId=N147208",
-          "summary": "KIPP DC is soliciting proposals from qualified vendors for an English Language Arts Book Supplier. The RFP can be found on KIPP DC's procurement webpage. Questions must be addressed to phuong.trinh@ki"
-        },
-        {
-          "buyer": "Kipp Dc Pcs",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://kippdc.quickbase.com/up/bjhewtd2d/g/rnu/ecg/va/FINAL%20COMBINED_KIPP%20DC%20RFP_English%20Language%20Arts%20Book%20Supplier_261113.pdf",
-          "summary": "KIPP DC is soliciting proposals from qualified vendors for an English Language Arts Book Supplier. The RFP document indicates that proposals must be uploaded to KIPP DC's procurement webpage by Decemb"
-        }
-      ],
+      "top": [],
       "status": {
-        "open": 3,
-        "reached_out": 0,
-        "dismissed": 9,
+        "open": 0,
+        "reached_out": 2,
+        "dismissed": 5,
         "past_due": 1,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "MI": {
-      "open_rfps_total": 2,
+    "CT": {
+      "open_rfps_total": 1,
       "by_product": {
         "ij": 0,
         "inkwell": 1,
@@ -6373,194 +6419,96 @@
       },
       "top": [
         {
-          "buyer": "Flint Community School District",
+          "buyer": "East Hartford Public Schools",
+          "product": "inkwell",
+          "products": [
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2026-12-11",
+          "score": 5,
+          "url": "https://www.easthartford.org/departments/purchasing/bids_request_for_proposals",
+          "summary": "Seeking a comprehensive, research-based core literacy program for students in grades K–5. The program must align with the Science of Reading and Connecticut’s Right to Read requirements. For grades K–"
+        }
+      ],
+      "status": {
+        "open": 1,
+        "reached_out": 1,
+        "dismissed": 4,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "DC": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 8,
+        "past_due": 4,
+        "pulled": "2026-12-08"
+      }
+    },
+    "DE": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 1
+      },
+      "top": [
+        {
+          "buyer": "Delaware Department of Education",
+          "product": "gf8",
+          "products": [
+            "gf8"
+          ],
+          "due": "2026-12-10",
+          "score": 4,
+          "url": "https://bids.doe.k12.de.us/#viewproposal?propID=513",
+          "summary": "Applications for this competitive grant process to begin or enhance academically advanced gifted and talented programming that provides rigorous learning opportunities for students demonstrating excep"
+        }
+      ],
+      "status": {
+        "open": 1,
+        "reached_out": 0,
+        "dismissed": 3,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "FL": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 1,
+        "gf8": 0
+      },
+      "top": [
+        {
+          "buyer": "Lee County School District",
           "product": "inkwell",
           "products": [
             "inkwell"
           ],
-          "due": "2026-11-23",
-          "score": 4,
-          "url": "https://aptg.co/NCDHQk",
-          "summary": "Independent PreK–12 English language arts and mathematics instructional audit across all Flint Community Schools."
-        },
-        {
-          "buyer": "Wayne Regional Educational Service Agency",
-          "product": "gf8",
-          "products": [
-            "gf8"
-          ],
-          "due": "2027-03-03",
+          "due": "2027-01-06",
           "score": 3,
-          "url": "https://drive.google.com/file/d/1ULmWrXmVabdO7dnnLzJZUbGel9wCMTUj/view?usp=sharing",
-          "summary": "Application for providers seeking to deliver GSRP services during the 2027–2028 school year."
+          "url": "https://leeschools.bonfirehub.com/opportunities/263350",
+          "summary": "The Grants and Program Development Department is inviting qualified third-party vendors to submit proposals to deliver targeted, evidence-based instructional services, professional development, and fa"
         }
       ],
       "status": {
-        "open": 2,
-        "reached_out": 1,
-        "dismissed": 5,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "TX": {
-      "open_rfps_total": 28,
-      "by_product": {
-        "ij": 15,
-        "inkwell": 17,
-        "gf8": 19
-      },
-      "top": [
-        {
-          "buyer": "Goose Creek Consolidated Independent School District",
-          "product": "gf8",
-          "products": [
-            "inkwell",
-            "gf8",
-            "ij"
-          ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://gccisd.ionwave.net/PublicDetail.aspx?SourceType=1&bidID=293",
-          "summary": "Goose Creek CISD is requesting proposals for contracted services and related products. This is an ongoing RFP solicitation with a term ending in 2029. Online submission is preferred, but sealed hard-c"
-        },
-        {
-          "buyer": "Abilene Independent School District",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "ij"
-          ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://abileneisd.ionwave.net/PublicDetail.aspx?SourceType=1&bidID=172",
-          "summary": "The Abilene Independent School District is soliciting proposals for Professional Development/Contracted Services (Non-Instructional Related) - Consultants, Presenters, Trainers and Other Related Servi"
-        },
-        {
-          "buyer": "Abilene Independent School District",
-          "product": "ij",
-          "products": [
-            "inkwell",
-            "ij"
-          ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://abileneisd.ionwave.net/PublicDetail.aspx?SourceType=1&bidID=167",
-          "summary": "The Abilene Independent School District is soliciting proposals for Professional Development/Contracted Services (Instructional Related) - Consultants, Presenters, Trainers and Other Related Services "
-        }
-      ],
-      "status": {
-        "open": 28,
+        "open": 1,
         "reached_out": 0,
-        "dismissed": 108,
-        "past_due": 11,
-        "pulled": "2026-11-19"
-      }
-    },
-    "NY": {
-      "open_rfps_total": 8,
-      "by_product": {
-        "ij": 4,
-        "inkwell": 7,
-        "gf8": 8
-      },
-      "top": [
-        {
-          "buyer": "Mohonasen Central School District",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8",
-            "ij"
-          ],
-          "due": "2026-11-20",
-          "score": 5,
-          "url": "https://www.mohonasen.org/universal-pre-k-program-bids/",
-          "summary": "Universal pre-kindergarten (UPK) program. Program scope: the selected collaborator or collaborators will operate a full-day universal pre-kindergarten instructional program serving eligible 4-year-old"
-        },
-        {
-          "buyer": "Chappaqua Central School District",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-12-04",
-          "score": 5,
-          "url": "https://www.bidnetdirect.com/new-york/chappaquaschools/solicitations/CCSD-RFP-2026-08-Universal-Pre-Kindergarten-Program/0000442837",
-          "summary": "Chappaqua Central School District is soliciting proposals under RFP #2026-08 for its Universal Pre-Kindergarten Program. The public notice lists a publication date of November 6, 2026, and a closing d"
-        },
-        {
-          "buyer": "Bedford Central School District",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-12-07",
-          "score": 5,
-          "url": "https://www.bcsdny.org/fs/resource-manager/view/24cf4ce5-47e1-4502-b5f4-da59c3d2acc5",
-          "summary": "The Bedford Central School District is soliciting Proposals for Pre-Kindergarten services from approved licensed and/or registered Pre-Kindergarten providers. Request for Proposal documents will be av"
-        }
-      ],
-      "status": {
-        "open": 8,
-        "reached_out": 0,
-        "dismissed": 31,
-        "past_due": 13,
-        "pulled": "2026-11-19"
-      }
-    },
-    "MA": {
-      "open_rfps_total": 4,
-      "by_product": {
-        "ij": 2,
-        "inkwell": 1,
-        "gf8": 3
-      },
-      "top": [
-        {
-          "buyer": "Massachusetts Department of Elementary and Secondary Education",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8",
-            "ij"
-          ],
-          "due": "2026-12-21",
-          "score": 5,
-          "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-135338&external=true",
-          "summary": "DESE seeks a vendor or pair of vendors to support the curriculum development and professional learning for a new K-3 curriculum, which will be offered for free to Massachusetts educators. The curricul"
-        },
-        {
-          "buyer": "Massachusetts Department of Elementary and Secondary Education",
-          "product": "ij",
-          "products": [
-            "ij"
-          ],
-          "due": "2026-12-01",
-          "score": 3,
-          "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-135434&external=true",
-          "summary": "DESE is seeking one or more vendors to provide professional learning and data collection/reporting to Massachusetts educators on standards-aligned Comprehensive Health and Physical Education (CHPE), D"
-        },
-        {
-          "buyer": "Massachusetts Board of Library Commissioners",
-          "product": "gf8",
-          "products": [
-            "gf8"
-          ],
-          "due": "2026-12-18",
-          "score": 3,
-          "url": "https://www.commbuys.com/bso/external/bidDetail.sdo?docId=BD-27-1007-1007C-1007L-133436&external=true&parentUrl=close",
-          "summary": "Statewide encyclopedias, education, & early learning databases."
-        }
-      ],
-      "status": {
-        "open": 4,
-        "reached_out": 2,
-        "dismissed": 14,
-        "past_due": 6,
-        "pulled": "2026-11-19"
+        "dismissed": 7,
+        "past_due": 2,
+        "pulled": "2026-12-08"
       }
     },
     "GA": {
@@ -6580,7 +6528,7 @@
           "due": "2026-12-10",
           "score": 3,
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-55101-NONST-2027-000000205&sourceSystemType=gpr20",
-          "summary": "Fulton County Schools (FCS) invites you to submit a proposal furnishing any and all goods and/or services required for Adapted Curriculum."
+          "summary": "Provide comprehensive training and curriculum resources to special educators  who teach students on an adapted curriculum in grades k through 12+ to include  online/technology-based materials, materia"
         }
       ],
       "status": {
@@ -6588,58 +6536,23 @@
         "reached_out": 0,
         "dismissed": 3,
         "past_due": 4,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "RI": {
-      "open_rfps_total": 7,
+    "IA": {
+      "open_rfps_total": 0,
       "by_product": {
-        "ij": 3,
-        "inkwell": 4,
-        "gf8": 2
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
       },
-      "top": [
-        {
-          "buyer": "Rhode Island Department of Education",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2028-02-29",
-          "score": 5,
-          "url": "https://webprocure.proactiscloud.com/MainBidBoard/solicitation_document.pdf?ac=2&bidid=146530&bidoid=120002&oid=120002",
-          "summary": "Seeks qualified providers to deliver literacy and dyslexia endorsement and professional learning services for inclusion on Rhode Island’s Master Price Agreement provider list."
-        },
-        {
-          "buyer": "Rhode Island Department of Education",
-          "product": "inkwell",
-          "products": [
-            "inkwell"
-          ],
-          "due": "2028-12-29",
-          "score": 5,
-          "url": "https://ridop.ri.gov/vendors/bidding-opportunities",
-          "summary": "The Rhode Island Department of Education (RIDE) is soliciting proposals to provide high-quality K–12 core and/or supplemental social studies curriculum materials and accompanying professional learning"
-        },
-        {
-          "buyer": "State of Rhode Island",
-          "product": "ij",
-          "products": [
-            "ij"
-          ],
-          "due": "2028-12-29",
-          "score": 5,
-          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/143225?pagenumber=1&customerid=46&oid=120002&shorBy=r",
-          "summary": "K–12 social studies core or supplemental curriculum materials and/or professional learning services."
-        }
-      ],
+      "top": [],
       "status": {
-        "open": 7,
+        "open": 0,
         "reached_out": 0,
-        "dismissed": 1,
-        "past_due": 1,
-        "pulled": "2026-11-19"
+        "dismissed": 5,
+        "past_due": 0,
+        "pulled": "2026-12-08"
       }
     },
     "ID": {
@@ -6654,9 +6567,9 @@
           "buyer": "Idaho State Department of Education",
           "product": "inkwell",
           "products": [
+            "ij",
             "inkwell",
-            "gf8",
-            "ij"
+            "gf8"
           ],
           "due": "2026-12-18",
           "score": 5,
@@ -6681,352 +6594,164 @@
         "reached_out": 0,
         "dismissed": 1,
         "past_due": 1,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "WI": {
+    "IL": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 4,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "IN": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 3,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "KS": {
       "open_rfps_total": 1,
       "by_product": {
-        "ij": 1,
-        "inkwell": 1,
+        "ij": 0,
+        "inkwell": 0,
         "gf8": 1
       },
       "top": [
         {
-          "buyer": "Hudson School District",
-          "product": "inkwell",
+          "buyer": "Shawnee Mission School District",
+          "product": "gf8",
           "products": [
-            "inkwell",
-            "gf8",
-            "ij"
+            "gf8"
           ],
-          "due": "2026-12-15",
+          "due": "2027-01-20",
           "score": 5,
-          "url": "https://www.hudsonraiders.org/fs/resource-manager/view/d96a1cb0-51f4-4917-bb58-6b89e00c6734",
-          "summary": "A comprehensive Four-Year-Old Kindergarten (4K) instructional resource for the Hudson School District."
+          "url": "https://www.ksde.gov/docs/default-source/ec/2027-2028-kansas-preschool-pilot-(kpp)-grant-requirements-and-application-with-appendix.pdf?sfvrsn=9b8c70f6_3",
+          "summary": "Grant funding for eligible Kansas school districts and partner entities to provide preschool services, including competitive grants of up to $50,000 for initiatives improving preschool quality or avai"
+        }
+      ],
+      "status": {
+        "open": 1,
+        "reached_out": 0,
+        "dismissed": 0,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "KY": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 1,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "LA": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 1
+      },
+      "top": [
+        {
+          "buyer": "East Feliciana Parish School District",
+          "product": "gf8",
+          "products": [
+            "gf8"
+          ],
+          "due": "2027-03-29",
+          "score": 3,
+          "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2350/Efps/992000ae-a852-418b-8c9d-c6ecbc22c13e/charter-application-new-operator-2.pdf?disposition=inline",
+          "summary": "Application for new nonprofit operators seeking authorization to establish and operate a Louisiana charter school."
         }
       ],
       "status": {
         "open": 1,
         "reached_out": 0,
         "dismissed": 2,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "CT": {
-      "open_rfps_total": 1,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 1,
-        "gf8": 1
-      },
-      "top": [
-        {
-          "buyer": "East Hartford Public Schools",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-12-11",
-          "score": 5,
-          "url": "https://www.easthartford.org/departments/purchasing/bids_request_for_proposals",
-          "summary": "East Hartford Public Schools seeks proposals for a comprehensive, research-based core literacy program for students in grades K–5. The program must align with the Science of Reading and Connecticut’s "
-        }
-      ],
-      "status": {
-        "open": 1,
-        "reached_out": 1,
-        "dismissed": 4,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "NC": {
-      "open_rfps_total": 1,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 1
-      },
-      "top": [
-        {
-          "buyer": "North Carolina Division of Child Development and Early Education",
-          "product": "gf8",
-          "products": [
-            "gf8"
-          ],
-          "due": "2026-12-01",
-          "score": 5,
-          "url": "https://ncchildcare.ncdhhs.gov/Portals/0/documents/pdf/R/RFA_004-DCDEE-2026_Child_Care_Academies_11.1.26.pdf?ver=TtGUI8jDnzjNz5sbpBrPcA%253d%253d",
-          "summary": "Funding for eligible North Carolina community colleges and UNC system universities to administer Child Care Academies providing early childhood workforce training."
-        }
-      ],
-      "status": {
-        "open": 1,
-        "reached_out": 1,
-        "dismissed": 10,
         "past_due": 0,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "AL": {
-      "open_rfps_total": 3,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 1,
-        "gf8": 3
-      },
-      "top": [
-        {
-          "buyer": "Jasper City School District",
-          "product": "gf8",
-          "products": [
-            "gf8"
-          ],
-          "due": "2026-12-01",
-          "score": 4,
-          "url": "https://www.jasper.k12.al.us/fs/resource-manager/view/ac79063e-ebd5-4ec3-9905-fe6e039f341c",
-          "summary": "Solicits proposals from applicants seeking to establish and operate public charter schools in the Jasper City Schools district."
-        },
-        {
-          "buyer": "Dallas County School District",
-          "product": "gf8",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2027-01-01",
-          "score": 4,
-          "url": "https://www.dallask12.org/fs/resource-manager/view/919a7162-9b80-4203-986d-6c40b458c4a5",
-          "summary": "Solicits proposals from qualified nonprofit applicant groups to establish start-up public charter schools within the Dallas County School System."
-        },
-        {
-          "buyer": "Birmingham City School District",
-          "product": "gf8",
-          "products": [
-            "gf8"
-          ],
-          "due": "2026-12-01",
-          "score": 3,
-          "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4669/Bcs/0fdfcaf1-ddbe-4317-ac4a-c8171c5ca32a/BCS_Charter_RFP_Superintendent_Approval_Final.pdf?disposition=inline",
-          "summary": "Solicits applications for start-up public charter schools proposing to open in Birmingham City Schools in the 2028-2029 school year."
-        }
-      ],
-      "status": {
-        "open": 3,
-        "reached_out": 0,
-        "dismissed": 4,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "MS": {
-      "open_rfps_total": 1,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 1
-      },
-      "top": [
-        {
-          "buyer": "Jones County School District",
-          "product": "gf8",
-          "products": [
-            "gf8"
-          ],
-          "due": "2026-12-01",
-          "score": 5,
-          "url": "https://drive.google.com/file/d/1ECAkohtadDIQ1tWp5BFH8vx4aChTBAJz/view?usp=drive_link",
-          "summary": "In-person, on-campus professional development, coaching, and instructional support in ELA, math, and special education."
-        }
-      ],
-      "status": {
-        "open": 1,
-        "reached_out": 0,
-        "dismissed": 42,
-        "past_due": 4,
-        "pulled": "2026-11-19"
-      }
-    },
-    "WV": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 8,
-        "past_due": 3,
-        "pulled": "2026-11-19"
-      }
-    },
-    "WA": {
-      "open_rfps_total": 1,
+    "MA": {
+      "open_rfps_total": 4,
       "by_product": {
         "ij": 1,
-        "inkwell": 1,
-        "gf8": 1
+        "inkwell": 2,
+        "gf8": 4
       },
       "top": [
         {
-          "buyer": "Olympia School District 111",
+          "buyer": "Massachusetts Department of Elementary and Secondary Education",
           "product": "inkwell",
           "products": [
             "inkwell",
-            "gf8",
-            "ij"
+            "gf8"
           ],
-          "due": "2026-11-19",
+          "due": "2027-01-08",
           "score": 5,
-          "url": "https://files.smartsites.parentsquare.com/10525/osd_request_for_information_k-12_social_studies_acc.pdf",
-          "summary": "Requests sample instructional materials and pricing for K-12 social studies curricula aligned with Washington State standards; submissions may cover any portion of the grade span."
-        }
-      ],
-      "status": {
-        "open": 1,
-        "reached_out": 0,
-        "dismissed": 1,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "SC": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 15,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "NM": {
-      "open_rfps_total": 1,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 1,
-        "gf8": 1
-      },
-      "top": [
-        {
-          "buyer": "Regional Education Cooperative #9",
-          "product": "inkwell",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-11-20",
-          "score": 3,
-          "url": "",
-          "summary": "Seeks proposals for the development, administration, scoring, and reporting of a culturally and linguistically responsive assessment suite in grades kindergarten through 3rd with related training and "
-        }
-      ],
-      "status": {
-        "open": 1,
-        "reached_out": 0,
-        "dismissed": 8,
-        "past_due": 2,
-        "pulled": "2026-11-19"
-      }
-    },
-    "AK": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 1,
-        "past_due": 2,
-        "pulled": "2026-11-19"
-      }
-    },
-    "DE": {
-      "open_rfps_total": 2,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 1,
-        "gf8": 2
-      },
-      "top": [
-        {
-          "buyer": "Delaware Department of Education",
-          "product": "gf8",
-          "products": [
-            "inkwell",
-            "gf8"
-          ],
-          "due": "2026-11-19",
-          "score": 4,
-          "url": "https://bids.doe.k12.de.us/#viewproposal?propID=511",
-          "summary": "Outside school time programs. Awarded OST programs are expected to be implemented within the school and must provide opportunities for students to arrive at school one (1) hour before the regular scho"
+          "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-135776&external=true",
+          "summary": "The Department seeks a facilitator to work collaboratively with a cross-departmental team to establish and implement a phased, comprehensive plan to operationalize the updated dyslexia definition from"
         },
         {
-          "buyer": "Delaware Department of Education",
+          "buyer": "Massachusetts Department of Elementary and Secondary Education",
+          "product": "inkwell",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2026-12-21",
+          "score": 5,
+          "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-135338&external=true",
+          "summary": "Seeks a vendor or pair of vendors to support the curriculum development and professional learning for a new K-3 curriculum, which will be offered for free to Massachusetts educators, including two dis"
+        },
+        {
+          "buyer": "Massachusetts Board of Library Commissioners",
           "product": "gf8",
           "products": [
             "gf8"
           ],
-          "due": "2026-12-10",
-          "score": 4,
-          "url": "https://bids.doe.k12.de.us/#viewproposal?propID=513",
-          "summary": "Applications for this competitive grant process to begin or enhance academically advanced gifted and talented programming that provides rigorous learning opportunities for students demonstrating excep"
+          "due": "2026-12-18",
+          "score": 3,
+          "url": "https://www.commbuys.com/bso/external/bidDetail.sdo?docId=BD-27-1007-1007C-1007L-133436&external=true&parentUrl=close",
+          "summary": "Statewide encyclopedias, education, & early learning databases."
         }
       ],
       "status": {
-        "open": 2,
-        "reached_out": 0,
-        "dismissed": 3,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "TN": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 5,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "NJ": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 26,
-        "past_due": 5,
-        "pulled": "2026-11-19"
+        "open": 4,
+        "reached_out": 2,
+        "dismissed": 14,
+        "past_due": 7,
+        "pulled": "2026-12-08"
       }
     },
     "MD": {
@@ -7054,10 +6779,10 @@
           "products": [
             "gf8"
           ],
-          "due": "2026-12-04",
+          "due": "2026-12-08",
           "score": 3,
           "url": "https://emma.maryland.gov/page.aspx/en/bpm/process_manage_extranet/96394",
-          "summary": "The Board of Education of St. Mary’s County, on behalf of St. Mary’s County Public Schools, is seeking qualified consultants for school-improvement consulting and professional learning. The work serve"
+          "summary": "Seeking experienced and qualified consultants for school leadership to present and provide professional development to administrators in a comprehensive school improvement. "
         }
       ],
       "status": {
@@ -7065,40 +6790,510 @@
         "reached_out": 0,
         "dismissed": 9,
         "past_due": 4,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "VT": {
-      "open_rfps_total": 1,
+    "MI": {
+      "open_rfps_total": 2,
       "by_product": {
-        "ij": 1,
+        "ij": 0,
         "inkwell": 1,
-        "gf8": 1
+        "gf8": 2
       },
       "top": [
         {
-          "buyer": "Vermont Agency of Education",
+          "buyer": "Cesar Chavez Academy",
           "product": "inkwell",
           "products": [
             "inkwell",
-            "gf8",
+            "gf8"
+          ],
+          "due": "2026-12-09",
+          "score": 4,
+          "url": "https://drive.google.com/file/d/1ATbNuDWpEKZ112Ak1Cz0ShEjgWKFrsG2",
+          "summary": "Curriculum consulting services for Aztec Eagles Academy’s K–12 ELA and mathematics standards, curriculum, instructional resources, and assessment planning and alignment."
+        },
+        {
+          "buyer": "Wayne Regional Educational Service Agency",
+          "product": "gf8",
+          "products": [
+            "gf8"
+          ],
+          "due": "2027-03-03",
+          "score": 3,
+          "url": "https://drive.google.com/file/d/1ULmWrXmVabdO7dnnLzJZUbGel9wCMTUj/view?usp=sharing",
+          "summary": "Application for providers seeking to deliver GSRP services during the 2027–2028 school year."
+        }
+      ],
+      "status": {
+        "open": 2,
+        "reached_out": 1,
+        "dismissed": 5,
+        "past_due": 2,
+        "pulled": "2026-12-08"
+      }
+    },
+    "MN": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 3,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "MO": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 5,
+        "past_due": 2,
+        "pulled": "2026-12-08"
+      }
+    },
+    "MP": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 1,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [
+        {
+          "buyer": "Commonwealth of the Northern Mariana Islands Public School System",
+          "product": "ij",
+          "products": [
             "ij"
           ],
-          "due": "2026-11-20",
-          "score": 5,
-          "url": "",
-          "summary": "Seeking to establish contracts with one or more companies that can provide comprehensive strategic planning, implementation design,\r\nand operational support for the implementation of the AOE’s Academi"
+          "due": "2027-01-19",
+          "score": 4,
+          "url": "https://www.cnmipss.org/sites/default/files/rfp_27-002_pss_academy_coordinator_for_pss_k-12.pdf",
+          "summary": "Procures Academy Coordinator services to support implementation, coaching, technical assistance, and continuous improvement of the PSS K-12 College and Career-Connected System."
         }
       ],
       "status": {
         "open": 1,
         "reached_out": 0,
         "dismissed": 0,
-        "past_due": 1,
-        "pulled": "2026-11-19"
+        "past_due": 0,
+        "pulled": "2026-12-08"
       }
     },
-    "AZ": {
+    "MS": {
+      "open_rfps_total": 2,
+      "by_product": {
+        "ij": 1,
+        "inkwell": 2,
+        "gf8": 1
+      },
+      "top": [
+        {
+          "buyer": "George County School District",
+          "product": "inkwell",
+          "products": [
+            "inkwell"
+          ],
+          "due": "2026-12-15",
+          "score": 3,
+          "url": "https://www.centralauctionhouse.com/rfp69704775-subscription-based-online-learning-platform.html",
+          "summary": "George County School District is seeking quotes for a subscription-based online learning platform serving students in kindergarten through sixth grade. The platform is intended to supplement the distr"
+        },
+        {
+          "buyer": "Jones County School District",
+          "product": "inkwell",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2026-12-16",
+          "score": 3,
+          "url": "https://drive.google.com/file/d/1odham0JuUgoFNP4KQFVSN8Tkp08anyph/view?usp=sharing",
+          "summary": "In-person, on-campus professional development and coaching in ELA, math, science, behavioral support, and special education services for approximately 65 teachers and staff during the 2026–2027 school"
+        }
+      ],
+      "status": {
+        "open": 2,
+        "reached_out": 0,
+        "dismissed": 42,
+        "past_due": 5,
+        "pulled": "2026-12-08"
+      }
+    },
+    "MT": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 1,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "NC": {
+      "open_rfps_total": 2,
+      "by_product": {
+        "ij": 2,
+        "inkwell": 2,
+        "gf8": 2
+      },
+      "top": [
+        {
+          "buyer": "Durham Public Schools",
+          "product": "inkwell",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2027-01-07",
+          "score": 5,
+          "url": "https://evp.nc.gov/solicitations/details?id=4343afb2-40e8-f111-84e9-001dd80bcb64",
+          "summary": "Provide k-12 instructional resources."
+        },
+        {
+          "buyer": "Durham Public Schools",
+          "product": "inkwell",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2027-01-07",
+          "score": 5,
+          "url": "https://evp.nc.gov/solicitations/details/?id=4343afb2-40e8-f111-84e9-001dd80bcb64",
+          "summary": "Durham Public Schools is seeking literacy core instructional resources for grades K-5, 6-8, and/or 9-12."
+        }
+      ],
+      "status": {
+        "open": 2,
+        "reached_out": 1,
+        "dismissed": 10,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "NE": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 4,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "NH": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 1,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "NJ": {
+      "open_rfps_total": 4,
+      "by_product": {
+        "ij": 1,
+        "inkwell": 3,
+        "gf8": 2
+      },
+      "top": [
+        {
+          "buyer": "Jersey City Public Schools",
+          "product": "gf8",
+          "products": [
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2026-12-18",
+          "score": 5,
+          "url": "https://procurement.opengov.com/portal/jcboe/projects/328706",
+          "summary": "Qualified educational consulting provider to deliver research-based, standards-aligned, job-embedded instructional coaching and interactive professional development (PD) workshops in English Language "
+        },
+        {
+          "buyer": "Jersey City Public Schools",
+          "product": "inkwell",
+          "products": [
+            "inkwell"
+          ],
+          "due": "2026-12-18",
+          "score": 5,
+          "url": "https://drive.google.com/file/d/1pfNILu1iCbOlaI6lByteZs2PBkWYu3q0",
+          "summary": "Professional development and job-embedded instructional coaching in K-12 English language arts and mathematics."
+        },
+        {
+          "buyer": "Passaic Public Schools",
+          "product": "ij",
+          "products": [
+            "ij",
+            "inkwell"
+          ],
+          "due": "2026-12-09",
+          "score": 5,
+          "url": "https://procurement.opengov.com/portal/passaicschools/projects/327968",
+          "summary": "Seeking proposals from qualified providers to deliver parent education and staff professional development that strengthen support for multilingual learners. Services will address two areas: (1) family"
+        }
+      ],
+      "status": {
+        "open": 4,
+        "reached_out": 0,
+        "dismissed": 26,
+        "past_due": 6,
+        "pulled": "2026-12-08"
+      }
+    },
+    "NM": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 8,
+        "past_due": 3,
+        "pulled": "2026-12-08"
+      }
+    },
+    "NV": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 1,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "NY": {
+      "open_rfps_total": 16,
+      "by_product": {
+        "ij": 6,
+        "inkwell": 11,
+        "gf8": 15
+      },
+      "top": [
+        {
+          "buyer": "South Glens Falls Central School District",
+          "product": "inkwell",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2026-12-31",
+          "score": 5,
+          "url": "https://aptg.co/vSdMLj",
+          "summary": "Seeks an eligible agency to provide and administer a universal pre-kindergarten program for the South Glens Falls Central School District for the 2027-2028 school year."
+        },
+        {
+          "buyer": "Eastchester Union Free School District",
+          "product": "gf8",
+          "products": [
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2027-03-12",
+          "score": 5,
+          "url": "https://www.eufsdk12.org/fs/resource-manager/view/295d520c-bf82-470b-89c2-d190efbc19d9",
+          "summary": "Seeks an agency to provide a site and administer Eastchester UFSD’s Universal Pre-Kindergarten program for the 2027–2028 school year, with options to renew for up to four additional years."
+        },
+        {
+          "buyer": "Manhasset Union Free School District",
+          "product": "inkwell",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2027-01-04",
+          "score": 5,
+          "url": "https://www.manhassetschools.org/fs/resource-manager/view/00da782f-8ab9-4a19-9707-8d0d4e06db90",
+          "summary": "The Manhasset Union Free School District is procuring one or more eligible early-childhood providers to deliver a high-quality, full-day Universal Prekindergarten (UPK) program for eligible four-year-"
+        }
+      ],
+      "status": {
+        "open": 16,
+        "reached_out": 0,
+        "dismissed": 31,
+        "past_due": 17,
+        "pulled": "2026-12-08"
+      }
+    },
+    "OH": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 1,
+        "dismissed": 3,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "OK": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 2,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "OR": {
+      "open_rfps_total": 0,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 0,
+        "gf8": 0
+      },
+      "top": [],
+      "status": {
+        "open": 0,
+        "reached_out": 0,
+        "dismissed": 6,
+        "past_due": 0,
+        "pulled": "2026-12-08"
+      }
+    },
+    "PA": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 1,
+        "gf8": 1
+      },
+      "top": [
+        {
+          "buyer": "Cheltenham Township School District",
+          "product": "inkwell",
+          "products": [
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2026-12-16",
+          "score": 5,
+          "url": "https://www.cheltenham.org/fs/resource-manager/view/9a1dd418-1876-410a-abf9-7c004288137e",
+          "summary": "Cheltenham School District seeks sealed proposals to procure high-quality instructional and intervention materials for K–8 Special Education, covering literacy, mathematics, and writing. Materials mus"
+        }
+      ],
+      "status": {
+        "open": 1,
+        "reached_out": 0,
+        "dismissed": 5,
+        "past_due": 2,
+        "pulled": "2026-12-08"
+      }
+    },
+    "RI": {
+      "open_rfps_total": 7,
+      "by_product": {
+        "ij": 3,
+        "inkwell": 4,
+        "gf8": 2
+      },
+      "top": [
+        {
+          "buyer": "Rhode Island Department of Education",
+          "product": "inkwell",
+          "products": [
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2029-12-31",
+          "score": 5,
+          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/137600?pagenumber=1&customerid=46&oid=120002&shorBy=r",
+          "summary": "The Rhode Island Department of Education seeks an academic intervention system providing supplemental literacy and/or mathematics interventions."
+        },
+        {
+          "buyer": "Rhode Island Department of Education",
+          "product": "inkwell",
+          "products": [
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2028-02-29",
+          "score": 5,
+          "url": "https://webprocure.proactiscloud.com/MainBidBoard/solicitation_document.pdf?ac=2&bidid=146530&bidoid=120002&oid=120002",
+          "summary": "Seeks qualified providers to deliver literacy and dyslexia endorsement and professional learning services for inclusion on Rhode Island’s Master Price Agreement provider list."
+        },
+        {
+          "buyer": "Rhode Island Department of Education",
+          "product": "inkwell",
+          "products": [
+            "inkwell"
+          ],
+          "due": "2028-12-29",
+          "score": 5,
+          "url": "https://ridop.ri.gov/vendors/bidding-opportunities",
+          "summary": "The Rhode Island Department of Education (RIDE) is soliciting proposals to provide high-quality K–12 core and/or supplemental social studies curriculum materials and accompanying professional learning"
+        }
+      ],
+      "status": {
+        "open": 7,
+        "reached_out": 0,
+        "dismissed": 1,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "SC": {
       "open_rfps_total": 1,
       "by_product": {
         "ij": 0,
@@ -7107,23 +7302,135 @@
       },
       "top": [
         {
-          "buyer": "Catalina Foothills School District",
+          "buyer": "South Carolina Department of Education",
           "product": "gf8",
           "products": [
             "gf8"
           ],
-          "due": "2026-12-03",
-          "score": 3,
-          "url": "https://communityschools.cfsd16.org/",
-          "summary": "Seeking wide variety of individuals/firms to support a host of targeted student enrichment programs services."
+          "due": "2027-01-08",
+          "score": 5,
+          "url": "https://scpro.sc.gov/page.aspx/en/bpm/process_manage_extranet/%20%20%20%20%20%20%20108",
+          "summary": "Provide 4K/5K readiness assessments."
         }
       ],
       "status": {
         "open": 1,
         "reached_out": 0,
-        "dismissed": 3,
-        "past_due": 0,
-        "pulled": "2026-11-19"
+        "dismissed": 15,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "TN": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 1,
+        "gf8": 0
+      },
+      "top": [
+        {
+          "buyer": "Hamilton County School District",
+          "product": "inkwell",
+          "products": [
+            "inkwell"
+          ],
+          "due": "2026-12-10",
+          "score": 3,
+          "url": "https://www.bidnetdirect.com/tennessee/solicitations/open-bids/Instructional-Resources-Supplies-Software/0000443455",
+          "summary": "Hamilton County Schools is seeking vendors for instructional and library materials and supplies, science equipment and supplies, and instructional software. The contract runs from July 1, 2027, throug"
+        }
+      ],
+      "status": {
+        "open": 1,
+        "reached_out": 0,
+        "dismissed": 5,
+        "past_due": 1,
+        "pulled": "2026-12-08"
+      }
+    },
+    "TX": {
+      "open_rfps_total": 31,
+      "by_product": {
+        "ij": 18,
+        "inkwell": 24,
+        "gf8": 23
+      },
+      "top": [
+        {
+          "buyer": "Belton Independent School District",
+          "product": "inkwell",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2027-02-24",
+          "score": 5,
+          "url": "https://bisd.ionwave.net/PublicDetail.aspx?SourceType=1&bidID=533",
+          "summary": "The Belton Independent School District (“District”) invites qualified companies to submit Proposals for Instructional Materials, Supplies, Equipment and Services. Belton Independent School District ha"
+        },
+        {
+          "buyer": "Carroll Independent School District",
+          "product": "gf8",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2028-06-30",
+          "score": 5,
+          "url": "https://southlakecarroll.ionwave.net/PublicDetail.aspx?bidID=157&SourceType=1",
+          "summary": "Catalog RFP for instructional materials, supplies, books, equipment, software, and related services."
+        },
+        {
+          "buyer": "Texas Education Agency",
+          "product": "gf8",
+          "products": [
+            "ij",
+            "inkwell",
+            "gf8"
+          ],
+          "due": "2026-12-20",
+          "score": 5,
+          "url": "https://tea.bonfirehub.com/opportunities/259309",
+          "summary": "Provide qualifications for their existing content to support the\r\nprocurement, sourcing, development, and customization of fully developed, grade appropriate Open Education Resources (OER) Tier 1 High"
+        }
+      ],
+      "status": {
+        "open": 31,
+        "reached_out": 0,
+        "dismissed": 110,
+        "past_due": 15,
+        "pulled": "2026-12-08"
+      }
+    },
+    "UT": {
+      "open_rfps_total": 1,
+      "by_product": {
+        "ij": 0,
+        "inkwell": 1,
+        "gf8": 0
+      },
+      "top": [
+        {
+          "buyer": "Davis School District",
+          "product": "inkwell",
+          "products": [
+            "inkwell"
+          ],
+          "due": "2027-01-15",
+          "score": 3,
+          "url": "https://www.bidnetdirect.com/utah/solicitations/open-bids/Spanish-Dual-Language-Immersion-Curriculum-Grades-1-9/0000444969",
+          "summary": "Davis School District seeks proposals for Spanish Dual Language Immersion Curriculum for grades 1–9 under solicitation KH27-008. The procurement covers curriculum materials and program resources, and "
+        }
+      ],
+      "status": {
+        "open": 1,
+        "reached_out": 1,
+        "dismissed": 10,
+        "past_due": 2,
+        "pulled": "2026-12-08"
       }
     },
     "VA": {
@@ -7140,10 +7447,10 @@
           "products": [
             "ij"
           ],
-          "due": "2027-10-16",
+          "due": "2027-01-08",
           "score": 5,
-          "url": "https://sam.gov/workspace/contract/opp/f2c6f7f85c6544ce8b425accd4d3cbd6/view",
-          "summary": "Core Resources: Provide a systematic, explicit, research-based best practices solution that is aligned to the CCRS-L for grades K-5 and that possesses the following features: 1) Literacy Foundations a"
+          "url": "https://sam.gov/opp/627d99de80154bfd95e0c2298c5e846f/view",
+          "summary": "DoWEA seeks commercial off-the-shelf print and digital K–5 core instruction, strategic instruction, and assessment resources for students, classroom teachers, and above-school-level subject-matter exp"
         }
       ],
       "status": {
@@ -7151,10 +7458,10 @@
         "reached_out": 1,
         "dismissed": 3,
         "past_due": 2,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "UT": {
+    "VT": {
       "open_rfps_total": 0,
       "by_product": {
         "ij": 0,
@@ -7164,29 +7471,13 @@
       "top": [],
       "status": {
         "open": 0,
-        "reached_out": 1,
-        "dismissed": 10,
+        "reached_out": 0,
+        "dismissed": 0,
         "past_due": 2,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "CO": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 2,
-        "dismissed": 5,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "MN": {
+    "WA": {
       "open_rfps_total": 0,
       "by_product": {
         "ij": 0,
@@ -7197,72 +7488,42 @@
       "status": {
         "open": 0,
         "reached_out": 0,
-        "dismissed": 3,
-        "past_due": 1,
-        "pulled": "2026-11-19"
+        "dismissed": 1,
+        "past_due": 2,
+        "pulled": "2026-12-08"
       }
     },
-    "PA": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 5,
-        "past_due": 1,
-        "pulled": "2026-11-19"
-      }
-    },
-    "FL": {
+    "WI": {
       "open_rfps_total": 1,
       "by_product": {
         "ij": 1,
-        "inkwell": 0,
-        "gf8": 0
+        "inkwell": 1,
+        "gf8": 1
       },
       "top": [
         {
-          "buyer": "Early Learning Coalition of Duval",
-          "product": "ij",
+          "buyer": "Hudson School District",
+          "product": "inkwell",
           "products": [
-            "ij"
+            "ij",
+            "inkwell",
+            "gf8"
           ],
-          "due": "2026-11-30",
-          "score": 3,
-          "url": "https://www.elcduval.org/wp-content/uploads/2026/11/Grant-Details-Revised-1.pdf",
-          "summary": "Grant funding for eligible childcare centers and family childcare homes to purchase early-literacy classroom materials and resources and provide required staff training stipends."
+          "due": "2026-12-15",
+          "score": 5,
+          "url": "https://www.hudsonraiders.org/fs/resource-manager/view/d96a1cb0-51f4-4917-bb58-6b89e00c6734",
+          "summary": "A comprehensive Four-Year-Old Kindergarten (4K) instructional resource for the Hudson School District."
         }
       ],
       "status": {
         "open": 1,
         "reached_out": 0,
-        "dismissed": 7,
+        "dismissed": 2,
         "past_due": 1,
-        "pulled": "2026-11-19"
+        "pulled": "2026-12-08"
       }
     },
-    "OH": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 1,
-        "dismissed": 3,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "LA": {
+    "WV": {
       "open_rfps_total": 0,
       "by_product": {
         "ij": 0,
@@ -7273,12 +7534,12 @@
       "status": {
         "open": 0,
         "reached_out": 0,
-        "dismissed": 2,
-        "past_due": 0,
-        "pulled": "2026-11-19"
+        "dismissed": 8,
+        "past_due": 3,
+        "pulled": "2026-12-08"
       }
     },
-    "OR": {
+    "YT": {
       "open_rfps_total": 0,
       "by_product": {
         "ij": 0,
@@ -7289,169 +7550,9 @@
       "status": {
         "open": 0,
         "reached_out": 0,
-        "dismissed": 6,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "NH": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 1,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "KY": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 1,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "NE": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 4,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "IL": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 4,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "NV": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 1,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "MT": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 1,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "IN": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 3,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "MO": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 5,
-        "past_due": 2,
-        "pulled": "2026-11-19"
-      }
-    },
-    "IA": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 5,
-        "past_due": 0,
-        "pulled": "2026-11-19"
-      }
-    },
-    "OK": {
-      "open_rfps_total": 0,
-      "by_product": {
-        "ij": 0,
-        "inkwell": 0,
-        "gf8": 0
-      },
-      "top": [],
-      "status": {
-        "open": 0,
-        "reached_out": 0,
-        "dismissed": 2,
-        "past_due": 0,
-        "pulled": "2026-11-19"
+        "dismissed": 0,
+        "past_due": 1,
+        "pulled": "2026-12-08"
       }
     }
   },
