@@ -1737,6 +1737,8 @@ function renderStateSignal(d) {
   const sectionHdr = (label, color) => `<div class="section-label" style="border-left:3px solid ${color};padding-left:8px">${label}</div>`;
   const srcLinks = (sources) => (sources || []).map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.title} ↗</a>`).join(' · ');
 
+  const warmPulled = d.warm_signals_pulled || '';
+
   // Warm Signals (Starbridge board-meeting bridges) — shared rendering for a single entry
   function warmEntryHtml(w) {
     const statusClass = (w.status || '').toLowerCase();
@@ -1748,7 +1750,7 @@ function renderStateSignal(d) {
       + `<div class="ss-warm-date">${w.posted_date ? 'meeting posted ' + w.posted_date : ''} <span class="ss-warm-status ${statusClass}">${w.status}</span></div>`
       + (relevance ? `<div class="ss-warm-sub">Summarized relevance</div><ul>${relevance}</ul>` : '')
       + (w.talking_points ? `<div class="ss-warm-sub">Sales talking points</div><div class="ss-warm-talk">${w.talking_points}</div>` : '')
-      + `<div class="ss-warm-cite">Source: Starbridge bridge <code>${w.source_bridge}</code>, pulled live via listBridgeRows on 2026-09-22 (Status New/Saved, Meeting Score ≥ 10 — displayed as-is).</div>`
+      + `<div class="ss-warm-cite">Source: Starbridge bridge <code>${w.source_bridge}</code>, pulled live via listBridgeRows${warmPulled ? ' on ' + warmPulled : ''} (Status New/Saved, Meeting Score ≥ 10 — displayed as-is).</div>`
       + `</div>`;
   }
 
@@ -2037,7 +2039,7 @@ function renderStateSignal(d) {
       + card('States with signal', fmtN(product === 'all' ? filteredTop.length : filteredTop.length), '', product === 'all' ? fmtN(nt.states_with_signal) + ' states have ≥1 qualified account nationally' : 'of ' + filteredTop.length + ' ranked for this product')
       + card('Qualified accounts', fmtN(product === 'all' ? nt.qualified : topQualified), '', product === 'all' ? 'MQA + Engaged, all states' : 'top-10 states shown for this product')
       + card('Actionable now', fmtN(product === 'all' ? nt.actionable : topActionable), '', 'no sales contact in 60+ days')
-      + card('Warm signals (90d)', fmtN(d.warm_signals_90d_total || 0), '', 'board-meeting rows, Status New/Saved, Meeting Score ≥10, added last 90 days — Starbridge, live pull 2026-09-22')
+      + card('Warm signals (90d)', fmtN(d.warm_signals_90d_total || 0), '', 'board-meeting rows, Status New/Saved, Meeting Score ≥10, added last 90 days — Starbridge' + (warmPulled ? ', live pull ' + warmPulled : ''))
       + '</div>'
 
       // Map, made prominent — full-width panel above the tables (Option 1: map as primary
