@@ -26,6 +26,19 @@ just compressed to fit the new 30-point ceiling. Existing HubSpot footprint
 is untouched at max 20. Total ceiling stays 100, so the act_now/watch tier
 cutoffs below did not need to move.
 
+Rebalanced 2026-12-09 (Kelsey) to add the Adoption window ingredient (max 25,
+from the state adoption Airtable base via build_adoption_from_airtable.py):
+Open RFP 25, Warm Signals 25, Policy recency 10, HubSpot footprint 15,
+Adoption window 25 = 100. Tier cutoffs unchanged.
+
+Rebalanced again 2026-12-09 after the States Sales call (Kelsey, Jeanette, Elise):
+Starbridge RFPs leave the score (2 of 10 are relevant); Open opportunity (25) now
+counts #rfps scan items confirmed as pursued; Warm Signals split into HubSpot
+Account warmth (15) and Starbridge Board meetings (10); Adoption window (25) is scaled
+by Confidence and counts at 60% until the base row is verified. Open opportunity 25,
+Account warmth 15, Board meetings 10, Policy recency 10, HubSpot footprint 15,
+Adoption window 25 = 100. Penetration is shown, not scored.
+
 Rerun this after any refresh that changes watch_states' `actionable`,
 `since`, `starbridge_open_rfps`, or `warm_signals_by_state` values (see
 DASH_ROUTINE.md Phase 1.5).
@@ -39,8 +52,8 @@ from pathlib import Path
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "state-signal.json"
 
-ACT_NOW_MIN = 56
-WATCH_MIN = 32
+ACT_NOW_MIN = 40  # provisional 2026-12-09: was 56 before Starbridge RFPs left the score; Elise to align
+WATCH_MIN = 25  # provisional, was 32
 
 
 def open_rfps_for_product(d: dict, state: str, product: str) -> int:
@@ -61,28 +74,84 @@ def months_ago(since: str, today: date) -> int | None:
     return (today.year - year) * 12 + (today.month - month)
 
 
+ADOPT_DECISION_PTS = {"GO": 15, "Conditional GO": 12, "On list": 10, "Open market": 8, "WATCH": 6, "PASS": 0, "Not eligible": 0}
+ADOPT_YEAR_PTS = {"SY 2026-27": 7, "SY 2027-28": 5, "SY 2028-29": 2}
+
+
+ADOPT_CONFIDENCE = {"Decided": 1.0, "Tentative": 0.7, "Strategy open": 0.4}
+UNVERIFIED_FACTOR = 0.6  # Kelsey/Claude 2026-12-09: until Jeanette verifies a row, Adoption window counts at 60%
+VERIFIED_WITHIN_DAYS = 90
+
+
+def adoption_verified_factor(a: dict) -> float:
+    """Full weight only when the base row's Last verified date is within 90 days."""
+    lv = a.get("last_verified")
+    if not lv:
+        return UNVERIFIED_FACTOR
+    try:
+        y, m, dd = (int(x) for x in lv.split("-"))
+        return 1.0 if (date.today() - date(y, m, dd)).days <= VERIFIED_WITHIN_DAYS else UNVERIFIED_FACTOR
+    except ValueError:
+        return UNVERIFIED_FACTOR
+
+
+def adoption_score(d: dict, state: str, product: str) -> int:
+    """Max 25 (new 2026-12-09, Kelsey: the state adoption Airtable base is the
+    source of truth, so it is weighted heavily). Decision up to 15, selling year
+    up to 7, Marketing focus state +3. PASS / Not eligible score 0. A state with
+    no row in the base scores 0 but is never removed."""
+    a = d.get("adoption_by_state", {}).get(state, {}).get(product)
+    if not a:
+        return 0
+    pts = ADOPT_DECISION_PTS.get(a.get("decision"), 0)
+    if pts:
+        pts += ADOPT_YEAR_PTS.get(a.get("selling_year"), 0) + (3 if a.get("marketing_focus") else 0)
+        pts = min(pts, 25) * ADOPT_CONFIDENCE.get(a.get("confidence"), 0.7) * adoption_verified_factor(a)
+    return round(pts)
+
+
+def pursued_rfps(d: dict, state: str, product: str) -> int:
+    """#rfps scan items someone confirmed we are going after (rfp_pursuit_by_state,
+    built by build_rfp_pursuit.py). Pending and unconfirmed items score 0."""
+    return d.get("rfp_pursuit_by_state", {}).get(state, {}).get(product, {}).get("pursued", 0)
+
+
+def warmth_score(d: dict, state: str) -> int:
+    """Max 15. HubSpot account heat: Hot or Warm accounts in the state (warmth_by_state,
+    from build_state_warmth.py). 0 -> 0, 1 -> 3, 2-3 -> 6, 4-6 -> 9, 7-12 -> 12, 13+ -> 15."""
+    w = d.get("warmth_by_state", {}).get(state, {})
+    n = w.get("hot", 0) + w.get("warm", 0)
+    return 15 if n >= 13 else 12 if n >= 7 else 9 if n >= 4 else 6 if n >= 2 else 3 if n == 1 else 0
+
+
 def rfp_score(n: int) -> int:
     """Max 30 (was 50) -- proportionally rescaled by 0.6 from the prior
     0/30/40/50 tiers to free 20 points for the new warm-signal ingredient."""
     if n >= 4:
-        return 30
+        return 25
     if n >= 2:
-        return 24
+        return 20
     if n == 1:
-        return 18
+        return 15
     return 0
 
 
-def warm_signal_score(n: int) -> int:
+def board_meeting_score(n: int) -> int:
+    """Max 10 (was the 25-point Warm Signals ingredient). Starbridge board-meeting
+    Warm Signals for this state and product: 1 -> 5, 2+ -> 10."""
+    return 10 if n >= 2 else 5 if n == 1 else 0
+
+
+def warm_signal_score_old(n: int) -> int:
     """Max 30 (new). Same shape as rfp_score on purpose -- both are
     'how many live Starbridge signals exist for this state+product' counts,
     just from different bridges (RFP vs. Warm Signals/board-meeting)."""
     if n >= 4:
-        return 30
+        return 25
     if n >= 2:
-        return 24
+        return 20
     if n == 1:
-        return 18
+        return 15
     return 0
 
 
@@ -92,27 +161,27 @@ def recency_score(months: int | None) -> int:
     if months is None:
         return 0
     if months <= 6:
-        return 20
+        return 10
     if months <= 12:
-        return 16
-    if months <= 24:
-        return 12
-    if months <= 36:
         return 8
-    if months <= 60:
+    if months <= 24:
+        return 6
+    if months <= 36:
         return 4
+    if months <= 60:
+        return 2
     return 1
 
 
 def footprint_score(actionable: int) -> int:
     if actionable >= 20:
-        return 20
-    if actionable >= 12:
         return 15
+    if actionable >= 12:
+        return 11
     if actionable >= 6:
-        return 10
+        return 7
     if actionable >= 3:
-        return 5
+        return 4
     return 2
 
 
@@ -167,21 +236,25 @@ def main():
     warm_by_state = d.get("warm_signals_by_state", {})
 
     for w in d["watch_states"]:
-        w["starbridge_open_rfps_product"] = open_rfps_for_product(d, w["state"], w["product"])
+        w["starbridge_open_rfps_product"] = open_rfps_for_product(d, w["state"], w["product"])  # display only, not scored
         ma = months_ago(w["since"], today)
         warm_n = warm_by_state.get(w["state"], {}).get("by_product", {}).get(w["product"], 0)
-        rfp_pts = rfp_score(w["starbridge_open_rfps_product"])
-        warm_pts = warm_signal_score(warm_n)
+        rfp_pts = rfp_score(pursued_rfps(d, w["state"], w["product"]))
+        heat_pts = warmth_score(d, w["state"])
+        board_pts = board_meeting_score(warm_n)
         recency_pts = recency_score(ma)
         footprint_pts = footprint_score(w["actionable"])
-        score = rfp_pts + warm_pts + recency_pts + footprint_pts
+        adopt_pts = adoption_score(d, w["state"], w["product"])
+        score = rfp_pts + heat_pts + board_pts + recency_pts + footprint_pts + adopt_pts
         w["priority_score"] = score
         w["priority_tier"] = tier_for(score)
         w["priority_breakdown"] = {
-            "open_rfp": rfp_pts,
-            "warm_signal": warm_pts,
+            "open_opportunity": rfp_pts,
+            "account_warmth": heat_pts,
+            "board_meetings": board_pts,
             "policy_recency": recency_pts,
             "hubspot_footprint": footprint_pts,
+            "adoption_window": adopt_pts,
         }
 
     d["watch_states"].sort(key=lambda w: -w["priority_score"])

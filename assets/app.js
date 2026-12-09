@@ -21,7 +21,7 @@ const TABS = [
       sources: ["HubSpot CRM (contacts, companies, deals, HIH lead lists)", "Weekly Digest data on this dash", "Asana Editorial Calendar", "Built by the weekly-sync-refresh skill; the same data file feeds the GTM Hub Sales tab page"] } },
   { id: "state-signal", label: "State Signal (MQA)", data: "data/state-signal.json",     render: renderStateSignal,
     meta: { desc: "MQA/Engaged accounts ranked by state, cross-referenced with real, cited state curriculum/literacy policy signals (all 50 states + DC), live Starbridge RFP data, and real account-driven campaign history.", cadence: "Weekly · Mondays", next: "Sep 22, 2026",
-      sources: ["HubSpot CRM (company records — mqa_lifecycle_stage, notes_last_contacted, state_st, starbridge_id)", "State DOE / legislature sites (policy citations, via WebSearch)", "Starbridge (live RFP / buyer-intelligence Bridges)", "Starbridge (Warm Signals bridges — GFE/IJ/Inkwell, live)", "State adoption calendar (state strategy list, States Sales monthly 2026-10-14)", "Slack #rfps (confirmed procurement-stage updates, reviewed by a person)", "inquirED Fall 2025-2026 Account-Driven Campaign brief + post-mortems"] } },
+      sources: ["HubSpot CRM (company records — mqa_lifecycle_stage, notes_last_contacted, state_st, starbridge_id)", "State DOE / legislature sites (policy citations, via WebSearch)", "Starbridge (live RFP / buyer-intelligence Bridges)", "Starbridge (Warm Signals bridges — GFE/IJ/Inkwell, live)", "State adoption Airtable base (source of truth)", "Slack #rfps (confirmed procurement-stage updates, reviewed by a person)", "inquirED Fall 2025-2026 Account-Driven Campaign brief + post-mortems"] } },
   { id: "content",    label: "Content Performance", data: "data/content-performance.json", render: renderContentPerformance,
     meta: { desc: "How inquired.com content performs week to week, by product and content type: 90-day views, form submits, engagement and search clicks, with the pages that moved most. The same marketing-ops numbers as the GTM hub's Performance page, which has every page.", cadence: "Weekly · Mondays", next: "",
       sources: ["marketing-ops performance-history.json (GA4 views, form submits and engagement; Search Console clicks), written by its Page metrics Action"] } },
@@ -1625,7 +1625,7 @@ function ssLoadUsTopo() {
 
 function renderStateSignal(d) {
   charts.forEach(function(c) { c.destroy(); }); charts.length = 0;
-  let ssProduct = "all";
+  let ssProduct = "ij";
   let ssSortMkt = "score"; // 'score' (priority score, desc) | 'alpha'
   let ssSortSales = "actionable"; // 'actionable' (desc) | 'alpha'
 
@@ -1809,8 +1809,8 @@ function renderStateSignal(d) {
     let rows = topStates.filter((s) => product === 'all' || s.product === product);
     if (!rows.length) return '<p class="insight">No state policy signal identified for this product yet.</p>';
     rows = rows.slice().sort((a, b) => sortMode === 'alpha' ? a.state.localeCompare(b.state) : b.actionable - a.actionable);
-    const body = rows.map((s) => `<tr class="ss-rank" data-state="${s.state}" data-product="${s.product}"><td>${s.state}</td><td>${ssDot(s.product)}</td><td style="text-align:right">${fmtN(s.qualified)}</td><td style="text-align:right"><strong>${fmtN(s.actionable)}</strong></td><td>${adoptionCellHtml(s.state)}</td><td class="ss-dec-cell" data-dec-key="${ssDecisionKey(s.state, s.product)}">${decisionBadge(s.state, s.product)}</td></tr><tr class="ss-drawer-row"><td colspan="6"></td></tr>`).join('');
-    return `<table class="ss-dash"><thead><tr><th>State</th><th>Strongest signal</th><th>Qualified</th><th>Actionable</th><th>Next adoption</th><th>Decision</th></tr></thead><tbody id="ssTopBody">${body}</tbody></table>`;
+    const body = rows.map((s) => `<tr class="ss-rank" data-state="${s.state}" data-product="${s.product}"><td>${s.state}</td><td>${ssDot(s.product)}</td><td style="text-align:right">${fmtN(s.qualified)}</td><td style="text-align:right"><strong>${fmtN(s.actionable)}</strong></td><td style="text-align:right">${penetrationCellHtml(s.state)}</td><td>${adoptionCellHtml(s.state)}</td><td class="ss-dec-cell" data-dec-key="${ssDecisionKey(s.state, s.product)}">${decisionBadge(s.state, s.product)}</td></tr><tr class="ss-drawer-row"><td colspan="7"></td></tr>`).join('');
+    return `<table class="ss-dash"><thead><tr><th>State</th><th>Strongest signal</th><th>Qualified</th><th>Actionable</th><th>Penetration</th><th>Next adoption</th><th>Decision</th></tr></thead><tbody id="ssTopBody">${body}</tbody></table>`;
   }
 
   function watchStatesTable(product, sortMode) {
@@ -1820,12 +1820,29 @@ function renderStateSignal(d) {
     const body = rows.map((s) => {
       const rfpBadge = s.starbridge_open_rfps > 0 ? `<span class="ss-rfp-badge">${s.starbridge_open_rfps} open RFP${s.starbridge_open_rfps > 1 ? 's' : ''}</span>` : '<span class="meta-small">—</span>';
       const tierBadge = s.priority_tier ? `<span class="ss-tier-badge ss-tier-${s.priority_tier}">${SS_TIER_LABELS[s.priority_tier] || s.priority_tier}</span>` : '<span class="meta-small">—</span>';
-      return `<tr class="ss-rank ss-watch-row" data-wstate="${s.state}" data-product="${s.product}"><td>${s.state}</td><td>${tierBadge}</td><td>${ssDot(s.product)}</td><td style="text-align:right">${fmtN(s.qualified)}</td><td style="text-align:right">${fmtN(s.actionable)}</td><td style="text-align:right">${rfpBadge}</td><td>${s.since}</td><td>${adoptionCellHtml(s.state)}</td><td class="ss-dec-cell" data-dec-key="${ssDecisionKey(s.state, s.product)}">${decisionBadge(s.state, s.product)}</td></tr><tr class="ss-drawer-row"><td colspan="9"></td></tr>`;
+      return `<tr class="ss-rank ss-watch-row" data-wstate="${s.state}" data-product="${s.product}"><td>${s.state}</td><td>${tierBadge}</td><td>${ssDot(s.product)}</td><td style="text-align:right">${fmtN(s.qualified)}</td><td style="text-align:right">${fmtN(s.actionable)}</td><td>${oppCellHtml(s.state, s.product)}</td><td style="text-align:right">${penetrationCellHtml(s.state)}</td><td>${s.since}</td><td>${adoptionCellHtml(s.state)}</td><td class="ss-dec-cell" data-dec-key="${ssDecisionKey(s.state, s.product)}">${decisionBadge(s.state, s.product)}</td></tr><tr class="ss-drawer-row"><td colspan="10"></td></tr>`;
     }).join('');
-    return `<table class="ss-dash"><thead><tr><th>State</th><th>Priority</th><th>Product</th><th>Qualified</th><th>Actionable</th><th>Starbridge</th><th>Signal since</th><th>Next adoption</th><th>Decision</th></tr></thead><tbody id="ssWatchBody">${body}</tbody></table>`;
+    return `<table class="ss-dash"><thead><tr><th>State</th><th>Priority</th><th>Product</th><th>Qualified</th><th>Actionable</th><th>Open opp. (#rfps)</th><th>Penetration</th><th>Signal since</th><th>Next adoption</th><th>Decision</th></tr></thead><tbody id="ssWatchBody">${body}</tbody></table>`;
+  }
+
+  // Penetration: partner districts / district companies in HubSpot (display only, not scored).
+  function penetrationCellHtml(state) {
+    const p = (d.penetration_by_state || {})[state];
+    if (!p || !p.districts) return '<span class="meta-small">—</span>';
+    const pct = (p.rate * 100).toFixed(p.rate < 0.1 ? 1 : 0);
+    return `<span title="${p.partner_districts} partner districts of ${p.districts} district companies in HubSpot">${pct}% <span class="meta-small">(${p.partner_districts}/${p.districts})</span></span>`;
+  }
+
+  // Open opportunity: #rfps scan items someone confirmed we are going after (scored), plus pending ones (not scored).
+  function oppCellHtml(state, product) {
+    const e = ((d.rfp_pursuit_by_state || {})[state] || {})[product];
+    if (!e || !(e.pursued || e.pending)) return '<span class="meta-small">—</span>';
+    const link = e.items && e.items[0] && e.items[0].slack ? e.items[0].slack : '#';
+    return `<a class="ss-rfp-badge" href="${link}" target="_blank" rel="noopener">${e.pursued ? e.pursued + ' pursuing' : ''}${e.pursued && e.pending ? ', ' : ''}${e.pending ? e.pending + ' pending' : ''}</a>`;
   }
 
   function adoptionBadgeHtml(a) {
+    if (a.flag) return `<span class="ss-adopt-badge ss-adopt-window" title="${a.flag}">${a.next_adoption} ⚠ check</span>`;
     if (a.status === 'open') return '<span class="ss-adopt-badge ss-adopt-open">Open market</span>';
     if (a.status === 'rolling') return '<span class="ss-adopt-badge ss-adopt-rolling">Rolling</span>';
     return `<span class="ss-adopt-badge ss-adopt-window">${a.next_adoption}</span>`;
@@ -2061,7 +2078,7 @@ function renderStateSignal(d) {
       + '<div class="panel">'
       + `<h3>Top states to work (Marketing) <span class="muted">(${fmtN(mktRows.length)} states, High + Medium priority only)</span></h3>`
       + note('All 50 states + DC scanned for real, cited policy activity (state legislation, standards revisions, adoption cycles) outside the top-10 sales states, cross-referenced against live Starbridge RFP data where available. A marketing signal, not yet a sales one — no dedicated account drill-down here.')
-      + note('Sorted by a priority score (0-100) by default — see Data methodology and sources at the bottom of this tab for the full point breakdown and sources. High ≥56 pts, Medium 32-55, Low <32 (dropped from this table).')
+      + note('Sorted by a priority score (0-100) by default — see Data methodology and sources at the bottom of this tab for the full point breakdown and sources. High ≥40 pts, Medium 25-39, Low <25 (dropped from this table).')
       + '<div class="chiprow" style="margin:12px 0 10px">'
       + '<span class="meta-small" style="margin-right:6px">Sort:</span>'
       + `<button class="chip${ssSortMkt === 'score' ? ' on' : ''}" data-sort-mkt="score">Priority score</button>`
@@ -2116,7 +2133,7 @@ function renderStateSignal(d) {
     });
   }
 
-  renderBody('all');
+  renderBody('ij');
   loadDecisions();
 }
 

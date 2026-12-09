@@ -126,9 +126,28 @@ not personal contact names, are fine in this public repo).
 instead of a flat 41-state dump. Whenever a watch state's `actionable`,
 `since`, or `starbridge_open_rfps` changes, including after an
 `account-driven-researcher` write to `policy_context`/`watch_states` (Step 4),
-rerun:
+first refresh the adoption data (the state adoption Airtable base is the source
+of truth): export the Adoption opportunities table (`tbllSqK5p07le6Y5S` in base
+`appvZRVK3h5lGxQV7`) with the Airtable connector into
+`data/adoption-airtable-snapshot.json` (fields: opportunity, decision, stage,
+route, selling_year, confidence, submission_due, approval_expected,
+marketing_focus, product), then rerun:
+
+Then refresh the other two inputs and rescore, in this order:
+
+1. #rfps pursuit: export the last 14 days of the daily "RFP scan" posts in
+   https://inquired.slack.com/archives/CM7FF7TSP (the "Worth a look" items and every
+   thread reply) into `data/rfps-scan-snapshot.json` (shape: see the file), then run
+   `python3 scripts/build_rfp_pursuit.py`. Rule: an item scores only when a reply
+   explicitly says we are going after it; no confirmation within 2 days = not pursuing.
+   Read `rfp_pursuit_meta.needs_human_read` and ask Kelsey about anything listed there.
+2. HubSpot warmth and penetration: `python3 scripts/build_state_warmth.py`
+   (needs `HUBSPOT_PRIVATE_APP_TOKEN`).
 
 ```
+python3 scripts/build_adoption_from_airtable.py
+python3 scripts/build_rfp_pursuit.py
+python3 scripts/build_state_warmth.py
 python3 scripts/score_watch_states.py
 ```
 

@@ -383,9 +383,9 @@
    "built_by": {
     "skill": "state-signal-refresh",
     "routine": "Signals Update (cloud routine), Mondays 8am ET, PHASE A; policy research and the Starbridge RFP pull run through the state-signal-refresh skill on request or roughly monthly",
-    "instructions": "SIGNALS_ROUTINE.md (PHASE A), growth-marketing/skills/state-signal-refresh/SKILL.md, scripts/score_watch_states.py (priority score and tiers)"
+    "instructions": "SIGNALS_ROUTINE.md (PHASE A), growth-marketing/skills/state-signal-refresh/SKILL.md, scripts/score_watch_states.py (priority score and tiers), scripts/build_adoption_from_airtable.py, scripts/build_state_warmth.py, scripts/build_rfp_pursuit.py"
    },
-   "intro": "Which states to work this week. The Sales table ranks the 10 states with the most MQA/Engaged accounts that have had no sales contact in 60+ days; the Marketing table ranks states with a real, cited policy signal by a 0-100 priority score built from Starbridge buying signals, policy news recency, and existing HubSpot footprint.",
+   "intro": "Which states to work this week. The Sales table ranks the 10 states with the most MQA/Engaged accounts that have had no sales contact in 60+ days. The Marketing table ranks every state and product that has a cited policy signal, or that the [state adoption Airtable base](https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R) marks GO, Conditional GO, On list, Open market or a Marketing focus state, by a 0-100 priority score made of six ingredients (below). The adoption base is the team's source of truth for adoption timing and strategy. Penetration is shown beside the score but is not part of it.",
    "sources": [
     {
      "source": "HubSpot CRM (portal 4451852), companies",
@@ -394,7 +394,7 @@
     },
     {
      "source": "Starbridge RFP bridges (ELA RFPs, GF8 RFPs, IJ RFPs)",
-     "what": "Open RFPs per state and product (`starbridge_open_rfps`), with the top 3 per state by Match Score shown in the watch-state drawer",
+     "what": "Open RFPs per state and product (`starbridge_open_rfps`), with the top 3 per state by Match Score shown in the watch-state drawer Shown in the account drawer only; not scored since 2026-12-09",
      "how": "Starbridge `listBridges` to confirm IDs, then `listBridgeRows` filtered to `Status` New or Saved, then dropping rows whose Due Date is before the pull date; aggregated by `Buyer State Code` into `starbridge_by_state`. Each RFP counts once even when it sits in several bridges (matched on the RFP id, and on buyer + link + due date for the same posting entered twice). The same pull counts every row's `Status` per state: Open (New or Saved, not past due, and no Actioned row in any bridge), Reached out (any Actioned row) and Dismissed (Not Interested), shown only as context under an open RFP"
     },
     {
@@ -423,40 +423,57 @@
      "how": "Entered by hand from each campaign's post-mortem into `past_campaigns`; not touched by the weekly refresh"
     },
     {
-     "source": "State adoption calendar (state strategy list shared in the States Sales monthly, 2026-10-14)",
-     "what": "Per state and product: ELA list status, next adoption window, next step, K-12 TAM, and partner count, shown as the Next adoption column and a drawer block. Inkwell only for now (NY, IL, NC, NJ, WA, MA, CO, TN, VA, PA)",
-     "how": "Entered by hand into `adoption_by_state`; not refreshed automatically, and the list is not yet confirmed as the team source of truth. Starbridge does not track state adoptions because they are not RFPs"
+     "source": "[State adoption Airtable base](https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R) (source of truth, set 2026-12-09)",
+     "what": "Per state and product: strategy Decision (GO, Conditional GO, On list, Open market, WATCH, PASS), stage, route, selling year, submission and approval timing, and Marketing focus state, from the Adoption opportunities table (102 rows, state x product x grade band). Shown as the Next adoption column and a drawer block; also scores the Adoption window ingredient",
+     "how": "Snapshot exported with the Airtable connector into `data/adoption-airtable-snapshot.json`, then `scripts/build_adoption_from_airtable.py` writes `adoption_by_state` (strongest decision per state and product; grade bands merged). A state-product with no row in the base shows no adoption data and scores 0 there. Replaces the hand-typed Oct. 14 States Sales list"
     },
     {
-     "source": "Slack #rfps (field signal)",
-     "what": "Confirmed procurement-stage updates (submitted, in progress, passed first review round, approved on a state list, shortlisted, finalist, won, lost, stalled), shown under each state's Guru fit block",
-     "how": "A person reviews new #rfps messages, confirms each real stage update, then writes it to `field_signal_by_state` with a link to the Slack post. There is no parser, because the channel mixes updates with logistics. A signal whose product differs from the state's tag shows a warning and never changes the tag"
+     "source": "[Slack #rfps](https://inquired.slack.com/archives/CM7FF7TSP) (daily RFP scan and field signal)",
+     "what": "Daily scan of new RFPs (Worth a look / Not relevant) with a State list check from the Airtable base, plus confirmed procurement-stage updates. Worth a look items confirmed as pursued score Open opportunity",
+     "how": "The Monday routine exports the last 14 days of scans and their thread replies into `data/rfps-scan-snapshot.json`; `scripts/build_rfp_pursuit.py` applies the 2-day rule. A person reviews procurement-stage updates before they go to `field_signal_by_state`"
+    },
+    {
+     "source": "[HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list) partner and district counts",
+     "what": "Partner districts (`current_partner`) and district companies by `state_st`, for Penetration",
+     "how": "`scripts/build_state_warmth.py` (read-only, `HUBSPOT_PRIVATE_APP_TOKEN`); denominators saved in `data/state-districts-hubspot.json`"
     }
    ],
    "score_table": [
     {
-     "ingredient": "Open RFP right now",
-     "max": 30,
-     "tiers": "0 → 0 · 1 → 18 · 2-3 → 24 · 4+ → 30",
-     "source": "Starbridge RFP bridges (ELA/IJ/GF8), live via `listBridgeRows`, Status New or Saved only, and only if the Due Date is today or later. Each RFP counts once per product, even if it sits in several bridges. Counted for the entry's own product only (from `starbridge_by_state[state].by_product`), so a state's Inkwell RFPs do not score an Inquiry Journeys entry"
+     "ingredient": "Adoption window",
+     "max": 25,
+     "tiers": "Decision: GO 15 · Conditional GO 12 · On list 10 · Open market 8 · WATCH 6 · PASS and Not eligible 0. Plus selling year (only if the decision scores): SY 2026-27 +7 · SY 2027-28 +5 · SY 2028-29 +2. Plus Marketing focus state +3. Then multiplied by Confidence (Decided 100% · Tentative 70% · Strategy open 40%) and by 60% until the row's Last verified date is within 90 days",
+     "source": "[State adoption Airtable base](https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R), Adoption opportunities table (state x product x grade band; the strongest decision per state and product). Pulled into `adoption_by_state` by `scripts/build_adoption_from_airtable.py`. Provisional while rows are unverified"
     },
     {
-     "ingredient": "Starbridge signal for upcoming adoption",
-     "max": 30,
-     "tiers": "0 → 0 · 1 → 18 · 2-3 → 24 · 4+ → 30",
-     "source": "Starbridge Warm Signals bridges (GFE/IJ/Inkwell), live via `listBridgeRows`. Counted only if Meeting Score ≥10 and Status is New or Saved; anything scored lower or marked Not Interested is dropped before it reaches this table. An account with a qualifying row marked Actioned shows a Reached out flag; the flag never changes a score or rank"
+     "ingredient": "Open opportunity",
+     "max": 25,
+     "tiers": "Confirmed pursuits for this state and product: 0 → 0 · 1 → 15 · 2 → 20 · 3+ → 25. An item scores only when someone in its Slack thread explicitly says we are going after it. No confirmation within 2 days means we are not pursuing it (0). Under 2 days old and unconfirmed shows as pending (0)",
+     "source": "Daily RFP scan in [#rfps](https://inquired.slack.com/archives/CM7FF7TSP), \"Worth a look\" items and their thread replies. Read by the Monday routine into `rfp_pursuit_by_state` by `scripts/build_rfp_pursuit.py`. Replaces the Starbridge RFP count, because only about 2 of 10 Starbridge RFPs were relevant (Jeanette, 2026-12-09)"
     },
     {
-     "ingredient": "Policy news recency",
-     "max": 20,
-     "tiers": "≤6mo → 20 · ≤12mo → 16 · ≤24mo → 12 · ≤36mo → 8 · ≤60mo → 4 · older → 1",
-     "source": "WebSearch, re-run roughly monthly (not every refresh). Every claim needs a real, dated source URL or it doesn't get a since-date at all"
+     "ingredient": "Account warmth",
+     "max": 15,
+     "tiers": "Hot plus Warm accounts in the state: 0 → 0 · 1 → 3 · 2-3 → 6 · 4-6 → 9 · 7-12 → 12 · 13+ → 15. Counted for the whole state, not per product",
+     "source": "[HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list) company `mqa_signal` points (Reviewing 30, 2+ form fills 25, webinars and clicks 5-10, bonus for several signals or 10+ contacts; Hot 40+, Warm 25+) from `scripts/build_warming_watch.py`, counted by `scripts/build_state_warmth.py`. Weights were back-tested on 388 closed-deal accounts, in-sample"
     },
     {
-     "ingredient": "Existing HubSpot footprint",
-     "max": 20,
-     "tiers": "20+ accounts → 20 · 12+ → 15 · 6+ → 10 · 3+ → 5 · fewer → 2",
-     "source": "HubSpot portal 4451852: MQA/Engaged company count, no sales contact in 60+ days"
+     "ingredient": "HubSpot footprint",
+     "max": 15,
+     "tiers": "Actionable MQA/Engaged accounts in the state: 20+ → 15 · 12+ → 11 · 6+ → 7 · 3+ → 4 · fewer → 2",
+     "source": "[HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list), MQA/Engaged companies with no sales contact in 60+ days (`mqa_lifecycle_stage`, `notes_last_contacted`, `state_st`). Measures how many accounts, where warmth measures how hot they are"
+    },
+    {
+     "ingredient": "Board meetings",
+     "max": 10,
+     "tiers": "Qualifying Starbridge Warm Signals for this state and product: 0 → 0 · 1 → 5 · 2+ → 10 (Meeting Score 10+, Status New or Saved)",
+     "source": "[Starbridge](https://dashboard.starbridge.ai) Warm Signals bridges (GFE, IJ, Inkwell), live via `listBridgeRows`. Board-meeting evidence only; the HubSpot side of warmth is its own ingredient"
+    },
+    {
+     "ingredient": "Policy recency",
+     "max": 10,
+     "tiers": "Newest cited state policy signal: ≤6mo → 10 · ≤12mo → 8 · ≤24mo → 6 · ≤36mo → 4 · ≤60mo → 2 · older → 1. States added from the adoption base with no policy citation score 0",
+     "source": "State DOE and legislature sites, EdWeek, Chalkbeat and K-12 Dive, by WebSearch roughly monthly (`account-driven-researcher`, `state-signal-refresh`). Every claim needs a dated source URL. Stays live until the Airtable state briefs are validated"
     }
    ],
    "choices": [
@@ -477,12 +494,12 @@
     },
     {
      "rule": "Who gets a row in the Marketing table",
-     "value": "Every state (of 50 + DC) with a real, cited policy signal that isn't already a top-10 Sales state. No policy citation, no row, regardless of score",
+     "value": "Every state-product with a real, cited policy signal, plus every state-product the adoption base marks GO, Conditional GO, On list or Open market or flags as a Marketing focus state (Signal since shows unknown; Policy recency scores 0). A PASS, WATCH or Not eligible state with no policy signal gets no row",
      "why": "The watch list is derived from the research, not hand-picked; a state moves to the Sales table on its own once it enters the top 10"
     },
     {
      "rule": "Priority tiers",
-     "value": "High priority ≥56 pts · Medium 32-55 pts · Low <32 pts. Recomputed by `scripts/score_watch_states.py` on every refresh",
+     "value": "High 40+ · Medium 25-39 · Low under 25. Recomputed by `scripts/score_watch_states.py` on every refresh. Provisional cutoffs (were 56 and 32)",
      "why": "Turns a 41-state list into a workable shortlist for Marketing and Sales"
     },
     {
@@ -522,14 +539,18 @@
     },
     {
      "rule": "Adoption timing never removes a state",
-     "value": "A state with a closed or distant adoption keeps its row, rank, and score; the Next adoption column and drawer block add timing context only",
-     "why": "A signal is still a signal; the column shows whether the state is open now or waiting on an adoption window"
+     "value": "A state with a closed or distant adoption keeps its row and rank. Its Adoption window points are lower, and PASS or Not eligible states score 0 there, but nothing removes a state that has a policy signal",
+     "why": "A signal is still a signal; the adoption base now weights how soon and how strategically a state matters, without hiding it"
+    },
+    {
+     "rule": "Open opportunity confirmation",
+     "value": "Explicit reply in the scan's thread that we are going after an item; none within 2 days means not pursuing",
+     "why": "Starbridge RFPs were mostly irrelevant, so only a person's go decision counts (States Sales call, 2026-12-09). Vague replies are listed for a human read and score 0"
     }
    ],
    "limits": [
     "The product tag on each state is a state policy or procurement signal (which inquirED product that state's legislation, adoption cycle, or open RFP relates to), not which product a specific account is interested in. HubSpot has no company-level product rollup yet.",
     "Companies with no `state_st` value show as Unassigned and are left out of the ranking; the share is recomputed every run and shown in the tab's flags.",
-    "The Open RFP ingredient refreshes only when the policy and Starbridge RFP pass runs (on request or roughly monthly), while Warm Signals refresh every Monday, so RFP counts can be a few weeks old.",
     "`Meeting_Score` can't be filtered inside Starbridge, so it is applied after fetching, and Starbridge's scores are not bounded to its documented 1-10 range.",
     "A state with no dated policy source gets 0 recency points.",
     "Few tracked accounts carry a `starbridge_id` that matches a qualifying Warm Signal, so most Warm Signals show at the state level for districts not yet cross-checked against full HubSpot records.",
@@ -537,7 +558,47 @@
     "The Past MQA campaigns table only includes campaigns with a real post-mortem; a campaign that ran without one (Kentucky, September 2025) is absent.",
     "Reached out is Starbridge's Actioned status, set by a person on the bridge. It marks a signal someone acted on in Starbridge, not a logged call or email in HubSpot, and it does not remove an account from the list.",
     "No personal contact data from Starbridge or HubSpot appears on this tab; only institutional district and school names.",
-    "If the Airtable connection is unavailable, Decision badges stay blank; the rest of the tab still works."
+    "If the Airtable connection is unavailable, Decision badges stay blank; the rest of the tab still works.",
+    "Adoption window rows in the base are mostly unverified, so the ingredient counts at 60% until Jeanette's team verifies each row's Last verified date. A state-product with no row in the base scores 0 there.",
+    "Account warmth is counted for the whole state, because HubSpot has no company-level product rollup.",
+    "Penetration uses HubSpot district companies as the denominator. HubSpot may miss or double-count some districts, so treat the rate as a guide.",
+    "The #rfps rule reads the Slack scan once a week, so a pursuit confirmed mid-week shows on the next Monday refresh."
+   ],
+   "tiers": "High 40+ · Medium 25-39 · Low under 25 (hidden from the Marketing table). Provisional: the cutoffs were lowered from 56 and 32 when Starbridge RFPs left the score, and are for Elise and Jeanette to confirm.",
+   "example_from": "data/state-signal.json",
+   "example_keys": {
+    "adoption_window": "Adoption window",
+    "open_opportunity": "Open opportunity",
+    "account_warmth": "Account warmth",
+    "hubspot_footprint": "HubSpot footprint",
+    "board_meetings": "Board meetings",
+    "policy_recency": "Policy recency"
+   },
+   "not_scored": [
+    {
+     "item": "Penetration",
+     "how": "Partner districts divided by district companies in the state, from [HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list) (`current_partner`, company type District). Shown in the Sales and Marketing tables. The denominator is a HubSpot count in `data/state-districts-hubspot.json`, not NCES. Display only until Jeanette and Elise decide whether a low rate means opportunity or a weak foothold"
+    },
+    {
+     "item": "Starbridge RFPs",
+     "how": "Still shown in the account drawer. Not scored: about 2 of 10 are relevant (Jeanette, 2026-12-09). The scored version is the #rfps pursuit rule above"
+    },
+    {
+     "item": "Guru fit",
+     "how": "Inquiry Journeys only, shown in the state drawer from Guru cards. Not scored"
+    },
+    {
+     "item": "Field signal",
+     "how": "Confirmed procurement-stage updates from [#rfps](https://inquired.slack.com/archives/CM7FF7TSP), shown in the drawer. Not scored"
+    },
+    {
+     "item": "Airtable state briefs and state calls",
+     "how": "Not used. Jeanette has not validated them or named owners, so they are not a source of truth yet"
+    },
+    {
+     "item": "Decision buttons",
+     "how": "Actioned and Not interested are a triage record only and never change a score"
+    }
    ]
   },
   "content": {

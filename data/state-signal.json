@@ -29,11 +29,11 @@
     "watch_states": 41
   },
   "ai_summary": {
-    "state": "AZ",
-    "product": "inkwell",
-    "headline": "AZ has 1 open Starbridge RFP and 2 live Warm Signals for Inkwell, giving it the strongest combined priority score (74/100) of any watch-list state right now.",
-    "starbridge_open_rfps": 1,
-    "note": "Picked automatically: highest priority_score (74/100, act_now tier) among all watch states as of this refresh. See Methodology below for the full formula. Recomputed by scripts/score_watch_states.py -- this pick moves on its own as scores change, never a fixed choice."
+    "state": "CA",
+    "product": "gf8",
+    "headline": "CA has 3 open Starbridge RFPs and 3 live Warm Signals for Great First 8, giving it the strongest combined priority score (52/100) of any watch-list state right now.",
+    "starbridge_open_rfps": 3,
+    "note": "Picked automatically: highest priority_score (52/100, act_now tier) among all watch states as of this refresh. See Methodology below for the full formula. Recomputed by scripts/score_watch_states.py -- this pick moves on its own as scores change, never a fixed choice."
   },
   "history": [
     {
@@ -3676,6 +3676,94 @@
   ],
   "watch_states": [
     {
+      "state": "CA",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO (Marketing focus state).",
+      "sources": [],
+      "qualified": 120,
+      "actionable": 86,
+      "starbridge_open_rfps": 4,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 3,
+      "priority_score": 52,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 10,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 15
+      }
+    },
+    {
+      "state": "IL",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it Open market (Marketing focus state).",
+      "sources": [],
+      "qualified": 134,
+      "actionable": 96,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 51,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 15,
+        "board_meetings": 10,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 11
+      }
+    },
+    {
+      "state": "NJ",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it Open market (Marketing focus state).",
+      "sources": [],
+      "qualified": 128,
+      "actionable": 46,
+      "starbridge_open_rfps": 4,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 3,
+      "priority_score": 48,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 10,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 11
+      }
+    },
+    {
+      "state": "MA",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 72,
+      "actionable": 39,
+      "starbridge_open_rfps": 4,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 4,
+      "priority_score": 47,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 10,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
       "state": "AZ",
       "product": "inkwell",
       "since": "2025-08",
@@ -3689,111 +3777,39 @@
       "qualified": 39,
       "actionable": 27,
       "starbridge_open_rfps": 1,
-      "priority_score": 74,
+      "priority_score": 46,
       "priority_tier": "act_now",
       "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 24,
-        "policy_recency": 12,
-        "hubspot_footprint": 20
-      },
-      "starbridge_open_rfps_product": 1
-    },
-    {
-      "state": "CT",
-      "product": "inkwell",
-      "since": "2025-07",
-      "headline": "Connecticut's 2023 Right to Read Act required full transition to a state-approved, science-of-reading K-3 curriculum by July 2025; first-ever K-12 Social Studies standards finalized October 4, 2024.",
-      "sources": [
-        {
-          "title": "Connecticut Approved K-3 Reading Curriculum Models or Programs - CSDE",
-          "url": "https://portal.ct.gov/SDE/Academic-Office/Center-for-Literacy-Research-and-Reading-Success/Connecticut-Approved-K-3-Reading-Curricula-Programs"
-        }
-      ],
-      "qualified": 40,
-      "actionable": 30,
-      "starbridge_open_rfps": 1,
-      "priority_score": 68,
-      "priority_tier": "act_now",
-      "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 18,
-        "policy_recency": 12,
-        "hubspot_footprint": 20
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 10,
+        "policy_recency": 6,
+        "hubspot_footprint": 15,
+        "adoption_window": 9
       },
       "starbridge_open_rfps_product": 1
     },
     {
       "state": "TX",
-      "product": "ij",
-      "since": "2025-01",
-      "headline": "Texas's State Board of Education is actively revising the K-12 social studies TEKS (Texas Essential Knowledge and Skills), the standards that drive the state's next social studies instructional-materials adoption.",
-      "sources": [
-        {
-          "title": "Texas Education Agency - Social Studies",
-          "url": "https://tea.texas.gov/educators/subject-areas/social-studies/social-studies"
-        }
-      ],
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
       "qualified": 50,
       "actionable": 30,
       "starbridge_open_rfps": 31,
-      "priority_score": 62,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 24,
+      "priority_score": 46,
       "priority_tier": "act_now",
       "priority_breakdown": {
-        "open_rfp": 30,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 20
-      },
-      "starbridge_open_rfps_product": 18
-    },
-    {
-      "state": "NC",
-      "product": "inkwell",
-      "since": "2021-04",
-      "headline": "North Carolina's 2021 Excellent Public Schools Act mandated science-of-reading K-5 instruction and funded LETRS training for ~44,000 teachers; a new ELA Standard Course of Study is approved for SY2027-28.",
-      "sources": [
-        {
-          "title": "North Carolina science of reading instruction bill, explained - EdNC",
-          "url": "https://www.ednc.org/2021-04-06-science-reading-bill-nc-north-carolina-instruction-explain-educators-teacherss/"
-        }
-      ],
-      "qualified": 28,
-      "actionable": 16,
-      "starbridge_open_rfps": 2,
-      "priority_score": 58,
-      "priority_tier": "act_now",
-      "priority_breakdown": {
-        "open_rfp": 24,
-        "warm_signal": 18,
-        "policy_recency": 1,
-        "hubspot_footprint": 15
-      },
-      "starbridge_open_rfps_product": 2
-    },
-    {
-      "state": "ID",
-      "product": "inkwell",
-      "since": "unknown",
-      "headline": "Idaho requires K-3 reading curriculum aligned to the science of reading beginning SY2024-25, drawn from a state-reviewed materials list on a six-year rotating cycle (Idaho Code 33-1806(5), Literacy Achievement and Accountability Act).",
-      "sources": [
-        {
-          "title": "Idaho Code Title 33, Chapter 18",
-          "url": "https://legislature.idaho.gov/statutesrules/idstat/title33/t33ch18/sect33-1811/"
-        }
-      ],
-      "qualified": 8,
-      "actionable": 4,
-      "starbridge_open_rfps": 2,
-      "priority_score": 47,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_rfp": 24,
-        "warm_signal": 18,
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 10,
         "policy_recency": 0,
-        "hubspot_footprint": 5
-      },
-      "starbridge_open_rfps_product": 2
+        "hubspot_footprint": 15,
+        "adoption_window": 9
+      }
     },
     {
       "state": "MD",
@@ -3817,65 +3833,63 @@
       "qualified": 21,
       "actionable": 12,
       "starbridge_open_rfps": 2,
-      "priority_score": 45,
-      "priority_tier": "watch",
+      "priority_score": 44,
+      "priority_tier": "act_now",
       "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 15
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 11,
+        "adoption_window": 15
       },
       "starbridge_open_rfps_product": 1
     },
     {
-      "state": "DE",
-      "product": "gf8",
-      "since": "2026-06",
-      "headline": "Gov. Meyer signed Delaware's FY2027 budget June 30, 2026, raising early-childhood (Purchase of Care) investment to $107.3M (from $76.3M FY26), plus $8M one-time for pre-K expansion, part of a stated 40%-by-2028 public pre-K enrollment goal.",
-      "sources": [
-        {
-          "title": "Gov. Meyer Signs FY2027 Budget - State of Delaware News",
-          "url": "https://news.delaware.gov/2026/06/30/gov-meyer-signs-fy2027-budget-investing-in-education-affordability-and-opportunity/"
-        },
-        {
-          "title": "Delaware announces Early Literacy Plan - State of Delaware News",
-          "url": "https://news.delaware.gov/2025/10/10/delaware-announces-early-literacy-plan-to-strengthen-classroom-instruction/"
-        }
-      ],
-      "qualified": 4,
-      "actionable": 4,
-      "starbridge_open_rfps": 1,
-      "priority_score": 43,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
-        "policy_recency": 20,
-        "hubspot_footprint": 5
-      },
-      "starbridge_open_rfps_product": 1
-    },
-    {
-      "state": "GA",
+      "state": "PA",
       "product": "inkwell",
-      "since": "2023-03",
-      "headline": "Georgia's Early Literacy Act (HB 538, 2023) requires every K-3 classroom to use only State-Board-approved, science-of-reading-aligned materials by July 1, 2027; K-3 teacher training required by August 2025.",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 64,
+      "actionable": 43,
+      "starbridge_open_rfps": 1,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 44,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 10,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "CT",
+      "product": "inkwell",
+      "since": "2025-07",
+      "headline": "Connecticut's 2023 Right to Read Act required full transition to a state-approved, science-of-reading K-3 curriculum by July 2025; first-ever K-12 Social Studies standards finalized October 4, 2024.",
       "sources": [
         {
-          "title": "Georgia Early Literacy Changes: What Districts Need to Know",
-          "url": "https://progresslearning.com/news-blog/georgia-early-literacy-changes/"
+          "title": "Connecticut Approved K-3 Reading Curriculum Models or Programs - CSDE",
+          "url": "https://portal.ct.gov/SDE/Academic-Office/Center-for-Literacy-Research-and-Reading-Success/Connecticut-Approved-K-3-Reading-Curricula-Programs"
         }
       ],
-      "qualified": 24,
-      "actionable": 13,
+      "qualified": 40,
+      "actionable": 30,
       "starbridge_open_rfps": 1,
-      "priority_score": 37,
-      "priority_tier": "watch",
+      "priority_score": 42,
+      "priority_tier": "act_now",
       "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 15
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 5,
+        "policy_recency": 6,
+        "hubspot_footprint": 15,
+        "adoption_window": 4
       },
       "starbridge_open_rfps_product": 1
     },
@@ -3893,13 +3907,317 @@
       "qualified": 52,
       "actionable": 21,
       "starbridge_open_rfps": 0,
+      "priority_score": 42,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 8,
+        "hubspot_footprint": 15,
+        "adoption_window": 7
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "CO",
+      "product": "inkwell",
+      "since": "2024-07",
+      "headline": "Colorado's READ Act K-3 curriculum Advisory List was last updated April 3, 2026; K-12 Social Studies standards were also revised November 2022 (district implementation expected by August 2024).",
+      "sources": [
+        {
+          "title": "Advisory List of Instructional Programming - Colorado Department of Education",
+          "url": "https://www.cde.state.co.us/coloradoliteracy/advisorylistofinstructionalprogramming2020"
+        }
+      ],
+      "qualified": 28,
+      "actionable": 22,
+      "starbridge_open_rfps": 0,
+      "priority_score": 41,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 4,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "CO",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 28,
+      "actionable": 22,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 40,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 13
+      }
+    },
+    {
+      "state": "WA",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 52,
+      "actionable": 21,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 40,
+      "priority_tier": "act_now",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 13
+      }
+    },
+    {
+      "state": "NJ",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 128,
+      "actionable": 46,
+      "starbridge_open_rfps": 4,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 2,
+      "priority_score": 39,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 12
+      }
+    },
+    {
+      "state": "CT",
+      "product": "ij",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 40,
+      "actionable": 30,
+      "starbridge_open_rfps": 1,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 37,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "MA",
+      "product": "ij",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 72,
+      "actionable": 39,
+      "starbridge_open_rfps": 4,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 37,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "MI",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 60,
+      "actionable": 25,
+      "starbridge_open_rfps": 2,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 2,
+      "priority_score": 37,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "MI",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 60,
+      "actionable": 25,
+      "starbridge_open_rfps": 2,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 37,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "NY",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it Open market (Marketing focus state).",
+      "sources": [],
+      "qualified": 123,
+      "actionable": 83,
+      "starbridge_open_rfps": 16,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 11,
+      "priority_score": 37,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 15,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 7
+      }
+    },
+    {
+      "state": "TX",
+      "product": "ij",
+      "since": "2025-01",
+      "headline": "Texas's State Board of Education is actively revising the K-12 social studies TEKS (Texas Essential Knowledge and Skills), the standards that drive the state's next social studies instructional-materials adoption.",
+      "sources": [
+        {
+          "title": "Texas Education Agency - Social Studies",
+          "url": "https://tea.texas.gov/educators/subject-areas/social-studies/social-studies"
+        }
+      ],
+      "qualified": 50,
+      "actionable": 30,
+      "starbridge_open_rfps": 31,
       "priority_score": 36,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 16,
-        "hubspot_footprint": 20
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 15,
+        "adoption_window": 3
+      },
+      "starbridge_open_rfps_product": 18
+    },
+    {
+      "state": "OH",
+      "product": "ij",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 37,
+      "actionable": 28,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 36,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 5,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "WI",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 67,
+      "actionable": 43,
+      "starbridge_open_rfps": 1,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 36,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 9
+      }
+    },
+    {
+      "state": "OR",
+      "product": "ij",
+      "since": "2024-06",
+      "headline": "Oregon adopted new K-12 Social Science Standards in June 2024, with its instructional-materials review completed in 2025 and 2026 set as the required implementation year.",
+      "sources": [
+        {
+          "title": "Oregon Dept. of Education - Social Sciences Standards",
+          "url": "https://www.oregon.gov/ode/educator-resources/standards/socialsciences/pages/default.aspx"
+        },
+        {
+          "title": "Oregon Dept. of Education - Adopted Instructional Materials",
+          "url": "https://www.oregon.gov/ode/educator-resources/teachingcontent/instructional-materials/pages/adopted-instructional-materials.aspx"
+        }
+      ],
+      "qualified": 47,
+      "actionable": 35,
+      "starbridge_open_rfps": 0,
+      "priority_score": 35,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 4,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
       },
       "starbridge_open_rfps_product": 0
     },
@@ -3917,63 +4235,139 @@
       "qualified": 48,
       "actionable": 39,
       "starbridge_open_rfps": 0,
-      "priority_score": 36,
+      "priority_score": 35,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 16,
-        "hubspot_footprint": 20
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "NH",
-      "product": "inkwell",
-      "since": "2024-07",
-      "headline": "New Hampshire RSA 189:53 (amended 2024) requires every district provide evidence-based, science-of-reading K-5 literacy instruction, effective July 1, 2027.",
-      "sources": [
-        {
-          "title": "Section 189:53 Literacy Skill Development in Elementary Grades - NH General Court",
-          "url": "https://gc.nh.gov/rsa/html/XV/189/189-53.htm"
-        }
-      ],
-      "qualified": 12,
-      "actionable": 10,
-      "starbridge_open_rfps": 0,
-      "priority_score": 36,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 18,
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
         "policy_recency": 8,
-        "hubspot_footprint": 10
+        "hubspot_footprint": 15,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "RI",
+      "state": "NC",
       "product": "inkwell",
-      "since": "2019-07",
-      "headline": "Rhode Island's Right to Read Act (2019) hit implementation deadlines 2023-2024 requiring educator-prep programs prove Science of Reading/Structured Literacy training; revised K-12 social studies standards endorsed Feb 2023.",
+      "since": "2021-04",
+      "headline": "North Carolina's 2021 Excellent Public Schools Act mandated science-of-reading K-5 instruction and funded LETRS training for ~44,000 teachers; a new ELA Standard Course of Study is approved for SY2027-28.",
       "sources": [
         {
-          "title": "The Rhode Island Right to Read Act - RIDE",
-          "url": "https://ride.ri.gov/instruction-assessment/literacy/rhode-island-right-read-act"
+          "title": "North Carolina science of reading instruction bill, explained - EdNC",
+          "url": "https://www.ednc.org/2021-04-06-science-reading-bill-nc-north-carolina-instruction-explain-educators-teacherss/"
         }
       ],
-      "qualified": 5,
-      "actionable": 5,
-      "starbridge_open_rfps": 7,
-      "priority_score": 36,
+      "qualified": 28,
+      "actionable": 16,
+      "starbridge_open_rfps": 2,
+      "priority_score": 34,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 30,
-        "warm_signal": 0,
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 5,
         "policy_recency": 1,
-        "hubspot_footprint": 5
+        "hubspot_footprint": 11,
+        "adoption_window": 11
       },
-      "starbridge_open_rfps_product": 4
+      "starbridge_open_rfps_product": 2
+    },
+    {
+      "state": "MA",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it Open market (Marketing focus state).",
+      "sources": [],
+      "qualified": 72,
+      "actionable": 39,
+      "starbridge_open_rfps": 4,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 2,
+      "priority_score": 34,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 7
+      }
+    },
+    {
+      "state": "OH",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 37,
+      "actionable": 28,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 34,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 13
+      }
+    },
+    {
+      "state": "PA",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 64,
+      "actionable": 43,
+      "starbridge_open_rfps": 1,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 34,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "KS",
+      "product": "inkwell",
+      "since": "2024-04",
+      "headline": "Kansas SB 438 (the Kansas Blueprint for Literacy), signed April 25, 2024, bans three-cueing and visual-memory-based reading materials in K-12 classrooms effective July 1, 2025.",
+      "sources": [
+        {
+          "title": "Governor Kelly Signs Bipartisan Bill Establishing the Kansas Blueprint for Literacy",
+          "url": "https://governor.kansas.gov/governor-kelly-signs-bipartisan-bill-establishing-the-kansas-blueprint-for-literacy/"
+        },
+        {
+          "title": "2024 Session Laws of Kansas, Chapter 82: Senate Bill 438",
+          "url": "https://www.sos.ks.gov/publications/sessionlaws/2024/Chapter-82-SB-438.html"
+        }
+      ],
+      "qualified": 31,
+      "actionable": 27,
+      "starbridge_open_rfps": 1,
+      "priority_score": 33,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 0,
+        "policy_recency": 4,
+        "hubspot_footprint": 15,
+        "adoption_window": 5
+      },
+      "starbridge_open_rfps_product": 0
     },
     {
       "state": "TN",
@@ -3989,13 +4383,15 @@
       "qualified": 18,
       "actionable": 16,
       "starbridge_open_rfps": 1,
-      "priority_score": 34,
+      "priority_score": 31,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 0,
         "policy_recency": 1,
-        "hubspot_footprint": 15
+        "hubspot_footprint": 11,
+        "adoption_window": 10
       },
       "starbridge_open_rfps_product": 1
     },
@@ -4017,141 +4413,207 @@
       "qualified": 27,
       "actionable": 23,
       "starbridge_open_rfps": 0,
-      "priority_score": 32,
+      "priority_score": 31,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 20
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 15,
+        "adoption_window": 4
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "IN",
-      "product": "ij",
-      "since": "2023-06",
-      "headline": "Indiana approved streamlined K-8 Social Studies standards June 7, 2023 (C3-Framework-aligned); HEA 1558 created a mandatory PreK-5 literacy endorsement (new licenses after June 30, 2025) and SB1 (2024) tied 3rd-grade promotion to IREAD-3.",
-      "sources": [
-        {
-          "title": "Indiana officials approve new streamlined K-12 education standards",
-          "url": "https://indianacapitalchronicle.com/2023/06/08/indiana-officials-approve-new-streamlined-k-12-education-standards/"
-        }
-      ],
-      "qualified": 12,
-      "actionable": 8,
+      "state": "KY",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 54,
+      "actionable": 49,
       "starbridge_open_rfps": 0,
-      "priority_score": 32,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 31,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 18,
-        "policy_recency": 4,
-        "hubspot_footprint": 10
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "VA",
+      "product": "inkwell",
+      "since": "2022-01",
+      "headline": "The Virginia Literacy Act (2022, expanded 2023) requires K-8 literacy instruction aligned with science-based reading research; divisions had to implement approved evidence-based core K-3/4-5 programs by SY2024-25.",
+      "sources": [
+        {
+          "title": "Virginia Literacy Act - VDOE",
+          "url": "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/literacy/virginia-literacy-act"
+        }
+      ],
+      "qualified": 28,
+      "actionable": 17,
+      "starbridge_open_rfps": 1,
+      "priority_score": 30,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 11,
+        "adoption_window": 8
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "MS",
-      "product": "ij",
-      "since": "2025-08",
-      "headline": "Mississippi newly adopted social studies instructional materials for the 2025-26 school year.",
-      "sources": [
-        {
-          "title": "MS Instructional Materials Matter - Social Studies Adopted Materials",
-          "url": "https://msinstructionalmaterials.org/adopted-materials/social-studies-adopted-materials/"
-        }
-      ],
-      "qualified": 3,
-      "actionable": 2,
-      "starbridge_open_rfps": 2,
-      "priority_score": 32,
+      "state": "VA",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 28,
+      "actionable": 17,
+      "starbridge_open_rfps": 1,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 30,
       "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 18,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 2
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "GA",
+      "product": "inkwell",
+      "since": "2023-03",
+      "headline": "Georgia's Early Literacy Act (HB 538, 2023) requires every K-3 classroom to use only State-Board-approved, science-of-reading-aligned materials by July 1, 2027; K-3 teacher training required by August 2025.",
+      "sources": [
+        {
+          "title": "Georgia Early Literacy Changes: What Districts Need to Know",
+          "url": "https://progresslearning.com/news-blog/georgia-early-literacy-changes/"
+        }
+      ],
+      "qualified": 24,
+      "actionable": 13,
+      "starbridge_open_rfps": 1,
+      "priority_score": 29,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 11,
+        "adoption_window": 4
       },
       "starbridge_open_rfps_product": 1
     },
     {
-      "state": "OR",
+      "state": "MD",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 21,
+      "actionable": 12,
+      "starbridge_open_rfps": 2,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 29,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 6
+      }
+    },
+    {
+      "state": "OH",
+      "product": "inkwell",
+      "since": "2023",
+      "headline": "Ohio's 2023 House Bill 33 required every district adopt a state-approved, science-of-reading-aligned core ELA curriculum for PreK-5 by SY2024-25, backed by $168M, and banned three-cueing.",
+      "sources": [
+        {
+          "title": "Updated list of approved core curriculum - Ohio Dept of Education and Workforce",
+          "url": "https://education.ohio.gov/Media/Ed-Connection/March-4-2024/Updated-list-of-approved-core-curriculum-and-instr?feed=NewsletterRSS"
+        }
+      ],
+      "qualified": 37,
+      "actionable": 28,
+      "starbridge_open_rfps": 0,
+      "priority_score": 27,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 15,
+        "adoption_window": 4
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "NC",
       "product": "ij",
-      "since": "2024-06",
-      "headline": "Oregon adopted new K-12 Social Science Standards in June 2024, with its instructional-materials review completed in 2025 and 2026 set as the required implementation year.",
-      "sources": [
-        {
-          "title": "Oregon Dept. of Education - Social Sciences Standards",
-          "url": "https://www.oregon.gov/ode/educator-resources/standards/socialsciences/pages/default.aspx"
-        },
-        {
-          "title": "Oregon Dept. of Education - Adopted Instructional Materials",
-          "url": "https://www.oregon.gov/ode/educator-resources/teachingcontent/instructional-materials/pages/adopted-instructional-materials.aspx"
-        }
-      ],
-      "qualified": 47,
-      "actionable": 35,
-      "starbridge_open_rfps": 0,
-      "priority_score": 28,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 8,
-        "hubspot_footprint": 20
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "KS",
-      "product": "inkwell",
-      "since": "2024-04",
-      "headline": "Kansas SB 438 (the Kansas Blueprint for Literacy), signed April 25, 2024, bans three-cueing and visual-memory-based reading materials in K-12 classrooms effective July 1, 2025.",
-      "sources": [
-        {
-          "title": "Governor Kelly Signs Bipartisan Bill Establishing the Kansas Blueprint for Literacy",
-          "url": "https://governor.kansas.gov/governor-kelly-signs-bipartisan-bill-establishing-the-kansas-blueprint-for-literacy/"
-        },
-        {
-          "title": "2024 Session Laws of Kansas, Chapter 82: Senate Bill 438",
-          "url": "https://www.sos.ks.gov/publications/sessionlaws/2024/Chapter-82-SB-438.html"
-        }
-      ],
-      "qualified": 31,
-      "actionable": 27,
-      "starbridge_open_rfps": 1,
-      "priority_score": 28,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 8,
-        "hubspot_footprint": 20
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "CO",
-      "product": "inkwell",
-      "since": "2024-07",
-      "headline": "Colorado's READ Act K-3 curriculum Advisory List was last updated April 3, 2026; K-12 Social Studies standards were also revised November 2022 (district implementation expected by August 2024).",
-      "sources": [
-        {
-          "title": "Advisory List of Instructional Programming - Colorado Department of Education",
-          "url": "https://www.cde.state.co.us/coloradoliteracy/advisorylistofinstructionalprogramming2020"
-        }
-      ],
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
       "qualified": 28,
-      "actionable": 22,
-      "starbridge_open_rfps": 0,
-      "priority_score": 28,
-      "priority_tier": "low_priority",
+      "actionable": 16,
+      "starbridge_open_rfps": 2,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 2,
+      "priority_score": 27,
+      "priority_tier": "watch",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 8,
-        "hubspot_footprint": 20
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "SC",
+      "product": "inkwell",
+      "since": "2024-12",
+      "headline": "South Carolina's Act 114 (amending the Read to Succeed Act) requires K-5 reading instruction aligned to the science of reading, bans the three-cueing method, and adds reading screening three times a year; the 2024-25 State Reading Plan implementing it was published December 2024.",
+      "sources": [
+        {
+          "title": "SC Dept. of Education - 2024-25 State Reading Plan (Act 114)",
+          "url": "https://ed.sc.gov/instruction/early-learning-and-literacy/read-to-succeed/reading-plans-state-district-and-school/2024-2025-sc-state-reading-plan/"
+        }
+      ],
+      "qualified": 14,
+      "actionable": 10,
+      "starbridge_open_rfps": 1,
+      "priority_score": 25,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 7,
+        "adoption_window": 9
       },
       "starbridge_open_rfps_product": 0
     },
@@ -4169,135 +4631,65 @@
       "qualified": 15,
       "actionable": 11,
       "starbridge_open_rfps": 0,
-      "priority_score": 26,
+      "priority_score": 24,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 16,
-        "hubspot_footprint": 10
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 0,
+        "policy_recency": 8,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "LA",
+      "state": "NH",
       "product": "inkwell",
-      "since": "2026-04",
-      "headline": "Louisiana's BESE approved revised K-12 English Language Arts standards on April 13, 2026, with stronger phonics/science-of-reading emphasis, effective the 2027-2028 school year.",
+      "since": "2024-07",
+      "headline": "New Hampshire RSA 189:53 (amended 2024) requires every district provide evidence-based, science-of-reading K-5 literacy instruction, effective July 1, 2027.",
       "sources": [
         {
-          "title": "Louisiana Strengthens Classroom Focus on the Science of Reading (LDOE)",
-          "url": "https://doe.louisiana.gov/about/news-releases/release/2026/04/13/louisiana-strengthens-classroom-focus-on-the-science-of-reading--grammar--and-cursive-writing"
+          "title": "Section 189:53 Literacy Skill Development in Elementary Grades - NH General Court",
+          "url": "https://gc.nh.gov/rsa/html/XV/189/189-53.htm"
         }
       ],
-      "qualified": 9,
-      "actionable": 7,
-      "starbridge_open_rfps": 1,
-      "priority_score": 26,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 16,
-        "hubspot_footprint": 10
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "OH",
-      "product": "inkwell",
-      "since": "2023",
-      "headline": "Ohio's 2023 House Bill 33 required every district adopt a state-approved, science-of-reading-aligned core ELA curriculum for PreK-5 by SY2024-25, backed by $168M, and banned three-cueing.",
-      "sources": [
-        {
-          "title": "Updated list of approved core curriculum - Ohio Dept of Education and Workforce",
-          "url": "https://education.ohio.gov/Media/Ed-Connection/March-4-2024/Updated-list-of-approved-core-curriculum-and-instr?feed=NewsletterRSS"
-        }
-      ],
-      "qualified": 37,
-      "actionable": 28,
+      "qualified": 12,
+      "actionable": 10,
       "starbridge_open_rfps": 0,
       "priority_score": 24,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 5,
         "policy_recency": 4,
-        "hubspot_footprint": 20
+        "hubspot_footprint": 7,
+        "adoption_window": 5
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "MT",
-      "product": "inkwell",
-      "since": "2025-11",
-      "headline": "Montana's Board of Public Education adopted new ELA and Literacy Content Standards in November 2025, mandatory implementation by July 2027.",
-      "sources": [
-        {
-          "title": "Montana OPI - English Language Arts and Literacy Standards",
-          "url": "https://opi.mt.gov/Educators/Teaching-Learning/K-12-Content-Standards/English-Language-Arts-Literacy-Standards"
-        }
-      ],
-      "qualified": 6,
+      "state": "HI",
+      "product": "ij",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 10,
       "actionable": 6,
       "starbridge_open_rfps": 0,
-      "priority_score": 22,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 23,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 10
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "SC",
-      "product": "inkwell",
-      "since": "2024-12",
-      "headline": "South Carolina's Act 114 (amending the Read to Succeed Act) requires K-5 reading instruction aligned to the science of reading, bans the three-cueing method, and adds reading screening three times a year; the 2024-25 State Reading Plan implementing it was published December 2024.",
-      "sources": [
-        {
-          "title": "SC Dept. of Education - 2024-25 State Reading Plan (Act 114)",
-          "url": "https://ed.sc.gov/instruction/early-learning-and-literacy/read-to-succeed/reading-plans-state-district-and-school/2024-2025-sc-state-reading-plan/"
-        }
-      ],
-      "qualified": 14,
-      "actionable": 10,
-      "starbridge_open_rfps": 1,
-      "priority_score": 22,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 10
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "AL",
-      "product": "ij",
-      "since": "2024-12",
-      "headline": "Alabama approved its 2024 Course of Study: Social Studies on December 12, 2024, its first full K-12 social studies standards revision since 2010.",
-      "sources": [
-        {
-          "title": "Alabama State Dept. of Education - 2024 Course of Study: Social Studies",
-          "url": "https://www.alabamaachieves.org/wp-content/uploads/2025/01/AS_20250110_2024-Alabama-Course-of-Study-Social-Studies_V1.0.pdf"
-        }
-      ],
-      "qualified": 10,
-      "actionable": 8,
-      "starbridge_open_rfps": 2,
-      "priority_score": 22,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 10
-      },
-      "starbridge_open_rfps_product": 0
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 7,
+        "adoption_window": 10
+      }
     },
     {
       "state": "NE",
@@ -4316,58 +4708,12 @@
       "priority_score": 22,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 10
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "NV",
-      "product": "inkwell",
-      "since": "2025-06",
-      "headline": "Nevada's SB460 (signed June 2025) codified the science of reading into law, requiring K-3 teachers complete coursework in research-backed reading instruction; SB52 sets a 2028-29 effective date for reading-based 3rd-grade retention.",
-      "sources": [
-        {
-          "title": "SB460 Overview - Nevada Legislature",
-          "url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12863/Overview"
-        }
-      ],
-      "qualified": 12,
-      "actionable": 9,
-      "starbridge_open_rfps": 0,
-      "priority_score": 22,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 10
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "ND",
-      "product": "ij",
-      "since": "2026-03",
-      "headline": "North Dakota is rewriting its K-12 Social Studies standards, Draft 1 published for public comment March 16-April 17, 2026; ELA standards were updated 2023 for science-of-reading alignment.",
-      "sources": [
-        {
-          "title": "North Dakota Social Studies Content Standards - Draft 1",
-          "url": "https://www.nd.gov/dpi/sites/default/files/documents/Academic%20Support/ND%20Social%20Studies%20Standards%20Standards-Draft%201%204.24.26.pdf"
-        }
-      ],
-      "qualified": 5,
-      "actionable": 3,
-      "starbridge_open_rfps": 0,
-      "priority_score": 21,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 16,
-        "hubspot_footprint": 5
+        "open_opportunity": 0,
+        "account_warmth": 9,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
@@ -4385,87 +4731,305 @@
       "qualified": 23,
       "actionable": 17,
       "starbridge_open_rfps": 1,
-      "priority_score": 19,
+      "priority_score": 22,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 15
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 11,
+        "adoption_window": 3
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "VA",
+      "state": "ME",
       "product": "inkwell",
-      "since": "2022-01",
-      "headline": "The Virginia Literacy Act (2022, expanded 2023) requires K-8 literacy instruction aligned with science-based reading research; divisions had to implement approved evidence-based core K-3/4-5 programs by SY2024-25.",
-      "sources": [
-        {
-          "title": "Virginia Literacy Act - VDOE",
-          "url": "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/literacy/virginia-literacy-act"
-        }
-      ],
-      "qualified": 28,
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it Open market.",
+      "sources": [],
+      "qualified": 18,
+      "actionable": 12,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 22,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 5
+      }
+    },
+    {
+      "state": "FL",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 23,
       "actionable": 17,
       "starbridge_open_rfps": 1,
-      "priority_score": 19,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 21,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 15
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 4
+      }
+    },
+    {
+      "state": "IN",
+      "product": "ij",
+      "since": "2023-06",
+      "headline": "Indiana approved streamlined K-8 Social Studies standards June 7, 2023 (C3-Framework-aligned); HEA 1558 created a mandatory PreK-5 literacy endorsement (new licenses after June 30, 2025) and SB1 (2024) tied 3rd-grade promotion to IREAD-3.",
+      "sources": [
+        {
+          "title": "Indiana officials approve new streamlined K-12 education standards",
+          "url": "https://indianacapitalchronicle.com/2023/06/08/indiana-officials-approve-new-streamlined-k-12-education-standards/"
+        }
+      ],
+      "qualified": 12,
+      "actionable": 8,
+      "starbridge_open_rfps": 0,
+      "priority_score": 20,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 5,
+        "policy_recency": 2,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "WY",
+      "state": "VT",
       "product": "inkwell",
-      "since": "2026-03",
-      "headline": "Wyoming Gov. Gordon signed SF 59, the Wyoming Language and Literacy Act, March 6, 2026, creating a statewide K-12 evidence-based literacy mandate with mandatory annual dyslexia screening below 3rd grade.",
+      "since": "2024-05",
+      "headline": "Vermont's Act 139 (May 2024) created the state's first dyslexia-screening requirement + universal K-3 reading screening; Act 72 (June 2025) extended supplemental reading instruction requirements to grades K-12.",
       "sources": [
         {
-          "title": "Governor signs literacy bill - Oil City News",
-          "url": "https://oilcity.news/government/state/2026/03/09/governor-signs-literacy-bill-that-advocates-declare-a-win-for-wyoming-children/"
+          "title": "Act 139 of 2024 Annual Report",
+          "url": "https://legislature.vermont.gov/assets/Legislative-Reports/edu-act-139-improving-literacy-annual-report-2026.pdf"
         }
       ],
-      "qualified": 2,
-      "actionable": 0,
+      "qualified": 6,
+      "actionable": 5,
       "starbridge_open_rfps": 0,
+      "priority_score": 20,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 4,
+        "hubspot_footprint": 4,
+        "adoption_window": 9
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "LA",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 9,
+      "actionable": 7,
+      "starbridge_open_rfps": 1,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 20,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 7,
+        "adoption_window": 13
+      }
+    },
+    {
+      "state": "NV",
+      "product": "ij",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it On list.",
+      "sources": [],
+      "qualified": 12,
+      "actionable": 9,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 20,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 7,
+        "adoption_window": 10
+      }
+    },
+    {
+      "state": "NV",
+      "product": "inkwell",
+      "since": "2025-06",
+      "headline": "Nevada's SB460 (signed June 2025) codified the science of reading into law, requiring K-3 teachers complete coursework in research-backed reading instruction; SB52 sets a 2028-29 effective date for reading-based 3rd-grade retention.",
+      "sources": [
+        {
+          "title": "SB460 Overview - Nevada Legislature",
+          "url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12863/Overview"
+        }
+      ],
+      "qualified": 12,
+      "actionable": 9,
+      "starbridge_open_rfps": 0,
+      "priority_score": 19,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 7,
+        "adoption_window": 3
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "DC",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 5,
+      "actionable": 4,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 19,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 4,
+        "adoption_window": 12
+      }
+    },
+    {
+      "state": "UT",
+      "product": "ij",
+      "since": "2024-08",
+      "headline": "Utah adopted new K-6 Social Studies standards effective the 2024-25 school year.",
+      "sources": [
+        {
+          "title": "Utah State Board of Education - Social Studies Core",
+          "url": "https://www.uen.org/core/socialstudies/"
+        }
+      ],
+      "qualified": 8,
+      "actionable": 4,
+      "starbridge_open_rfps": 1,
       "priority_score": 18,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 16,
-        "hubspot_footprint": 2
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 4,
+        "hubspot_footprint": 4,
+        "adoption_window": 7
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "SD",
+      "state": "ID",
       "product": "inkwell",
-      "since": "2025-04",
-      "headline": "South Dakota's State Board adopted new phonics-based ELA standards April 14, 2025, explicitly aligned to the science of reading, full implementation SY2025-26.",
+      "since": "unknown",
+      "headline": "Idaho requires K-3 reading curriculum aligned to the science of reading beginning SY2024-25, drawn from a state-reviewed materials list on a six-year rotating cycle (Idaho Code 33-1806(5), Literacy Achievement and Accountability Act).",
       "sources": [
         {
-          "title": "South Dakota English Language Arts Standards Adopted April 14, 2025",
-          "url": "https://doe.sd.gov/contentstandards/documents/ELAStandards-25.pdf"
+          "title": "Idaho Code Title 33, Chapter 18",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/title33/t33ch18/sect33-1811/"
         }
       ],
-      "qualified": 4,
-      "actionable": 3,
-      "starbridge_open_rfps": 0,
-      "priority_score": 17,
+      "qualified": 8,
+      "actionable": 4,
+      "starbridge_open_rfps": 2,
+      "priority_score": 18,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 12,
-        "hubspot_footprint": 5
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 5,
+        "policy_recency": 0,
+        "hubspot_footprint": 4,
+        "adoption_window": 9
+      },
+      "starbridge_open_rfps_product": 2
+    },
+    {
+      "state": "LA",
+      "product": "inkwell",
+      "since": "2026-04",
+      "headline": "Louisiana's BESE approved revised K-12 English Language Arts standards on April 13, 2026, with stronger phonics/science-of-reading emphasis, effective the 2027-2028 school year.",
+      "sources": [
+        {
+          "title": "Louisiana Strengthens Classroom Focus on the Science of Reading (LDOE)",
+          "url": "https://doe.louisiana.gov/about/news-releases/release/2026/04/13/louisiana-strengthens-classroom-focus-on-the-science-of-reading--grammar--and-cursive-writing"
+        }
+      ],
+      "qualified": 9,
+      "actionable": 7,
+      "starbridge_open_rfps": 1,
+      "priority_score": 18,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 8,
+        "hubspot_footprint": 7,
+        "adoption_window": 3
       },
       "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "ID",
+      "product": "ij",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO (Marketing focus state).",
+      "sources": [],
+      "qualified": 8,
+      "actionable": 4,
+      "starbridge_open_rfps": 2,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 18,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 4,
+        "adoption_window": 14
+      }
     },
     {
       "state": "ME",
@@ -4481,15 +5045,169 @@
       "qualified": 18,
       "actionable": 12,
       "starbridge_open_rfps": 0,
+      "priority_score": 17,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "AL",
+      "product": "ij",
+      "since": "2024-12",
+      "headline": "Alabama approved its 2024 Course of Study: Social Studies on December 12, 2024, its first full K-12 social studies standards revision since 2010.",
+      "sources": [
+        {
+          "title": "Alabama State Dept. of Education - 2024 Course of Study: Social Studies",
+          "url": "https://www.alabamaachieves.org/wp-content/uploads/2025/01/AS_20250110_2024-Alabama-Course-of-Study-Social-Studies_V1.0.pdf"
+        }
+      ],
+      "qualified": 10,
+      "actionable": 8,
+      "starbridge_open_rfps": 2,
+      "priority_score": 16,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "DC",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it Open market.",
+      "sources": [],
+      "qualified": 5,
+      "actionable": 4,
+      "starbridge_open_rfps": 0,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 16,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 4,
+        "adoption_window": 9
+      }
+    },
+    {
+      "state": "RI",
+      "product": "gf8",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 5,
+      "actionable": 5,
+      "starbridge_open_rfps": 7,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 2,
+      "priority_score": 16,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 4,
+        "adoption_window": 12
+      }
+    },
+    {
+      "state": "HI",
+      "product": "gf8",
+      "since": "2023-01",
+      "headline": "Hawaii's Ready Keiki initiative (unveiled Jan 2023) grew public Pre-K from 37 classrooms (2022-23) to 92 classrooms across 74 DOE campuses (2024-25), en route to 50% of unserved 3-4 year-olds by 2027.",
+      "sources": [
+        {
+          "title": "VNR - Ready Keiki Expands Public Pre-K Access",
+          "url": "https://governor.hawaii.gov/newsroom/vnr-ready-keiki-expands-public-pre-k-access-in-west-o%CA%BBahu-new-early-childhood-state-plan-released/"
+        }
+      ],
+      "qualified": 10,
+      "actionable": 6,
+      "starbridge_open_rfps": 0,
       "priority_score": 15,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 0,
-        "hubspot_footprint": 15
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "RI",
+      "product": "inkwell",
+      "since": "2019-07",
+      "headline": "Rhode Island's Right to Read Act (2019) hit implementation deadlines 2023-2024 requiring educator-prep programs prove Science of Reading/Structured Literacy training; revised K-12 social studies standards endorsed Feb 2023.",
+      "sources": [
+        {
+          "title": "The Rhode Island Right to Read Act - RIDE",
+          "url": "https://ride.ri.gov/instruction-assessment/literacy/rhode-island-right-read-act"
+        }
+      ],
+      "qualified": 5,
+      "actionable": 5,
+      "starbridge_open_rfps": 7,
+      "priority_score": 15,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 1,
+        "hubspot_footprint": 4,
+        "adoption_window": 10
+      },
+      "starbridge_open_rfps_product": 4
+    },
+    {
+      "state": "DE",
+      "product": "gf8",
+      "since": "2026-06",
+      "headline": "Gov. Meyer signed Delaware's FY2027 budget June 30, 2026, raising early-childhood (Purchase of Care) investment to $107.3M (from $76.3M FY26), plus $8M one-time for pre-K expansion, part of a stated 40%-by-2028 public pre-K enrollment goal.",
+      "sources": [
+        {
+          "title": "Gov. Meyer Signs FY2027 Budget - State of Delaware News",
+          "url": "https://news.delaware.gov/2026/06/30/gov-meyer-signs-fy2027-budget-investing-in-education-affordability-and-opportunity/"
+        },
+        {
+          "title": "Delaware announces Early Literacy Plan - State of Delaware News",
+          "url": "https://news.delaware.gov/2025/10/10/delaware-announces-early-literacy-plan-to-strengthen-classroom-instruction/"
+        }
+      ],
+      "qualified": 4,
+      "actionable": 4,
+      "starbridge_open_rfps": 1,
+      "priority_score": 14,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 10,
+        "hubspot_footprint": 4,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 1
     },
     {
       "state": "AK",
@@ -4508,10 +5226,90 @@
       "priority_score": 14,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 10
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 7,
+        "adoption_window": 5
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "SD",
+      "product": "inkwell",
+      "since": "2025-04",
+      "headline": "South Dakota's State Board adopted new phonics-based ELA standards April 14, 2025, explicitly aligned to the science of reading, full implementation SY2025-26.",
+      "sources": [
+        {
+          "title": "South Dakota English Language Arts Standards Adopted April 14, 2025",
+          "url": "https://doe.sd.gov/contentstandards/documents/ELAStandards-25.pdf"
+        }
+      ],
+      "qualified": 4,
+      "actionable": 3,
+      "starbridge_open_rfps": 0,
+      "priority_score": 13,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 4,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "WV",
+      "product": "inkwell",
+      "since": "2023",
+      "headline": "West Virginia's 2023 Third Grade Success Act now requires mandatory retention of K-3 students not proficient in ELA/math, effective SY2026-27 (current school year); teachers must use WVDE-approved science-of-reading materials by 2026-27.",
+      "sources": [
+        {
+          "title": "Third Grade Success Act - West Virginia Department of Education",
+          "url": "https://wvde.us/third-grade-success-act/"
+        }
+      ],
+      "qualified": 4,
+      "actionable": 2,
+      "starbridge_open_rfps": 0,
+      "priority_score": 13,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 2,
+        "adoption_window": 9
+      },
+      "starbridge_open_rfps_product": 0
+    },
+    {
+      "state": "MT",
+      "product": "inkwell",
+      "since": "2025-11",
+      "headline": "Montana's Board of Public Education adopted new ELA and Literacy Content Standards in November 2025, mandatory implementation by July 2027.",
+      "sources": [
+        {
+          "title": "Montana OPI - English Language Arts and Literacy Standards",
+          "url": "https://opi.mt.gov/Educators/Teaching-Learning/K-12-Content-Standards/English-Language-Arts-Literacy-Standards"
+        }
+      ],
+      "qualified": 6,
+      "actionable": 6,
+      "starbridge_open_rfps": 0,
+      "priority_score": 13,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
@@ -4529,109 +5327,93 @@
       "qualified": 8,
       "actionable": 6,
       "starbridge_open_rfps": 0,
-      "priority_score": 14,
+      "priority_score": 12,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 10
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "HI",
-      "product": "gf8",
-      "since": "2023-01",
-      "headline": "Hawaii's Ready Keiki initiative (unveiled Jan 2023) grew public Pre-K from 37 classrooms (2022-23) to 92 classrooms across 74 DOE campuses (2024-25), en route to 50% of unserved 3-4 year-olds by 2027.",
+      "state": "ND",
+      "product": "ij",
+      "since": "2026-03",
+      "headline": "North Dakota is rewriting its K-12 Social Studies standards, Draft 1 published for public comment March 16-April 17, 2026; ELA standards were updated 2023 for science-of-reading alignment.",
       "sources": [
         {
-          "title": "VNR - Ready Keiki Expands Public Pre-K Access",
-          "url": "https://governor.hawaii.gov/newsroom/vnr-ready-keiki-expands-public-pre-k-access-in-west-o%CA%BBahu-new-early-childhood-state-plan-released/"
+          "title": "North Dakota Social Studies Content Standards - Draft 1",
+          "url": "https://www.nd.gov/dpi/sites/default/files/documents/Academic%20Support/ND%20Social%20Studies%20Standards%20Standards-Draft%201%204.24.26.pdf"
         }
       ],
-      "qualified": 10,
-      "actionable": 6,
+      "qualified": 5,
+      "actionable": 3,
       "starbridge_open_rfps": 0,
-      "priority_score": 14,
+      "priority_score": 12,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 10
-      },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "VT",
-      "product": "inkwell",
-      "since": "2024-05",
-      "headline": "Vermont's Act 139 (May 2024) created the state's first dyslexia-screening requirement + universal K-3 reading screening; Act 72 (June 2025) extended supplemental reading instruction requirements to grades K-12.",
-      "sources": [
-        {
-          "title": "Act 139 of 2024 Annual Report",
-          "url": "https://legislature.vermont.gov/assets/Legislative-Reports/edu-act-139-improving-literacy-annual-report-2026.pdf"
-        }
-      ],
-      "qualified": 6,
-      "actionable": 5,
-      "starbridge_open_rfps": 0,
-      "priority_score": 13,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
         "policy_recency": 8,
-        "hubspot_footprint": 5
+        "hubspot_footprint": 4,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "NM",
-      "product": "inkwell",
-      "since": "2024-02",
-      "headline": "New Mexico has a standing universal K-3 dyslexia-screening/structured-literacy law (2019 SB398); a 2024 push (SB242) to embed structured literacy into teacher-prep stalled but is expected to return.",
+      "state": "MS",
+      "product": "ij",
+      "since": "2025-08",
+      "headline": "Mississippi newly adopted social studies instructional materials for the 2025-26 school year.",
       "sources": [
         {
-          "title": "New Mexico Statutes Chapter 22A - Literacy for Children at Risk",
-          "url": "https://law.justia.com/codes/new-mexico/chapter-22a/article-1/"
+          "title": "MS Instructional Materials Matter - Social Studies Adopted Materials",
+          "url": "https://msinstructionalmaterials.org/adopted-materials/social-studies-adopted-materials/"
         }
       ],
       "qualified": 3,
-      "actionable": 3,
-      "starbridge_open_rfps": 0,
-      "priority_score": 13,
+      "actionable": 2,
+      "starbridge_open_rfps": 2,
+      "priority_score": 11,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 8,
-        "hubspot_footprint": 5
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 2,
+        "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 1
     },
     {
-      "state": "UT",
-      "product": "ij",
-      "since": "2024-08",
-      "headline": "Utah adopted new K-6 Social Studies standards effective the 2024-25 school year.",
+      "state": "WY",
+      "product": "inkwell",
+      "since": "2026-03",
+      "headline": "Wyoming Gov. Gordon signed SF 59, the Wyoming Language and Literacy Act, March 6, 2026, creating a statewide K-12 evidence-based literacy mandate with mandatory annual dyslexia screening below 3rd grade.",
       "sources": [
         {
-          "title": "Utah State Board of Education - Social Studies Core",
-          "url": "https://www.uen.org/core/socialstudies/"
+          "title": "Governor signs literacy bill - Oil City News",
+          "url": "https://oilcity.news/government/state/2026/03/09/governor-signs-literacy-bill-that-advocates-declare-a-win-for-wyoming-children/"
         }
       ],
-      "qualified": 8,
-      "actionable": 4,
-      "starbridge_open_rfps": 1,
-      "priority_score": 13,
+      "qualified": 2,
+      "actionable": 0,
+      "starbridge_open_rfps": 0,
+      "priority_score": 10,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
         "policy_recency": 8,
-        "hubspot_footprint": 5
+        "hubspot_footprint": 2,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
@@ -4652,34 +5434,38 @@
       "priority_score": 9,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
-        "policy_recency": 4,
-        "hubspot_footprint": 5
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 4,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     },
     {
-      "state": "WV",
+      "state": "NM",
       "product": "inkwell",
-      "since": "2023",
-      "headline": "West Virginia's 2023 Third Grade Success Act now requires mandatory retention of K-3 students not proficient in ELA/math, effective SY2026-27 (current school year); teachers must use WVDE-approved science-of-reading materials by 2026-27.",
+      "since": "2024-02",
+      "headline": "New Mexico has a standing universal K-3 dyslexia-screening/structured-literacy law (2019 SB398); a 2024 push (SB242) to embed structured literacy into teacher-prep stalled but is expected to return.",
       "sources": [
         {
-          "title": "Third Grade Success Act - West Virginia Department of Education",
-          "url": "https://wvde.us/third-grade-success-act/"
+          "title": "New Mexico Statutes Chapter 22A - Literacy for Children at Risk",
+          "url": "https://law.justia.com/codes/new-mexico/chapter-22a/article-1/"
         }
       ],
-      "qualified": 4,
-      "actionable": 2,
+      "qualified": 3,
+      "actionable": 3,
       "starbridge_open_rfps": 0,
-      "priority_score": 6,
+      "priority_score": 8,
       "priority_tier": "low_priority",
       "priority_breakdown": {
-        "open_rfp": 0,
-        "warm_signal": 0,
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
         "policy_recency": 4,
-        "hubspot_footprint": 2
+        "hubspot_footprint": 4,
+        "adoption_window": 0
       },
       "starbridge_open_rfps_product": 0
     }
@@ -8525,124 +9311,1583 @@
     }
   },
   "adoption_by_state": {
-    "NY": {
-      "inkwell": {
-        "status": "open",
-        "ela_list": "None (open market)",
-        "next_adoption": "None",
+    "MA": {
+      "ij": {
+        "status": "rolling",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "Rolling / any time",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "Rolling / any time",
+        "next_adoption": "On list · SY 2026-27",
         "window": null,
         "next_step": null,
-        "tam_k12": "2.53M",
+        "tam_k12": null,
         "partners": null,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
-      }
-    },
-    "IL": {
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
       "inkwell": {
         "status": "open",
-        "ela_list": "None (open market)",
-        "next_adoption": "None",
+        "decision": "Open market",
+        "stage": "Monitoring",
+        "route": "Open market",
+        "selling_year": "SY 2027-28",
+        "confidence": "Tentative",
+        "marketing_focus": true,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2027-28",
         "window": null,
         "next_step": null,
-        "tam_k12": "1.85M",
+        "tam_k12": null,
         "partners": null,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
-      }
-    },
-    "NC": {
-      "inkwell": {
-        "status": "open",
-        "ela_list": "None (open market)",
-        "next_adoption": "None",
-        "window": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "gf8": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": "approval ~May 2027 grant round",
         "next_step": null,
-        "tam_k12": "1.54M",
+        "tam_k12": null,
         "partners": null,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
-      }
-    },
-    "NJ": {
-      "inkwell": {
-        "status": "open",
-        "ela_list": "None (open market)",
-        "next_adoption": "None",
-        "window": null,
-        "next_step": null,
-        "tam_k12": "1.38M",
-        "partners": null,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
       }
     },
     "WA": {
       "inkwell": {
         "status": "open",
-        "ela_list": "None (open market)",
-        "next_adoption": "None",
+        "decision": "Open market",
+        "stage": "Monitoring",
+        "route": "Open market",
+        "selling_year": "SY 2027-28",
+        "confidence": "Tentative",
+        "marketing_focus": true,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2027-28",
         "window": null,
         "next_step": null,
-        "tam_k12": "1.09M",
+        "tam_k12": null,
         "partners": null,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
-      }
-    },
-    "MA": {
-      "inkwell": {
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "gf8": {
         "status": "rolling",
-        "ela_list": "Waiver to deviate",
-        "next_adoption": "Rolling",
-        "window": null,
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "Rolling / any time",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "Rolling / any time",
+        "next_adoption": "GO · SY 2026-27",
+        "window": "submit Any time",
         "next_step": null,
-        "tam_k12": "923K",
+        "tam_k12": null,
         "partners": null,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
       }
     },
-    "CO": {
+    "NV": {
+      "ij": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
       "inkwell": {
-        "status": "window",
-        "ela_list": null,
-        "next_adoption": "~Oct 2027 - Jan 2028",
-        "window": "~Oct 2027 - Jan 2028",
-        "next_step": "UFLI signed + ESSA evidence",
-        "tam_k12": "871K",
-        "partners": 3,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "List · district-sponsored",
+        "selling_year": "SY 2029-30",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "List · district-sponsored",
+        "next_adoption": "WATCH · SY 2029-30",
+        "window": "submit Any time, via a district committee / approval Rolling (NDE validates)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "AK": {
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Monitoring",
+        "route": "Open market",
+        "selling_year": "SY 2027-28",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2027-28",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "VA": {
+      "gf8": {
+        "status": "rolling",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "Rolling / any time",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "Rolling / any time",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "conditional_go",
+        "decision": "Conditional GO",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "SY 2028-29",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "Conditional GO · SY 2028-29",
+        "window": "submit ~Jan 2028 (two-week window) / approval ~spring-summer 2028",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
       }
     },
     "TN": {
       "inkwell": {
-        "status": "window",
-        "ela_list": null,
-        "next_adoption": "~Oct 2027 - Feb 2028",
-        "window": "~Oct 2027 - Feb 2028",
-        "next_step": "UFLI signed + full K-2",
-        "tam_k12": "1.01M",
-        "partners": 0,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "SY 2028-29",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "GO · SY 2028-29",
+        "window": "submit ~Feb 2028 (bids); ~Apr 2028 samples / approval ~fall 2028 (state list)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
       }
     },
-    "VA": {
+    "RI": {
       "inkwell": {
-        "status": "window",
-        "ela_list": null,
-        "next_adoption": "~Jan 2028 - Feb 2028",
-        "window": "~Jan 2028 - Feb 2028",
-        "next_step": "UFLI signed + VDOE OKs paired submission",
-        "tam_k12": "1.26M",
-        "partners": 0,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · EdReports rating",
+        "selling_year": "SY 2028-29",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · EdReports rating",
+        "next_adoption": "GO · SY 2028-29",
+        "window": "submit Jan 2028 (to EdReports) / approval ~Jun 2028 (rating)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "gf8": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "SY 2027-28",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2027-28",
+        "window": "submit ~2027 (reviews every 3 years)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "IN": {
+      "inkwell": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "List · state review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "PASS",
+        "window": null,
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "ID": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "SY 2029-30",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~Nov-Dec 2028 / approval Summer 2029",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Building submission",
+        "route": "State review",
+        "selling_year": "SY 2027-28",
+        "confidence": "Decided",
+        "marketing_focus": true,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2027-28",
+        "window": "submit Initial bid Nov 20, 2026; final Dec 18, 2026; evaluation forms Jan 22, 2027 / approval Aug-Sep 2027 recommendation; list Oct-Nov 2027",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "HI": {
+      "ij": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "AZ": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2029-30",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit Oct 1, 2028 / approval ~early 2029",
+        "next_step": "Jeanette said on the 2026-12-09 States Sales call that we can't sell in Arizona. The base says GO (SY 2029-30). Confirm with Jeanette.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)",
+        "flag": "Jeanette said on the 2026-12-09 States Sales call that we can't sell in Arizona. The base says GO (SY 2029-30). Confirm with Jeanette."
+      }
+    },
+    "MD": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2029-30",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~Jul 2028",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Under review",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": true,
+        "grade_bands": [
+          "K-2 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2026-27",
+        "window": "submit Oct 12-30, 2026 or Dec 14, 2026-Jan 11, 2027 (quality review)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "CA": {
+      "gf8": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Under review",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": true,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2026-27",
+        "window": "approval Vote Nov 12-13 or 18-19, 2026",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "OH": {
+      "gf8": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Under review",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2026-27",
+        "window": "submit Submitted",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2029-30",
+        "confidence": "Strategy open",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~Sep 2028 / approval ~early 2029",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "rolling",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "Rolling / any time",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "Rolling / any time",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "WV": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "SY 2029-30",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~early Jan 2029 (bids) / approval ~spring 2029",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "DE": {
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2028-29",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "WATCH · SY 2028-29",
+        "window": "approval List published each Dec 1",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "OK": {
+      "inkwell": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "Wave · state adoption",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "PASS",
+        "window": null,
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "gf8": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "PASS",
+        "window": null,
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "TX": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2029-30",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~Oct 2028 / approval ~Nov 2029",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "NC": {
+      "gf8": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Selling",
+        "route": "Open market",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": true,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "UT": {
+      "gf8": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "WATCH",
+        "window": "submit ~Jul-Dec 2027",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "Wave · state adoption",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "PASS",
+        "window": null,
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "FL": {
+      "gf8": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "PASS",
+        "window": "submit ~May-Jun 30, 2027",
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "SY 2029-30",
+        "confidence": "Strategy open",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~early Aug 2028 / approval ~early 2029",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "SC": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "SY 2029-30",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~Mar 2029 / approval ~Dec 2029-Jan 2030",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "OR": {
+      "inkwell": {
+        "status": "not_eligible",
+        "decision": "Not eligible",
+        "stage": "Not pursuing",
+        "route": "Wave · state adoption",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "Not eligible",
+        "window": "submit ~May 2027",
+        "next_step": "Strategy decision is Not eligible: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "NY": {
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Monitoring",
+        "route": "Open market",
+        "selling_year": "SY 2027-28",
+        "confidence": "Tentative",
+        "marketing_focus": true,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2027-28",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "NM": {
+      "ij": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "Wave · state adoption",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "PASS",
+        "window": null,
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "CO": {
+      "gf8": {
+        "status": "rolling",
+        "decision": "GO",
+        "stage": "Building submission",
+        "route": "Rolling / any time",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "Rolling / any time",
+        "next_adoption": "GO · SY 2026-27",
+        "window": "submit Rolling",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2028-29",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "GO · SY 2028-29",
+        "window": "submit ~mid Dec 2027 (full materials) / approval ~spring 2028 (advisory list)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "CT": {
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "AR": {
+      "gf8": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "PASS",
+        "window": "submit ~spring 2027",
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "List · state review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "PASS",
+        "window": null,
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "KS": {
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Monitoring",
+        "route": "Open market",
+        "selling_year": "SY 2027-28",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2027-28",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "gf8": {
+        "status": "pass",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "State review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "PASS",
+        "window": "submit ~Apr 2027",
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "KY": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · EdReports rating",
+        "selling_year": "SY 2028-29",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · EdReports rating",
+        "next_adoption": "GO · SY 2028-29",
+        "window": "submit Jan 2028 (to EdReports) / approval ~Jun 2028 (rating)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "DC": {
+      "gf8": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "SY 2027-28",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2027-28",
+        "window": "submit ~Mar-Apr 30, 2027",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Selling",
+        "route": "Open market",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "AL": {
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "LA": {
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "SY 2028-29",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "WATCH · SY 2028-29",
+        "window": "submit ~Feb 2028 (window ~Oct 1, 2027-Feb 28, 2028) / approval ~summer-fall 2028",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "gf8": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Building submission",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2026-27",
+        "window": "submit Feb 28, 2027",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "ij": {
+        "status": "rolling",
+        "decision": "PASS",
+        "stage": "Not pursuing",
+        "route": "Rolling / any time",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-5 social studies"
+        ],
+        "ela_list": "Rolling / any time",
+        "next_adoption": "PASS",
+        "window": null,
+        "next_step": "Strategy decision is PASS: open signals here may conflict with it.",
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "MI": {
+      "gf8": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": "approval Re-review ~Jan-Mar 2028",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2028-29",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "GO · SY 2028-29",
+        "window": "submit Apr 30 or Sep 30, 2028 / approval Jul or Dec 2028 (list update)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "IA": {
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "List · statewide RFP",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "List · statewide RFP",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "IL": {
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Selling",
+        "route": "Open market",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": true,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "ME": {
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Monitoring",
+        "route": "Open market",
+        "selling_year": "SY 2027-28",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2027-28",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "NH": {
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Monitoring",
+        "route": "Open market",
+        "selling_year": "SY 2027-28",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2027-28",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "WI": {
+      "inkwell": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "SY 2029-30",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "3-5",
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "GO · SY 2029-30",
+        "window": "submit ~Jun-Aug 2028 / approval ~fall 2028",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "GA": {
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "Wave · state adoption",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "Wave · state adoption",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "NJ": {
+      "gf8": {
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "State review",
+        "selling_year": "SY 2027-28",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "GO · SY 2027-28",
+        "window": "submit ~early 2027 re-review",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Selling",
+        "route": "Open market",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": true,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "VT": {
+      "inkwell": {
+        "status": "open",
+        "decision": "Open market",
+        "stage": "Selling",
+        "route": "Open market",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2",
+          "3-5"
+        ],
+        "ela_list": "Open market",
+        "next_adoption": "Open market · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "MN": {
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
       }
     },
     "PA": {
       "inkwell": {
-        "status": "window",
-        "ela_list": null,
-        "next_adoption": "~Jun 2028",
-        "window": "~Jun 2028",
-        "next_step": "EdReports green; we don't have to actually apply",
-        "tam_k12": "1.69M",
-        "partners": 4,
-        "source": "State strategy list (Jeanette Hardy Baum), shared in the States Sales monthly meeting 2026-10-14; not yet confirmed as the team source of truth"
+        "status": "go",
+        "decision": "GO",
+        "stage": "Monitoring",
+        "route": "List · EdReports rating",
+        "selling_year": "SY 2028-29",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · EdReports rating",
+        "next_adoption": "GO · SY 2028-29",
+        "window": "submit Jan 2028 (to EdReports) / approval ~Jun 2028 (rating)",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "gf8": {
+        "status": "on_list",
+        "decision": "On list",
+        "stage": "Approved / on list",
+        "route": "State review",
+        "selling_year": "SY 2026-27",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "State review",
+        "next_adoption": "On list · SY 2026-27",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      }
+    },
+    "MO": {
+      "gf8": {
+        "status": "rolling",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "Rolling / any time",
+        "selling_year": "Not in forecast",
+        "confidence": "Tentative",
+        "marketing_focus": false,
+        "grade_bands": [
+          "Pre-K"
+        ],
+        "ela_list": "Rolling / any time",
+        "next_adoption": "WATCH",
+        "window": "submit Any time; 90-day review",
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
+      },
+      "inkwell": {
+        "status": "watch",
+        "decision": "WATCH",
+        "stage": "Monitoring",
+        "route": "List · state review",
+        "selling_year": "Not in forecast",
+        "confidence": "Decided",
+        "marketing_focus": false,
+        "grade_bands": [
+          "K-2"
+        ],
+        "ela_list": "List · state review",
+        "next_adoption": "WATCH",
+        "window": null,
+        "next_step": null,
+        "tam_k12": null,
+        "partners": null,
+        "source": "State adoption Airtable base (source of truth, https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R)"
       }
     }
   },
@@ -8680,5 +10925,579 @@
       "posted_at": "2026-09-29",
       "conflicts_with_product_tag": true
     }
+  },
+  "warmth_by_state": {
+    "NV": {
+      "hot": 1,
+      "warm": 0,
+      "curious": 3
+    },
+    "IL": {
+      "hot": 13,
+      "warm": 21,
+      "curious": 35
+    },
+    "NJ": {
+      "hot": 7,
+      "warm": 5,
+      "curious": 30
+    },
+    "CO": {
+      "hot": 4,
+      "warm": 4,
+      "curious": 5
+    },
+    "IA": {
+      "hot": 5,
+      "warm": 4,
+      "curious": 12
+    },
+    "KY": {
+      "hot": 1,
+      "warm": 2,
+      "curious": 11
+    },
+    "MA": {
+      "hot": 5,
+      "warm": 4,
+      "curious": 12
+    },
+    "CT": {
+      "hot": 6,
+      "warm": 3,
+      "curious": 6
+    },
+    "OH": {
+      "hot": 3,
+      "warm": 0,
+      "curious": 9
+    },
+    "NC": {
+      "hot": 2,
+      "warm": 0,
+      "curious": 8
+    },
+    "KS": {
+      "hot": 1,
+      "warm": 3,
+      "curious": 7
+    },
+    "MD": {
+      "hot": 4,
+      "warm": 3,
+      "curious": 5
+    },
+    "TX": {
+      "hot": 3,
+      "warm": 5,
+      "curious": 11
+    },
+    "NY": {
+      "hot": 4,
+      "warm": 13,
+      "curious": 16
+    },
+    "OR": {
+      "hot": 2,
+      "warm": 0,
+      "curious": 10
+    },
+    "FL": {
+      "hot": 2,
+      "warm": 0,
+      "curious": 1
+    },
+    "WI": {
+      "hot": 4,
+      "warm": 5,
+      "curious": 17
+    },
+    "MI": {
+      "hot": 3,
+      "warm": 5,
+      "curious": 4
+    },
+    "AZ": {
+      "hot": 0,
+      "warm": 2,
+      "curious": 8
+    },
+    "GA": {
+      "hot": 2,
+      "warm": 6,
+      "curious": 5
+    },
+    "TN": {
+      "hot": 4,
+      "warm": 1,
+      "curious": 2
+    },
+    "PA": {
+      "hot": 0,
+      "warm": 6,
+      "curious": 9
+    },
+    "SC": {
+      "hot": 1,
+      "warm": 0,
+      "curious": 3
+    },
+    "DC": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 0
+    },
+    "CA": {
+      "hot": 4,
+      "warm": 4,
+      "curious": 26
+    },
+    "VA": {
+      "hot": 1,
+      "warm": 4,
+      "curious": 8
+    },
+    "WA": {
+      "hot": 5,
+      "warm": 2,
+      "curious": 15
+    },
+    "IN": {
+      "hot": 0,
+      "warm": 2,
+      "curious": 1
+    },
+    "LA": {
+      "hot": 0,
+      "warm": 0,
+      "curious": 1
+    },
+    "MN": {
+      "hot": 5,
+      "warm": 8,
+      "curious": 16
+    },
+    "NH": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 4
+    },
+    "MS": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 0
+    },
+    "OK": {
+      "hot": 2,
+      "warm": 2,
+      "curious": 4
+    },
+    "NE": {
+      "hot": 1,
+      "warm": 4,
+      "curious": 0
+    },
+    "DE": {
+      "hot": 0,
+      "warm": 0,
+      "curious": 1
+    },
+    "MO": {
+      "hot": 0,
+      "warm": 3,
+      "curious": 2
+    },
+    "UT": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 2
+    },
+    "International": {
+      "hot": 2,
+      "warm": 0,
+      "curious": 2
+    },
+    "SD": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 0
+    },
+    "ME": {
+      "hot": 0,
+      "warm": 2,
+      "curious": 2
+    },
+    "AL": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 2
+    },
+    "VT": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 3
+    },
+    "ND": {
+      "hot": 0,
+      "warm": 0,
+      "curious": 1
+    },
+    "AR": {
+      "hot": 0,
+      "warm": 1,
+      "curious": 0
+    },
+    "WV": {
+      "hot": 0,
+      "warm": 0,
+      "curious": 1
+    },
+    "HI": {
+      "hot": 0,
+      "warm": 2,
+      "curious": 0
+    }
+  },
+  "penetration_by_state": {
+    "GU": {
+      "partner_districts": 0,
+      "districts": 1,
+      "rate": 0.0
+    },
+    "MP": {
+      "partner_districts": 0,
+      "districts": 1,
+      "rate": 0.0
+    },
+    "PR": {
+      "partner_districts": 0,
+      "districts": 1,
+      "rate": 0.0
+    },
+    "HI": {
+      "partner_districts": 0,
+      "districts": 2,
+      "rate": 0.0
+    },
+    "VI": {
+      "partner_districts": 0,
+      "districts": 2,
+      "rate": 0.0
+    },
+    "International": {
+      "partner_districts": 1,
+      "districts": 10,
+      "rate": 0.1
+    },
+    "MD": {
+      "partner_districts": 4,
+      "districts": 29,
+      "rate": 0.1379
+    },
+    "NV": {
+      "partner_districts": 1,
+      "districts": 36,
+      "rate": 0.0278
+    },
+    "DE": {
+      "partner_districts": 0,
+      "districts": 38,
+      "rate": 0.0
+    },
+    "AK": {
+      "partner_districts": 1,
+      "districts": 45,
+      "rate": 0.0222
+    },
+    "WY": {
+      "partner_districts": 0,
+      "districts": 49,
+      "rate": 0.0
+    },
+    "RI": {
+      "partner_districts": 0,
+      "districts": 57,
+      "rate": 0.0
+    },
+    "DC": {
+      "partner_districts": 0,
+      "districts": 59,
+      "rate": 0.0
+    },
+    "WV": {
+      "partner_districts": 0,
+      "districts": 60,
+      "rate": 0.0
+    },
+    "FL": {
+      "partner_districts": 0,
+      "districts": 88,
+      "rate": 0.0
+    },
+    "SC": {
+      "partner_districts": 0,
+      "districts": 92,
+      "rate": 0.0
+    },
+    "VT": {
+      "partner_districts": 2,
+      "districts": 94,
+      "rate": 0.0213
+    },
+    "ME": {
+      "partner_districts": 0,
+      "districts": 141,
+      "rate": 0.0
+    },
+    "VA": {
+      "partner_districts": 0,
+      "districts": 142,
+      "rate": 0.0
+    },
+    "NM": {
+      "partner_districts": 0,
+      "districts": 145,
+      "rate": 0.0
+    },
+    "AL": {
+      "partner_districts": 0,
+      "districts": 152,
+      "rate": 0.0
+    },
+    "NH": {
+      "partner_districts": 0,
+      "districts": 153,
+      "rate": 0.0
+    },
+    "TN": {
+      "partner_districts": 0,
+      "districts": 161,
+      "rate": 0.0
+    },
+    "MS": {
+      "partner_districts": 0,
+      "districts": 163,
+      "rate": 0.0
+    },
+    "SD": {
+      "partner_districts": 0,
+      "districts": 165,
+      "rate": 0.0
+    },
+    "UT": {
+      "partner_districts": 0,
+      "districts": 174,
+      "rate": 0.0
+    },
+    "ND": {
+      "partner_districts": 0,
+      "districts": 177,
+      "rate": 0.0
+    },
+    "ID": {
+      "partner_districts": 0,
+      "districts": 183,
+      "rate": 0.0
+    },
+    "KY": {
+      "partner_districts": 0,
+      "districts": 196,
+      "rate": 0.0
+    },
+    "CO": {
+      "partner_districts": 4,
+      "districts": 204,
+      "rate": 0.0196
+    },
+    "LA": {
+      "partner_districts": 0,
+      "districts": 210,
+      "rate": 0.0
+    },
+    "OR": {
+      "partner_districts": 2,
+      "districts": 213,
+      "rate": 0.0094
+    },
+    "CT": {
+      "partner_districts": 3,
+      "districts": 215,
+      "rate": 0.014
+    },
+    "GA": {
+      "partner_districts": 1,
+      "districts": 245,
+      "rate": 0.0041
+    },
+    "MT": {
+      "partner_districts": 0,
+      "districts": 246,
+      "rate": 0.0
+    },
+    "NE": {
+      "partner_districts": 0,
+      "districts": 249,
+      "rate": 0.0
+    },
+    "AR": {
+      "partner_districts": 1,
+      "districts": 261,
+      "rate": 0.0038
+    },
+    "KS": {
+      "partner_districts": 0,
+      "districts": 296,
+      "rate": 0.0
+    },
+    "WA": {
+      "partner_districts": 5,
+      "districts": 318,
+      "rate": 0.0157
+    },
+    "NC": {
+      "partner_districts": 1,
+      "districts": 362,
+      "rate": 0.0028
+    },
+    "IA": {
+      "partner_districts": 16,
+      "districts": 373,
+      "rate": 0.0429
+    },
+    "IN": {
+      "partner_districts": 0,
+      "districts": 386,
+      "rate": 0.0
+    },
+    "MA": {
+      "partner_districts": 7,
+      "districts": 397,
+      "rate": 0.0176
+    },
+    "WI": {
+      "partner_districts": 14,
+      "districts": 488,
+      "rate": 0.0287
+    },
+    "MN": {
+      "partner_districts": 2,
+      "districts": 509,
+      "rate": 0.0039
+    },
+    "OK": {
+      "partner_districts": 0,
+      "districts": 525,
+      "rate": 0.0
+    },
+    "AZ": {
+      "partner_districts": 1,
+      "districts": 552,
+      "rate": 0.0018
+    },
+    "MO": {
+      "partner_districts": 2,
+      "districts": 592,
+      "rate": 0.0034
+    },
+    "NJ": {
+      "partner_districts": 11,
+      "districts": 705,
+      "rate": 0.0156
+    },
+    "PA": {
+      "partner_districts": 6,
+      "districts": 755,
+      "rate": 0.0079
+    },
+    "MI": {
+      "partner_districts": 6,
+      "districts": 832,
+      "rate": 0.0072
+    },
+    "IL": {
+      "partner_districts": 25,
+      "districts": 911,
+      "rate": 0.0274
+    },
+    "OH": {
+      "partner_districts": 2,
+      "districts": 979,
+      "rate": 0.002
+    },
+    "NY": {
+      "partner_districts": 4,
+      "districts": 1114,
+      "rate": 0.0036
+    },
+    "TX": {
+      "partner_districts": 0,
+      "districts": 1131,
+      "rate": 0.0
+    },
+    "CA": {
+      "partner_districts": 5,
+      "districts": 2047,
+      "rate": 0.0024
+    }
+  },
+  "rfp_pursuit_by_state": {
+    "AZ": {
+      "inkwell": {
+        "pursued": 0,
+        "pending": 1,
+        "not_pursuing": 0,
+        "items": [
+          {
+            "title": "K-8 Core ELA Curriculum RFP",
+            "buyer": "Pendergast Elementary SD 92",
+            "due": "Jan 22",
+            "status": "pending",
+            "scan_date": "2026-12-09",
+            "slack": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
+            "url": "https://dashboard.starbridge.ai/bridge/dcc18a67-1b69-4f64-9dfe-342e588e1aa7?id=426ca3b3-4ef4-4207-98e8-c36e4289ef23"
+          }
+        ]
+      }
+    },
+    "CA": {
+      "gf8": {
+        "pursued": 0,
+        "pending": 1,
+        "not_pursuing": 0,
+        "items": [
+          {
+            "title": "Preschool and TK-3 Early Literacy Initiative Support RFP",
+            "buyer": "County of San Mateo",
+            "due": "Jan 29",
+            "status": "pending",
+            "scan_date": "2026-12-09",
+            "slack": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
+            "url": "https://dashboard.starbridge.ai/bridge/3b98c6a6-76f6-4353-8807-f7eb3f59031e?id=c20b0ff9-6c48-4940-9a74-d541887d316c"
+          }
+        ]
+      },
+      "inkwell": {
+        "pursued": 0,
+        "pending": 1,
+        "not_pursuing": 0,
+        "items": [
+          {
+            "title": "Preschool and TK-3 Early Literacy Initiative Support RFP",
+            "buyer": "County of San Mateo",
+            "due": "Jan 29",
+            "status": "pending",
+            "scan_date": "2026-12-09",
+            "slack": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
+            "url": "https://dashboard.starbridge.ai/bridge/3b98c6a6-76f6-4353-8807-f7eb3f59031e?id=c20b0ff9-6c48-4940-9a74-d541887d316c"
+          }
+        ]
+      }
+    }
+  },
+  "rfp_pursuit_meta": {
+    "pulled": "2026-12-09",
+    "channel": "https://inquired.slack.com/archives/CM7FF7TSP",
+    "window_days": 2,
+    "needs_human_read": []
   }
 }
