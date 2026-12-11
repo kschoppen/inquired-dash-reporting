@@ -85,8 +85,10 @@ LAST_SCORED_SELLING_YEAR = 2028  # start year of SY 2028-29; later selling years
 
 
 def selling_year_too_late(selling_year: str | None) -> bool:
-    """True for a selling year past SY 2028-29 (e.g. SY 2029-30). 'Not in forecast'
+    """True for a selling year past SY 2028-29 (e.g. SY 2029-30). 'Later' counts as late. 'Not in forecast'
     and blank are not 'late', they keep their decision points as before."""
+    if selling_year == "Later":  # the base's option for anything beyond SY 2029-30
+        return True
     m = re.match(r"SY (\d{4})-\d{2}$", selling_year or "")
     return bool(m) and int(m.group(1)) > LAST_SCORED_SELLING_YEAR
 

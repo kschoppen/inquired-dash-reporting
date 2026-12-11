@@ -1,16 +1,43 @@
 {
- "channel": "https://inquired.slack.com/archives/CM7FF7TSP",
- "pulled": "2026-12-09",
- "scans": [
-  {
-   "ts": "1796820521.922589",
-   "date": "2026-12-09",
-   "link": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
-   "items": [
-    {"title": "K-8 Core ELA Curriculum RFP", "buyer": "Pendergast Elementary SD 92", "state": "AZ", "due": "Jan 22", "products": ["inkwell"], "on_state_list": false, "url": "https://dashboard.starbridge.ai/bridge/dcc18a67-1b69-4f64-9dfe-342e588e1aa7?id=426ca3b3-4ef4-4207-98e8-c36e4289ef23"},
-    {"title": "Preschool and TK-3 Early Literacy Initiative Support RFP", "buyer": "County of San Mateo", "state": "CA", "due": "Jan 29", "products": ["gf8", "inkwell"], "on_state_list": false, "url": "https://dashboard.starbridge.ai/bridge/3b98c6a6-76f6-4353-8807-f7eb3f59031e?id=c20b0ff9-6c48-4940-9a74-d541887d316c"}
-   ],
-   "replies": []
+  "channel": "https://inquired.slack.com/archives/CM7FF7TSP",
+  "pulled": "2026-12-09",
+  "scans": [
+    {
+      "ts": "1796820521.922589",
+      "date": "2026-12-09",
+      "link": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
+      "items": [
+        {
+          "title": "K-8 Core ELA Curriculum RFP",
+          "buyer": "Pendergast Elementary SD 92",
+          "state": "AZ",
+          "due": "Jan 22",
+          "products": [
+            "inkwell"
+          ],
+          "on_state_list": false,
+          "url": "https://dashboard.starbridge.ai/bridge/dcc18a67-1b69-4f64-9dfe-342e588e1aa7?id=426ca3b3-4ef4-4207-98e8-c36e4289ef23"
+        },
+        {
+          "title": "Preschool and TK-3 Early Literacy Initiative Support RFP",
+          "buyer": "County of San Mateo",
+          "state": "CA",
+          "due": "Jan 29",
+          "products": [
+            "gf8",
+            "inkwell"
+          ],
+          "on_state_list": false,
+          "url": "https://dashboard.starbridge.ai/bridge/3b98c6a6-76f6-4353-8807-f7eb3f59031e?id=c20b0ff9-6c48-4940-9a74-d541887d316c"
+        }
+      ],
+      "replies": []
+    }
+  ],
+  "reply_shape": {
+    "user_id": "Slack user ID of the author (required; only a confirmer's ID counts, see CONFIRMER_IDS in scripts/build_rfp_pursuit.py)",
+    "user": "display name",
+    "ts": "message ts",
+    "text": "reply text"
   }
- ]
 }
