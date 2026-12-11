@@ -1,7 +1,7 @@
 {
   "skill": "state-signal",
   "title": "State Signal (MQA)",
-  "updated": "2026-12-07",
+  "updated": "2026-12-11",
   "warm_signals_pulled": "2026-12-07",
   "universe": "Companies at MQA or Engaged stage (mqa_lifecycle_stage) · Source: HubSpot",
   "actionability_rule": "actionable = no logged call/email/meeting (notes_last_contacted) in the last 60 days, or never contacted.",
@@ -3695,7 +3695,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 15
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "IL",
@@ -3717,7 +3718,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 11
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "NJ",
@@ -3739,7 +3741,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 11
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "MA",
@@ -3761,55 +3764,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
-    },
-    {
-      "state": "AZ",
-      "product": "inkwell",
-      "since": "2025-08",
-      "headline": "Arizona requires all K-5 teachers to earn a science-of-reading-based Literacy K-5 Endorsement starting August 1, 2025, alongside the May 2025 'Say Dyslexia' law.",
-      "sources": [
-        {
-          "title": "Literacy, K-5 Endorsement - Arizona Department of Education",
-          "url": "https://www.azed.gov/educator-certification/literacy-k-5-endorsement"
-        }
-      ],
-      "qualified": 39,
-      "actionable": 27,
-      "starbridge_open_rfps": 1,
-      "priority_score": 46,
-      "priority_tier": "act_now",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 6,
-        "board_meetings": 10,
-        "policy_recency": 6,
-        "hubspot_footprint": 15,
-        "adoption_window": 9
       },
-      "starbridge_open_rfps_product": 1
-    },
-    {
-      "state": "TX",
-      "product": "inkwell",
-      "since": "unknown",
-      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
-      "sources": [],
-      "qualified": 50,
-      "actionable": 30,
-      "starbridge_open_rfps": 31,
-      "source": "adoption_base",
-      "starbridge_open_rfps_product": 24,
-      "priority_score": 46,
-      "priority_tier": "act_now",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 12,
-        "board_meetings": 10,
-        "policy_recency": 0,
-        "hubspot_footprint": 15,
-        "adoption_window": 9
-      }
+      "held_for_confirmation": false
     },
     {
       "state": "MD",
@@ -3834,7 +3790,7 @@
       "actionable": 12,
       "starbridge_open_rfps": 2,
       "priority_score": 44,
-      "priority_tier": "act_now",
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
@@ -3843,7 +3799,8 @@
         "hubspot_footprint": 11,
         "adoption_window": 15
       },
-      "starbridge_open_rfps_product": 1
+      "starbridge_open_rfps_product": 1,
+      "held_for_confirmation": false
     },
     {
       "state": "PA",
@@ -3857,7 +3814,7 @@
       "source": "adoption_base",
       "starbridge_open_rfps_product": 1,
       "priority_score": 44,
-      "priority_tier": "act_now",
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 9,
@@ -3865,7 +3822,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "CT",
@@ -3882,7 +3840,7 @@
       "actionable": 30,
       "starbridge_open_rfps": 1,
       "priority_score": 42,
-      "priority_tier": "act_now",
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
@@ -3891,7 +3849,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 4
       },
-      "starbridge_open_rfps_product": 1
+      "starbridge_open_rfps_product": 1,
+      "held_for_confirmation": false
     },
     {
       "state": "WA",
@@ -3908,7 +3867,7 @@
       "actionable": 21,
       "starbridge_open_rfps": 0,
       "priority_score": 42,
-      "priority_tier": "act_now",
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
@@ -3917,7 +3876,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 7
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "CO",
@@ -3934,7 +3894,7 @@
       "actionable": 22,
       "starbridge_open_rfps": 0,
       "priority_score": 41,
-      "priority_tier": "act_now",
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
@@ -3943,7 +3903,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 10
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "CO",
@@ -3957,7 +3918,7 @@
       "source": "adoption_base",
       "starbridge_open_rfps_product": 0,
       "priority_score": 40,
-      "priority_tier": "act_now",
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
@@ -3965,7 +3926,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 13
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "WA",
@@ -3979,7 +3941,7 @@
       "source": "adoption_base",
       "starbridge_open_rfps_product": 0,
       "priority_score": 40,
-      "priority_tier": "act_now",
+      "priority_tier": "watch",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
@@ -3987,7 +3949,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 13
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "NJ",
@@ -4009,7 +3972,58 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 12
-      }
+      },
+      "held_for_confirmation": false
+    },
+    {
+      "state": "AZ",
+      "product": "inkwell",
+      "since": "2025-08",
+      "headline": "Arizona requires all K-5 teachers to earn a science-of-reading-based Literacy K-5 Endorsement starting August 1, 2025, alongside the May 2025 'Say Dyslexia' law.",
+      "sources": [
+        {
+          "title": "Literacy, K-5 Endorsement - Arizona Department of Education",
+          "url": "https://www.azed.gov/educator-certification/literacy-k-5-endorsement"
+        }
+      ],
+      "qualified": 39,
+      "actionable": 27,
+      "starbridge_open_rfps": 1,
+      "priority_score": 37,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 10,
+        "policy_recency": 6,
+        "hubspot_footprint": 15,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 1,
+      "held_for_confirmation": true
+    },
+    {
+      "state": "TX",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 50,
+      "actionable": 30,
+      "starbridge_open_rfps": 31,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 24,
+      "priority_score": 37,
+      "priority_tier": "watch",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 10,
+        "policy_recency": 0,
+        "hubspot_footprint": 15,
+        "adoption_window": 0
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "CT",
@@ -4031,7 +4045,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "MA",
@@ -4053,7 +4068,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "MI",
@@ -4075,7 +4091,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "MI",
@@ -4097,7 +4114,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "NY",
@@ -4119,7 +4137,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 7
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "TX",
@@ -4145,7 +4164,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 3
       },
-      "starbridge_open_rfps_product": 18
+      "starbridge_open_rfps_product": 18,
+      "held_for_confirmation": false
     },
     {
       "state": "OH",
@@ -4167,29 +4187,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
-    },
-    {
-      "state": "WI",
-      "product": "inkwell",
-      "since": "unknown",
-      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
-      "sources": [],
-      "qualified": 67,
-      "actionable": 43,
-      "starbridge_open_rfps": 1,
-      "source": "adoption_base",
-      "starbridge_open_rfps_product": 1,
-      "priority_score": 36,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 12,
-        "board_meetings": 0,
-        "policy_recency": 0,
-        "hubspot_footprint": 15,
-        "adoption_window": 9
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "OR",
@@ -4219,7 +4218,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 10
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "IA",
@@ -4245,7 +4245,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "NC",
@@ -4271,7 +4272,8 @@
         "hubspot_footprint": 11,
         "adoption_window": 11
       },
-      "starbridge_open_rfps_product": 2
+      "starbridge_open_rfps_product": 2,
+      "held_for_confirmation": false
     },
     {
       "state": "MA",
@@ -4293,7 +4295,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 7
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "OH",
@@ -4315,7 +4318,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 13
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "PA",
@@ -4337,7 +4341,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "KS",
@@ -4367,7 +4372,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 5
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "TN",
@@ -4393,7 +4399,8 @@
         "hubspot_footprint": 11,
         "adoption_window": 10
       },
-      "starbridge_open_rfps_product": 1
+      "starbridge_open_rfps_product": 1,
+      "held_for_confirmation": false
     },
     {
       "state": "MO",
@@ -4423,7 +4430,8 @@
         "hubspot_footprint": 15,
         "adoption_window": 4
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "KY",
@@ -4445,7 +4453,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 15,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "VA",
@@ -4471,7 +4480,8 @@
         "hubspot_footprint": 11,
         "adoption_window": 8
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "VA",
@@ -4493,7 +4503,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 11,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "GA",
@@ -4510,7 +4521,7 @@
       "actionable": 13,
       "starbridge_open_rfps": 1,
       "priority_score": 29,
-      "priority_tier": "watch",
+      "priority_tier": "low_priority",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
@@ -4519,55 +4530,31 @@
         "hubspot_footprint": 11,
         "adoption_window": 4
       },
-      "starbridge_open_rfps_product": 1
+      "starbridge_open_rfps_product": 1,
+      "held_for_confirmation": false
     },
     {
-      "state": "MD",
+      "state": "WI",
       "product": "inkwell",
       "since": "unknown",
       "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
       "sources": [],
-      "qualified": 21,
-      "actionable": 12,
-      "starbridge_open_rfps": 2,
+      "qualified": 67,
+      "actionable": 43,
+      "starbridge_open_rfps": 1,
       "source": "adoption_base",
-      "starbridge_open_rfps_product": 0,
-      "priority_score": 29,
-      "priority_tier": "watch",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 27,
+      "priority_tier": "low_priority",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 12,
         "board_meetings": 0,
         "policy_recency": 0,
-        "hubspot_footprint": 11,
-        "adoption_window": 6
-      }
-    },
-    {
-      "state": "OH",
-      "product": "inkwell",
-      "since": "2023",
-      "headline": "Ohio's 2023 House Bill 33 required every district adopt a state-approved, science-of-reading-aligned core ELA curriculum for PreK-5 by SY2024-25, backed by $168M, and banned three-cueing.",
-      "sources": [
-        {
-          "title": "Updated list of approved core curriculum - Ohio Dept of Education and Workforce",
-          "url": "https://education.ohio.gov/Media/Ed-Connection/March-4-2024/Updated-list-of-approved-core-curriculum-and-instr?feed=NewsletterRSS"
-        }
-      ],
-      "qualified": 37,
-      "actionable": 28,
-      "starbridge_open_rfps": 0,
-      "priority_score": 27,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 6,
-        "board_meetings": 0,
-        "policy_recency": 2,
         "hubspot_footprint": 15,
-        "adoption_window": 4
+        "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "held_for_confirmation": false
     },
     {
       "state": "NC",
@@ -4581,7 +4568,7 @@
       "source": "adoption_base",
       "starbridge_open_rfps_product": 2,
       "priority_score": 27,
-      "priority_tier": "watch",
+      "priority_tier": "low_priority",
       "priority_breakdown": {
         "open_opportunity": 0,
         "account_warmth": 6,
@@ -4589,33 +4576,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 11,
         "adoption_window": 10
-      }
-    },
-    {
-      "state": "SC",
-      "product": "inkwell",
-      "since": "2024-12",
-      "headline": "South Carolina's Act 114 (amending the Read to Succeed Act) requires K-5 reading instruction aligned to the science of reading, bans the three-cueing method, and adds reading screening three times a year; the 2024-25 State Reading Plan implementing it was published December 2024.",
-      "sources": [
-        {
-          "title": "SC Dept. of Education - 2024-25 State Reading Plan (Act 114)",
-          "url": "https://ed.sc.gov/instruction/early-learning-and-literacy/read-to-succeed/reading-plans-state-district-and-school/2024-2025-sc-state-reading-plan/"
-        }
-      ],
-      "qualified": 14,
-      "actionable": 10,
-      "starbridge_open_rfps": 1,
-      "priority_score": 25,
-      "priority_tier": "watch",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 3,
-        "board_meetings": 0,
-        "policy_recency": 6,
-        "hubspot_footprint": 7,
-        "adoption_window": 9
       },
-      "starbridge_open_rfps_product": 0
+      "held_for_confirmation": false
     },
     {
       "state": "OK",
@@ -4641,7 +4603,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "NH",
@@ -4667,7 +4630,58 @@
         "hubspot_footprint": 7,
         "adoption_window": 5
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
+    },
+    {
+      "state": "MD",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 21,
+      "actionable": 12,
+      "starbridge_open_rfps": 2,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 0,
+      "priority_score": 23,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 12,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 0
+      },
+      "held_for_confirmation": false
+    },
+    {
+      "state": "OH",
+      "product": "inkwell",
+      "since": "2023",
+      "headline": "Ohio's 2023 House Bill 33 required every district adopt a state-approved, science-of-reading-aligned core ELA curriculum for PreK-5 by SY2024-25, backed by $168M, and banned three-cueing.",
+      "sources": [
+        {
+          "title": "Updated list of approved core curriculum - Ohio Dept of Education and Workforce",
+          "url": "https://education.ohio.gov/Media/Ed-Connection/March-4-2024/Updated-list-of-approved-core-curriculum-and-instr?feed=NewsletterRSS"
+        }
+      ],
+      "qualified": 37,
+      "actionable": 28,
+      "starbridge_open_rfps": 0,
+      "priority_score": 23,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 15,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "HI",
@@ -4689,7 +4703,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 7,
         "adoption_window": 10
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "NE",
@@ -4715,7 +4730,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "FL",
@@ -4741,7 +4757,8 @@
         "hubspot_footprint": 11,
         "adoption_window": 3
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "ME",
@@ -4763,29 +4780,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 11,
         "adoption_window": 5
-      }
-    },
-    {
-      "state": "FL",
-      "product": "inkwell",
-      "since": "unknown",
-      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
-      "sources": [],
-      "qualified": 23,
-      "actionable": 17,
-      "starbridge_open_rfps": 1,
-      "source": "adoption_base",
-      "starbridge_open_rfps_product": 1,
-      "priority_score": 21,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 6,
-        "board_meetings": 0,
-        "policy_recency": 0,
-        "hubspot_footprint": 11,
-        "adoption_window": 4
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "IN",
@@ -4811,7 +4807,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "VT",
@@ -4837,7 +4834,8 @@
         "hubspot_footprint": 4,
         "adoption_window": 9
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "LA",
@@ -4859,7 +4857,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 7,
         "adoption_window": 13
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "NV",
@@ -4881,33 +4880,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 7,
         "adoption_window": 10
-      }
-    },
-    {
-      "state": "NV",
-      "product": "inkwell",
-      "since": "2025-06",
-      "headline": "Nevada's SB460 (signed June 2025) codified the science of reading into law, requiring K-3 teachers complete coursework in research-backed reading instruction; SB52 sets a 2028-29 effective date for reading-based 3rd-grade retention.",
-      "sources": [
-        {
-          "title": "SB460 Overview - Nevada Legislature",
-          "url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12863/Overview"
-        }
-      ],
-      "qualified": 12,
-      "actionable": 9,
-      "starbridge_open_rfps": 0,
-      "priority_score": 19,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 3,
-        "board_meetings": 0,
-        "policy_recency": 6,
-        "hubspot_footprint": 7,
-        "adoption_window": 3
       },
-      "starbridge_open_rfps_product": 0
+      "held_for_confirmation": false
     },
     {
       "state": "DC",
@@ -4929,7 +4903,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 4,
         "adoption_window": 12
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "UT",
@@ -4955,33 +4930,8 @@
         "hubspot_footprint": 4,
         "adoption_window": 7
       },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "ID",
-      "product": "inkwell",
-      "since": "unknown",
-      "headline": "Idaho requires K-3 reading curriculum aligned to the science of reading beginning SY2024-25, drawn from a state-reviewed materials list on a six-year rotating cycle (Idaho Code 33-1806(5), Literacy Achievement and Accountability Act).",
-      "sources": [
-        {
-          "title": "Idaho Code Title 33, Chapter 18",
-          "url": "https://legislature.idaho.gov/statutesrules/idstat/title33/t33ch18/sect33-1811/"
-        }
-      ],
-      "qualified": 8,
-      "actionable": 4,
-      "starbridge_open_rfps": 2,
-      "priority_score": 18,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 0,
-        "board_meetings": 5,
-        "policy_recency": 0,
-        "hubspot_footprint": 4,
-        "adoption_window": 9
-      },
-      "starbridge_open_rfps_product": 2
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "LA",
@@ -5007,7 +4957,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 3
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "ID",
@@ -5029,7 +4980,31 @@
         "policy_recency": 0,
         "hubspot_footprint": 4,
         "adoption_window": 14
-      }
+      },
+      "held_for_confirmation": false
+    },
+    {
+      "state": "FL",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "No cited policy signal. On the list because the adoption base marks it GO.",
+      "sources": [],
+      "qualified": 23,
+      "actionable": 17,
+      "starbridge_open_rfps": 1,
+      "source": "adoption_base",
+      "starbridge_open_rfps_product": 1,
+      "priority_score": 17,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 6,
+        "board_meetings": 0,
+        "policy_recency": 0,
+        "hubspot_footprint": 11,
+        "adoption_window": 0
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "ME",
@@ -5055,7 +5030,62 @@
         "hubspot_footprint": 11,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
+    },
+    {
+      "state": "SC",
+      "product": "inkwell",
+      "since": "2024-12",
+      "headline": "South Carolina's Act 114 (amending the Read to Succeed Act) requires K-5 reading instruction aligned to the science of reading, bans the three-cueing method, and adds reading screening three times a year; the 2024-25 State Reading Plan implementing it was published December 2024.",
+      "sources": [
+        {
+          "title": "SC Dept. of Education - 2024-25 State Reading Plan (Act 114)",
+          "url": "https://ed.sc.gov/instruction/early-learning-and-literacy/read-to-succeed/reading-plans-state-district-and-school/2024-2025-sc-state-reading-plan/"
+        }
+      ],
+      "qualified": 14,
+      "actionable": 10,
+      "starbridge_open_rfps": 1,
+      "priority_score": 16,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
+    },
+    {
+      "state": "NV",
+      "product": "inkwell",
+      "since": "2025-06",
+      "headline": "Nevada's SB460 (signed June 2025) codified the science of reading into law, requiring K-3 teachers complete coursework in research-backed reading instruction; SB52 sets a 2028-29 effective date for reading-based 3rd-grade retention.",
+      "sources": [
+        {
+          "title": "SB460 Overview - Nevada Legislature",
+          "url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12863/Overview"
+        }
+      ],
+      "qualified": 12,
+      "actionable": 9,
+      "starbridge_open_rfps": 0,
+      "priority_score": 16,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 3,
+        "board_meetings": 0,
+        "policy_recency": 6,
+        "hubspot_footprint": 7,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "AL",
@@ -5081,7 +5111,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "DC",
@@ -5103,7 +5134,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 4,
         "adoption_window": 9
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "RI",
@@ -5125,7 +5157,8 @@
         "policy_recency": 0,
         "hubspot_footprint": 4,
         "adoption_window": 12
-      }
+      },
+      "held_for_confirmation": false
     },
     {
       "state": "HI",
@@ -5151,7 +5184,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "RI",
@@ -5177,7 +5211,8 @@
         "hubspot_footprint": 4,
         "adoption_window": 10
       },
-      "starbridge_open_rfps_product": 4
+      "starbridge_open_rfps_product": 4,
+      "held_for_confirmation": false
     },
     {
       "state": "DE",
@@ -5207,7 +5242,8 @@
         "hubspot_footprint": 4,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 1
+      "starbridge_open_rfps_product": 1,
+      "held_for_confirmation": false
     },
     {
       "state": "AK",
@@ -5233,7 +5269,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 5
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "SD",
@@ -5259,33 +5296,8 @@
         "hubspot_footprint": 4,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
-    },
-    {
-      "state": "WV",
-      "product": "inkwell",
-      "since": "2023",
-      "headline": "West Virginia's 2023 Third Grade Success Act now requires mandatory retention of K-3 students not proficient in ELA/math, effective SY2026-27 (current school year); teachers must use WVDE-approved science-of-reading materials by 2026-27.",
-      "sources": [
-        {
-          "title": "Third Grade Success Act - West Virginia Department of Education",
-          "url": "https://wvde.us/third-grade-success-act/"
-        }
-      ],
-      "qualified": 4,
-      "actionable": 2,
-      "starbridge_open_rfps": 0,
-      "priority_score": 13,
-      "priority_tier": "low_priority",
-      "priority_breakdown": {
-        "open_opportunity": 0,
-        "account_warmth": 0,
-        "board_meetings": 0,
-        "policy_recency": 2,
-        "hubspot_footprint": 2,
-        "adoption_window": 9
-      },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "MT",
@@ -5311,7 +5323,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "AR",
@@ -5337,7 +5350,8 @@
         "hubspot_footprint": 7,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "ND",
@@ -5363,7 +5377,8 @@
         "hubspot_footprint": 4,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "MS",
@@ -5389,7 +5404,8 @@
         "hubspot_footprint": 2,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 1
+      "starbridge_open_rfps_product": 1,
+      "held_for_confirmation": false
     },
     {
       "state": "WY",
@@ -5415,7 +5431,35 @@
         "hubspot_footprint": 2,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
+    },
+    {
+      "state": "ID",
+      "product": "inkwell",
+      "since": "unknown",
+      "headline": "Idaho requires K-3 reading curriculum aligned to the science of reading beginning SY2024-25, drawn from a state-reviewed materials list on a six-year rotating cycle (Idaho Code 33-1806(5), Literacy Achievement and Accountability Act).",
+      "sources": [
+        {
+          "title": "Idaho Code Title 33, Chapter 18",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/title33/t33ch18/sect33-1811/"
+        }
+      ],
+      "qualified": 8,
+      "actionable": 4,
+      "starbridge_open_rfps": 2,
+      "priority_score": 9,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 5,
+        "policy_recency": 0,
+        "hubspot_footprint": 4,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 2,
+      "held_for_confirmation": false
     },
     {
       "state": "DC",
@@ -5441,7 +5485,8 @@
         "hubspot_footprint": 4,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     },
     {
       "state": "NM",
@@ -5467,7 +5512,35 @@
         "hubspot_footprint": 4,
         "adoption_window": 0
       },
-      "starbridge_open_rfps_product": 0
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
+    },
+    {
+      "state": "WV",
+      "product": "inkwell",
+      "since": "2023",
+      "headline": "West Virginia's 2023 Third Grade Success Act now requires mandatory retention of K-3 students not proficient in ELA/math, effective SY2026-27 (current school year); teachers must use WVDE-approved science-of-reading materials by 2026-27.",
+      "sources": [
+        {
+          "title": "Third Grade Success Act - West Virginia Department of Education",
+          "url": "https://wvde.us/third-grade-success-act/"
+        }
+      ],
+      "qualified": 4,
+      "actionable": 2,
+      "starbridge_open_rfps": 0,
+      "priority_score": 4,
+      "priority_tier": "low_priority",
+      "priority_breakdown": {
+        "open_opportunity": 0,
+        "account_warmth": 0,
+        "board_meetings": 0,
+        "policy_recency": 2,
+        "hubspot_footprint": 2,
+        "adoption_window": 0
+      },
+      "starbridge_open_rfps_product": 0,
+      "held_for_confirmation": false
     }
   ],
   "accounts_by_state": {
@@ -11159,6 +11232,21 @@
     }
   },
   "penetration_by_state": {
+    "DC": {
+      "partner_districts": 0,
+      "districts": 1,
+      "rate": 0.0
+    },
+    "HI": {
+      "partner_districts": 0,
+      "districts": 1,
+      "rate": 0.0
+    },
+    "AS": {
+      "partner_districts": 0,
+      "districts": 1,
+      "rate": 0.0
+    },
     "GU": {
       "partner_districts": 0,
       "districts": 1,
@@ -11174,284 +11262,264 @@
       "districts": 1,
       "rate": 0.0
     },
-    "HI": {
-      "partner_districts": 0,
-      "districts": 2,
-      "rate": 0.0
-    },
     "VI": {
       "partner_districts": 0,
       "districts": 2,
       "rate": 0.0
     },
-    "International": {
-      "partner_districts": 1,
-      "districts": 10,
-      "rate": 0.1
-    },
-    "MD": {
-      "partner_districts": 4,
-      "districts": 29,
-      "rate": 0.1379
+    "DE": {
+      "partner_districts": 0,
+      "districts": 19,
+      "rate": 0.0
     },
     "NV": {
       "partner_districts": 1,
-      "districts": 36,
-      "rate": 0.0278
+      "districts": 19,
+      "rate": 0.0526
     },
-    "DE": {
+    "MD": {
+      "partner_districts": 3,
+      "districts": 24,
+      "rate": 0.125
+    },
+    "RI": {
       "partner_districts": 0,
-      "districts": 38,
+      "districts": 36,
       "rate": 0.0
     },
-    "AK": {
-      "partner_districts": 1,
-      "districts": 45,
-      "rate": 0.0222
+    "UT": {
+      "partner_districts": 0,
+      "districts": 43,
+      "rate": 0.0
     },
     "WY": {
       "partner_districts": 0,
       "districts": 49,
       "rate": 0.0
     },
-    "RI": {
-      "partner_districts": 0,
-      "districts": 57,
-      "rate": 0.0
-    },
-    "DC": {
-      "partner_districts": 0,
-      "districts": 59,
-      "rate": 0.0
+    "AK": {
+      "partner_districts": 1,
+      "districts": 53,
+      "rate": 0.0189
     },
     "WV": {
       "partner_districts": 0,
-      "districts": 60,
+      "districts": 55,
       "rate": 0.0
     },
     "FL": {
       "partner_districts": 0,
-      "districts": 88,
+      "districts": 69,
+      "rate": 0.0
+    },
+    "LA": {
+      "partner_districts": 0,
+      "districts": 70,
       "rate": 0.0
     },
     "SC": {
       "partner_districts": 0,
-      "districts": 92,
-      "rate": 0.0
-    },
-    "VT": {
-      "partner_districts": 2,
-      "districts": 94,
-      "rate": 0.0213
-    },
-    "ME": {
-      "partner_districts": 0,
-      "districts": 141,
-      "rate": 0.0
-    },
-    "VA": {
-      "partner_districts": 0,
-      "districts": 142,
-      "rate": 0.0
-    },
-    "NM": {
-      "partner_districts": 0,
-      "districts": 145,
-      "rate": 0.0
-    },
-    "AL": {
-      "partner_districts": 0,
-      "districts": 152,
-      "rate": 0.0
-    },
-    "NH": {
-      "partner_districts": 0,
-      "districts": 153,
-      "rate": 0.0
-    },
-    "TN": {
-      "partner_districts": 0,
-      "districts": 161,
-      "rate": 0.0
-    },
-    "MS": {
-      "partner_districts": 0,
-      "districts": 163,
-      "rate": 0.0
-    },
-    "SD": {
-      "partner_districts": 0,
-      "districts": 165,
-      "rate": 0.0
-    },
-    "UT": {
-      "partner_districts": 0,
-      "districts": 174,
-      "rate": 0.0
-    },
-    "ND": {
-      "partner_districts": 0,
-      "districts": 177,
+      "districts": 76,
       "rate": 0.0
     },
     "ID": {
       "partner_districts": 0,
-      "districts": 183,
+      "districts": 116,
       "rate": 0.0
+    },
+    "NC": {
+      "partner_districts": 0,
+      "districts": 125,
+      "rate": 0.0
+    },
+    "NM": {
+      "partner_districts": 0,
+      "districts": 130,
+      "rate": 0.0
+    },
+    "VA": {
+      "partner_districts": 0,
+      "districts": 131,
+      "rate": 0.0
+    },
+    "AL": {
+      "partner_districts": 0,
+      "districts": 140,
+      "rate": 0.0
+    },
+    "TN": {
+      "partner_districts": 0,
+      "districts": 141,
+      "rate": 0.0
+    },
+    "MS": {
+      "partner_districts": 0,
+      "districts": 146,
+      "rate": 0.0
+    },
+    "SD": {
+      "partner_districts": 0,
+      "districts": 169,
+      "rate": 0.0
+    },
+    "CT": {
+      "partner_districts": 1,
+      "districts": 170,
+      "rate": 0.0059
     },
     "KY": {
       "partner_districts": 0,
-      "districts": 196,
-      "rate": 0.0
-    },
-    "CO": {
-      "partner_districts": 4,
-      "districts": 204,
-      "rate": 0.0196
-    },
-    "LA": {
-      "partner_districts": 0,
-      "districts": 210,
+      "districts": 171,
       "rate": 0.0
     },
     "OR": {
-      "partner_districts": 2,
-      "districts": 213,
-      "rate": 0.0094
+      "partner_districts": 1,
+      "districts": 174,
+      "rate": 0.0057
     },
-    "CT": {
-      "partner_districts": 3,
-      "districts": 215,
-      "rate": 0.014
+    "CO": {
+      "partner_districts": 2,
+      "districts": 178,
+      "rate": 0.0112
     },
     "GA": {
-      "partner_districts": 1,
-      "districts": 245,
-      "rate": 0.0041
-    },
-    "MT": {
       "partner_districts": 0,
-      "districts": 246,
+      "districts": 180,
       "rate": 0.0
     },
-    "NE": {
+    "NH": {
       "partner_districts": 0,
-      "districts": 249,
+      "districts": 181,
+      "rate": 0.0
+    },
+    "ND": {
+      "partner_districts": 0,
+      "districts": 181,
       "rate": 0.0
     },
     "AR": {
       "partner_districts": 1,
-      "districts": 261,
-      "rate": 0.0038
+      "districts": 233,
+      "rate": 0.0043
     },
-    "KS": {
+    "NE": {
       "partner_districts": 0,
-      "districts": 296,
+      "districts": 246,
       "rate": 0.0
     },
-    "WA": {
-      "partner_districts": 5,
-      "districts": 318,
-      "rate": 0.0157
-    },
-    "NC": {
-      "partner_districts": 1,
-      "districts": 362,
-      "rate": 0.0028
-    },
-    "IA": {
-      "partner_districts": 16,
-      "districts": 373,
-      "rate": 0.0429
-    },
-    "IN": {
+    "ME": {
       "partner_districts": 0,
-      "districts": 386,
-      "rate": 0.0
-    },
-    "MA": {
-      "partner_districts": 7,
-      "districts": 397,
-      "rate": 0.0176
-    },
-    "WI": {
-      "partner_districts": 14,
-      "districts": 488,
-      "rate": 0.0287
-    },
-    "MN": {
-      "partner_districts": 2,
-      "districts": 509,
-      "rate": 0.0039
-    },
-    "OK": {
-      "partner_districts": 0,
-      "districts": 525,
+      "districts": 260,
       "rate": 0.0
     },
     "AZ": {
-      "partner_districts": 1,
-      "districts": 552,
-      "rate": 0.0018
+      "partner_districts": 0,
+      "districts": 276,
+      "rate": 0.0
     },
-    "MO": {
-      "partner_districts": 2,
-      "districts": 592,
-      "rate": 0.0034
+    "KS": {
+      "partner_districts": 0,
+      "districts": 287,
+      "rate": 0.0
     },
-    "NJ": {
-      "partner_districts": 11,
-      "districts": 705,
-      "rate": 0.0156
+    "IN": {
+      "partner_districts": 0,
+      "districts": 291,
+      "rate": 0.0
+    },
+    "WA": {
+      "partner_districts": 3,
+      "districts": 306,
+      "rate": 0.0098
+    },
+    "MA": {
+      "partner_districts": 5,
+      "districts": 323,
+      "rate": 0.0155
+    },
+    "IA": {
+      "partner_districts": 6,
+      "districts": 326,
+      "rate": 0.0184
+    },
+    "MN": {
+      "partner_districts": 0,
+      "districts": 333,
+      "rate": 0.0
+    },
+    "MT": {
+      "partner_districts": 0,
+      "districts": 402,
+      "rate": 0.0
+    },
+    "WI": {
+      "partner_districts": 7,
+      "districts": 423,
+      "rate": 0.0165
     },
     "PA": {
-      "partner_districts": 6,
-      "districts": 755,
-      "rate": 0.0079
+      "partner_districts": 4,
+      "districts": 500,
+      "rate": 0.008
+    },
+    "OK": {
+      "partner_districts": 0,
+      "districts": 510,
+      "rate": 0.0
+    },
+    "MO": {
+      "partner_districts": 1,
+      "districts": 518,
+      "rate": 0.0019
     },
     "MI": {
-      "partner_districts": 6,
-      "districts": 832,
-      "rate": 0.0072
+      "partner_districts": 4,
+      "districts": 541,
+      "rate": 0.0074
     },
-    "IL": {
-      "partner_districts": 25,
-      "districts": 911,
-      "rate": 0.0274
+    "NJ": {
+      "partner_districts": 8,
+      "districts": 563,
+      "rate": 0.0142
     },
     "OH": {
-      "partner_districts": 2,
-      "districts": 979,
-      "rate": 0.002
+      "partner_districts": 1,
+      "districts": 619,
+      "rate": 0.0016
     },
     "NY": {
-      "partner_districts": 4,
-      "districts": 1114,
-      "rate": 0.0036
+      "partner_districts": 2,
+      "districts": 691,
+      "rate": 0.0029
+    },
+    "IL": {
+      "partner_districts": 16,
+      "districts": 857,
+      "rate": 0.0187
+    },
+    "CA": {
+      "partner_districts": 3,
+      "districts": 981,
+      "rate": 0.0031
     },
     "TX": {
       "partner_districts": 0,
-      "districts": 1131,
+      "districts": 1023,
       "rate": 0.0
-    },
-    "CA": {
-      "partner_districts": 5,
-      "districts": 2047,
-      "rate": 0.0024
     }
   },
   "rfp_pursuit_by_state": {
     "AZ": {
       "inkwell": {
         "pursued": 0,
-        "pending": 1,
-        "not_pursuing": 0,
+        "pending": 0,
+        "not_pursuing": 1,
         "items": [
           {
             "title": "K-8 Core ELA Curriculum RFP",
             "buyer": "Pendergast Elementary SD 92",
             "due": "Jan 22",
-            "status": "pending",
+            "status": "not_pursuing",
             "scan_date": "2026-12-09",
             "slack": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
             "url": "https://dashboard.starbridge.ai/bridge/dcc18a67-1b69-4f64-9dfe-342e588e1aa7?id=426ca3b3-4ef4-4207-98e8-c36e4289ef23"
@@ -11462,14 +11530,14 @@
     "CA": {
       "gf8": {
         "pursued": 0,
-        "pending": 1,
-        "not_pursuing": 0,
+        "pending": 0,
+        "not_pursuing": 1,
         "items": [
           {
             "title": "Preschool and TK-3 Early Literacy Initiative Support RFP",
             "buyer": "County of San Mateo",
             "due": "Jan 29",
-            "status": "pending",
+            "status": "not_pursuing",
             "scan_date": "2026-12-09",
             "slack": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
             "url": "https://dashboard.starbridge.ai/bridge/3b98c6a6-76f6-4353-8807-f7eb3f59031e?id=c20b0ff9-6c48-4940-9a74-d541887d316c"
@@ -11478,14 +11546,14 @@
       },
       "inkwell": {
         "pursued": 0,
-        "pending": 1,
-        "not_pursuing": 0,
+        "pending": 0,
+        "not_pursuing": 1,
         "items": [
           {
             "title": "Preschool and TK-3 Early Literacy Initiative Support RFP",
             "buyer": "County of San Mateo",
             "due": "Jan 29",
-            "status": "pending",
+            "status": "not_pursuing",
             "scan_date": "2026-12-09",
             "slack": "https://inquired.slack.com/archives/CM7FF7TSP/p1796820521922589",
             "url": "https://dashboard.starbridge.ai/bridge/3b98c6a6-76f6-4353-8807-f7eb3f59031e?id=c20b0ff9-6c48-4940-9a74-d541887d316c"

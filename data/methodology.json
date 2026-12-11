@@ -433,22 +433,22 @@
      "how": "The Monday routine exports the last 14 days of scans and their thread replies into `data/rfps-scan-snapshot.json`; `scripts/build_rfp_pursuit.py` applies the 2-day rule. A person reviews procurement-stage updates before they go to `field_signal_by_state`"
     },
     {
-     "source": "[HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list) partner and district counts",
-     "what": "Partner districts (`current_partner`) and district companies by `state_st`, for Penetration",
-     "how": "`scripts/build_state_warmth.py` (read-only, `HUBSPOT_PRIVATE_APP_TOKEN`); denominators saved in `data/state-districts-hubspot.json`"
+     "source": "[Urban Institute Education Data Portal](https://educationdata.urban.org/documentation/) (NCES Common Core of Data) and [HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list) partner counts",
+     "what": "Partner districts (`current_partner`, NCES type Regular Local) by `state_st`, over NCES regular local school districts per state, for Penetration",
+     "how": "`scripts/build_state_warmth.py` (read-only, `HUBSPOT_PRIVATE_APP_TOKEN`); NCES 2024 denominators saved in `data/state-districts-nces.json` (agency type 1 from the portal's CCD directory API; refresh yearly)"
     }
    ],
    "score_table": [
     {
      "ingredient": "Adoption window",
      "max": 25,
-     "tiers": "Decision: GO 15 · Conditional GO 12 · On list 10 · Open market 8 · WATCH 6 · PASS and Not eligible 0. Plus selling year (only if the decision scores): SY 2026-27 +7 · SY 2027-28 +5 · SY 2028-29 +2. Plus Marketing focus state +3. Then multiplied by Confidence (Decided 100% · Tentative 70% · Strategy open 40%) and by 60% until the row's Last verified date is within 90 days",
+     "tiers": "Decision: GO 15 · Conditional GO 12 · On list 10 · Open market 8 · WATCH 6 · PASS and Not eligible 0. Plus selling year (only if the decision scores): SY 2026-27 +7 · SY 2027-28 +5 · SY 2028-29 +2; a selling year after SY 2028-29 scores 0 for the whole ingredient. Plus Marketing focus state +3. Then multiplied by Confidence (Decided 100% · Tentative 70% · Strategy open 40%) and by 60% until the row's Last verified date is within 90 days",
      "source": "[State adoption Airtable base](https://airtable.com/appvZRVK3h5lGxQV7/tblnpIZD9wJehR5J9/viwSJE7V1FQWxmd1R), Adoption opportunities table (state x product x grade band; the strongest decision per state and product). Pulled into `adoption_by_state` by `scripts/build_adoption_from_airtable.py`. Provisional while rows are unverified"
     },
     {
      "ingredient": "Open opportunity",
      "max": 25,
-     "tiers": "Confirmed pursuits for this state and product: 0 → 0 · 1 → 15 · 2 → 20 · 3+ → 25. An item scores only when someone in its Slack thread explicitly says we are going after it. No confirmation within 2 days means we are not pursuing it (0). Under 2 days old and unconfirmed shows as pending (0)",
+     "tiers": "Confirmed pursuits for this state and product: 0 → 0 · 1 → 15 · 2 → 20 · 3+ → 25. An item scores only when Jeanette explicitly says in its Slack thread that we are going after it; replies from anyone else do not count. No confirmation within 2 days means we are not pursuing it (0). Under 2 days old and unconfirmed shows as pending (0)",
      "source": "Daily RFP scan in [#rfps](https://inquired.slack.com/archives/CM7FF7TSP), \"Worth a look\" items and their thread replies. Read by the Monday routine into `rfp_pursuit_by_state` by `scripts/build_rfp_pursuit.py`. Replaces the Starbridge RFP count, because only about 2 of 10 Starbridge RFPs were relevant (Jeanette, 2026-12-09)"
     },
     {
@@ -499,7 +499,7 @@
     },
     {
      "rule": "Priority tiers",
-     "value": "High 40+ · Medium 25-39 · Low under 25. Recomputed by `scripts/score_watch_states.py` on every refresh. Provisional cutoffs (were 56 and 32)",
+     "value": "High 45+ · Medium 30-44 · Low under 30. Recomputed by `scripts/score_watch_states.py` on every refresh. Provisional cutoffs (were 56 and 32; set to 45 and 30 on 2026-12-11 on Elise's advice, to be re-set when the 60% unverified discount lifts). A row whose adoption data carries a flag someone must confirm (Arizona Inkwell) is held at Medium until the flag is cleared",
      "why": "Turns a 41-state list into a workable shortlist for Marketing and Sales"
     },
     {
@@ -561,10 +561,10 @@
     "If the Airtable connection is unavailable, Decision badges stay blank; the rest of the tab still works.",
     "Adoption window rows in the base are mostly unverified, so the ingredient counts at 60% until Jeanette's team verifies each row's Last verified date. A state-product with no row in the base scores 0 there.",
     "Account warmth is counted for the whole state, because HubSpot has no company-level product rollup.",
-    "Penetration uses HubSpot district companies as the denominator. HubSpot may miss or double-count some districts, so treat the rate as a guide.",
+    "Penetration uses NCES 2024 regular local school districts as the denominator. HubSpot holds fewer districts than NCES in some states (Maine, Montana, Arizona), so a low rate there partly reflects accounts not yet in HubSpot.",
     "The #rfps rule reads the Slack scan once a week, so a pursuit confirmed mid-week shows on the next Monday refresh."
    ],
-   "tiers": "High 40+ · Medium 25-39 · Low under 25 (hidden from the Marketing table). Provisional: the cutoffs were lowered from 56 and 32 when Starbridge RFPs left the score, and are for Elise and Jeanette to confirm.",
+   "tiers": "High 45+ · Medium 30-44 · Low under 30 (hidden from the Marketing table). Provisional: the cutoffs were lowered from 56 and 32 when Starbridge RFPs left the score, and set to 45 and 30 on 2026-12-11. They are re-set when the 60% discount on unverified adoption rows lifts. A flagged row (Arizona Inkwell) is held at Medium until Jeanette confirms.",
    "example_from": "data/state-signal.json",
    "example_keys": {
     "adoption_window": "Adoption window",
@@ -577,7 +577,7 @@
    "not_scored": [
     {
      "item": "Penetration",
-     "how": "Partner districts divided by district companies in the state, from [HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list) (`current_partner`, company type District). Shown in the Sales and Marketing tables. The denominator is a HubSpot count in `data/state-districts-hubspot.json`, not NCES. Display only until Jeanette and Elise decide whether a low rate means opportunity or a weak foothold"
+     "how": "Partner districts divided by district companies in the state, from [HubSpot](https://app.hubspot.com/contacts/4451852/objects/0-2/views/all/list) (`current_partner`, company type District). Shown in the Sales and Marketing tables. Partner districts are HubSpot companies with NCES type Regular Local. The denominator is the NCES 2024 count of regular local school districts (Urban Institute Education Data Portal, CCD directory) in `data/state-districts-nces.json`; charters and state or regional agencies are not counted. HubSpot holds fewer districts than NCES in Maine, Montana and Arizona, which is why it is not the denominator. Display only until Jeanette and Elise decide whether a low rate means opportunity or a weak foothold"
     },
     {
      "item": "Starbridge RFPs",

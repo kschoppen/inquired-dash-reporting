@@ -1825,12 +1825,12 @@ function renderStateSignal(d) {
     return `<table class="ss-dash"><thead><tr><th>State</th><th>Priority</th><th>Product</th><th>Qualified</th><th>Actionable</th><th>Open opp. (#rfps)</th><th>Penetration</th><th>Signal since</th><th>Next adoption</th><th>Decision</th></tr></thead><tbody id="ssWatchBody">${body}</tbody></table>`;
   }
 
-  // Penetration: partner districts / district companies in HubSpot (display only, not scored).
+  // Penetration: HubSpot partner districts / NCES regular local districts (display only, not scored).
   function penetrationCellHtml(state) {
     const p = (d.penetration_by_state || {})[state];
     if (!p || !p.districts) return '<span class="meta-small">—</span>';
     const pct = (p.rate * 100).toFixed(p.rate < 0.1 ? 1 : 0);
-    return `<span title="${p.partner_districts} partner districts of ${p.districts} district companies in HubSpot">${pct}% <span class="meta-small">(${p.partner_districts}/${p.districts})</span></span>`;
+    return `<span title="${p.partner_districts} partner districts of ${p.districts} regular local districts (NCES 2024)">${pct}% <span class="meta-small">(${p.partner_districts}/${p.districts})</span></span>`;
   }
 
   // Open opportunity: #rfps scan items someone confirmed we are going after (scored), plus pending ones (not scored).

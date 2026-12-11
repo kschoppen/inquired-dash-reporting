@@ -7,7 +7,9 @@ the Monday routine; see SIGNALS_ROUTINE.md).
 
 Rule (Kelsey, States Sales call 2026-12-09):
   - Only "Worth a look" items can count.
-  - An item counts as PURSUED when someone in the thread explicitly says we are going after it.
+  - An item counts as PURSUED when the named confirmer (CONFIRMERS, Jeanette; Kelsey and Elise,
+    2026-12-11) explicitly says in the thread that we are going after it. A reply with no `user`
+    field, or from anyone else, does not confirm.
     Explicit = a reply naming the item (buyer, state or a title fragment) with a phrase like
     "going after", "we're pursuing", "we will bid", "submitting", "go on this", or a single-item
     scan whose reply says so. Anything vaguer is listed under `needs_human_read` and scores 0.
@@ -25,6 +27,7 @@ DATA = ROOT / "data" / "state-signal.json"
 EXPLICIT = re.compile(r"going after|we'?re pursuing|we are pursuing|we will bid|we'?re bidding|going to bid|"
                       r"submitting|submit (a|our) (bid|response|proposal)|go on this|we'?re a go|yes,? (we|let'?s) (go|pursue|bid)", re.I)
 WINDOW_DAYS = 2
+CONFIRMERS = {"Jeanette Baum"}  # replies carry the author's display name in `user`
 
 
 def names_item(text, it):
@@ -40,9 +43,10 @@ def main():
     for scan in snap["scans"]:
         age = (today - datetime.strptime(scan["date"], "%Y-%m-%d").date()).days
         for it in scan["items"]:
-            hits = [r for r in scan.get("replies", []) if EXPLICIT.search(r["text"])
+            hits = [r for r in scan.get("replies", []) if EXPLICIT.search(r["text"]) and r.get("user") in CONFIRMERS
                     and (len(scan["items"]) == 1 or names_item(r["text"], it))]
-            vague = [r for r in scan.get("replies", []) if not EXPLICIT.search(r["text"]) and names_item(r["text"], it)]
+            vague = [r for r in scan.get("replies", []) if r.get("user") in CONFIRMERS
+                     and not EXPLICIT.search(r["text"]) and names_item(r["text"], it)]
             status = "pursued" if hits else ("pending" if age < WINDOW_DAYS else "not_pursuing")
             if vague and not hits:
                 human.append({"scan": scan["date"], "item": it["title"], "replies": [r["text"][:160] for r in vague]})

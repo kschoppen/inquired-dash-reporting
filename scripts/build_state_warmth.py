@@ -11,9 +11,10 @@ Site, not already an Opportunity, not on the exclude list). Not product-specific
 HubSpot has no company-level product rollup.
 
 Penetration: partner districts (current_partner = true, company type contains
-District) divided by district companies in the state. The denominator is a HubSpot
-count saved in data/state-districts-hubspot.json (refresh it with a HubSpot count by
-state_st; it moves slowly).
+District, NCES type regular_local) divided by NCES regular local school districts in the
+state. The denominator is the NCES 2024 count saved in data/state-districts-nces.json
+(Urban Institute Education Data Portal, CCD directory, agency_type 1; refresh yearly).
+The old HubSpot count is kept in data/state-districts-hubspot.json for reference only.
 Run: python3 scripts/build_state_warmth.py
 """
 import collections, json, os, sys
@@ -43,10 +44,11 @@ def main():
             warmth[st][stage.lower()] += 1
 
     partners = ww.search("companies", [{"propertyName": "current_partner", "operator": "EQ", "value": "true"}],
-                         ["state_st", "company_type"])
+                         ["state_st", "company_type", "nces_type"])
     pc = collections.Counter((c["properties"].get("state_st") or "Unassigned") for c in partners
-                             if "District" in (c["properties"].get("company_type") or ""))
-    den = ww.load_json("state-districts-hubspot.json", {}).get("districts_by_state", {})
+                             if "District" in (c["properties"].get("company_type") or "")
+                             and c["properties"].get("nces_type") == "regular_local")
+    den = ww.load_json("state-districts-nces.json", {}).get("districts_by_state", {})
     pen = {}
     for st, n in den.items():
         pen[st] = {"partner_districts": pc.get(st, 0), "districts": n,

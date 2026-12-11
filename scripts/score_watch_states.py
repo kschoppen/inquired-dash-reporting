@@ -39,6 +39,10 @@ by Confidence and counts at 60% until the base row is verified. Open opportunity
 Account warmth 15, Board meetings 10, Policy recency 10, HubSpot footprint 15,
 Adoption window 25 = 100. Penetration is shown, not scored.
 
+Changed 2026-12-11 (Kelsey, on Elise's review): tiers High 45 / Medium 30; 3+ pursued
+RFPs score 25; a selling year past SY 2028-29 scores no adoption points; a row whose
+adoption data carries a flag (Arizona Inkwell until Jeanette confirms) is held out of High.
+
 Rerun this after any refresh that changes watch_states' `actionable`,
 `since`, `starbridge_open_rfps`, or `warm_signals_by_state` values (see
 DASH_ROUTINE.md Phase 1.5).
@@ -46,14 +50,15 @@ DASH_ROUTINE.md Phase 1.5).
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "state-signal.json"
 
-ACT_NOW_MIN = 40  # provisional 2026-12-09: was 56 before Starbridge RFPs left the score; Elise to align
-WATCH_MIN = 25  # provisional, was 32
+ACT_NOW_MIN = 45  # 2026-12-11 (Kelsey, on Elise's advice): was 40. Re-set when the 60% unverified discount lifts
+WATCH_MIN = 30  # 2026-12-11: was 25
 
 
 def open_rfps_for_product(d: dict, state: str, product: str) -> int:
@@ -76,6 +81,14 @@ def months_ago(since: str, today: date) -> int | None:
 
 ADOPT_DECISION_PTS = {"GO": 15, "Conditional GO": 12, "On list": 10, "Open market": 8, "WATCH": 6, "PASS": 0, "Not eligible": 0}
 ADOPT_YEAR_PTS = {"SY 2026-27": 7, "SY 2027-28": 5, "SY 2028-29": 2}
+LAST_SCORED_SELLING_YEAR = 2028  # start year of SY 2028-29; later selling years score 0 (Kelsey 2026-12-11)
+
+
+def selling_year_too_late(selling_year: str | None) -> bool:
+    """True for a selling year past SY 2028-29 (e.g. SY 2029-30). 'Not in forecast'
+    and blank are not 'late', they keep their decision points as before."""
+    m = re.match(r"SY (\d{4})-\d{2}$", selling_year or "")
+    return bool(m) and int(m.group(1)) > LAST_SCORED_SELLING_YEAR
 
 
 ADOPT_CONFIDENCE = {"Decided": 1.0, "Tentative": 0.7, "Strategy open": 0.4}
@@ -99,9 +112,10 @@ def adoption_score(d: dict, state: str, product: str) -> int:
     """Max 25 (new 2026-12-09, Kelsey: the state adoption Airtable base is the
     source of truth, so it is weighted heavily). Decision up to 15, selling year
     up to 7, Marketing focus state +3. PASS / Not eligible score 0. A state with
-    no row in the base scores 0 but is never removed."""
+    no row in the base scores 0 but is never removed. A selling year past
+    SY 2028-29 scores 0 for the whole ingredient (2026-12-11, Kelsey)."""
     a = d.get("adoption_by_state", {}).get(state, {}).get(product)
-    if not a:
+    if not a or selling_year_too_late(a.get("selling_year")):
         return 0
     pts = ADOPT_DECISION_PTS.get(a.get("decision"), 0)
     if pts:
@@ -127,9 +141,9 @@ def warmth_score(d: dict, state: str) -> int:
 def rfp_score(n: int) -> int:
     """Max 30 (was 50) -- proportionally rescaled by 0.6 from the prior
     0/30/40/50 tiers to free 20 points for the new warm-signal ingredient."""
-    if n >= 4:
+    if n >= 3:
         return 25
-    if n >= 2:
+    if n == 2:
         return 20
     if n == 1:
         return 15
@@ -185,8 +199,10 @@ def footprint_score(actionable: int) -> int:
     return 2
 
 
-def tier_for(score: int) -> str:
-    if score >= ACT_NOW_MIN:
+def tier_for(score: int, held: bool = False) -> str:
+    """`held`: the row's adoption data carries a flag someone must confirm (Arizona Inkwell,
+    2026-12-11). A held row can score High but is capped at Medium until the flag is cleared."""
+    if score >= ACT_NOW_MIN and not held:
         return "act_now"
     if score >= WATCH_MIN:
         return "watch"
@@ -247,7 +263,9 @@ def main():
         adopt_pts = adoption_score(d, w["state"], w["product"])
         score = rfp_pts + heat_pts + board_pts + recency_pts + footprint_pts + adopt_pts
         w["priority_score"] = score
-        w["priority_tier"] = tier_for(score)
+        held = bool(d.get("adoption_by_state", {}).get(w["state"], {}).get(w["product"], {}).get("flag"))
+        w["priority_tier"] = tier_for(score, held)
+        w["held_for_confirmation"] = held
         w["priority_breakdown"] = {
             "open_opportunity": rfp_pts,
             "account_warmth": heat_pts,

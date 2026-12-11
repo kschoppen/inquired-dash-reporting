@@ -137,9 +137,9 @@ Then refresh the other two inputs and rescore, in this order:
 
 1. #rfps pursuit: export the last 14 days of the daily "RFP scan" posts in
    https://inquired.slack.com/archives/CM7FF7TSP (the "Worth a look" items and every
-   thread reply) into `data/rfps-scan-snapshot.json` (shape: see the file), then run
-   `python3 scripts/build_rfp_pursuit.py`. Rule: an item scores only when a reply
-   explicitly says we are going after it; no confirmation within 2 days = not pursuing.
+   thread reply, each with the author's display name in `user`) into `data/rfps-scan-snapshot.json`
+   (shape: see the file), then run `python3 scripts/build_rfp_pursuit.py`. Rule: an item scores only
+   when Jeanette (the named confirmer, `CONFIRMERS` in the script) replies that we are going after it; no confirmation within 2 days = not pursuing.
    Read `rfp_pursuit_meta.needs_human_read` and ask Kelsey about anything listed there.
 2. HubSpot warmth and penetration: `python3 scripts/build_state_warmth.py`
    (needs `HUBSPOT_PRIVATE_APP_TOKEN`).
