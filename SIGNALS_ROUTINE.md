@@ -131,7 +131,7 @@ of truth): export the Adoption opportunities table (`tbllSqK5p07le6Y5S` in base
 `appvZRVK3h5lGxQV7`) with the Airtable connector into
 `data/adoption-airtable-snapshot.json` (fields: opportunity, decision, stage,
 route, selling_year, confidence, submission_due, approval_expected,
-marketing_focus, product), then rerun:
+marketing_focus, product, last_verified (the table's "Last verified" date field, `fldZLFuSk6WYn2p6R`; null when blank)), then rerun:
 
 Then refresh the other two inputs and rescore, in this order:
 

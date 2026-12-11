@@ -63,6 +63,7 @@ def main():
                 "selling_year": sy or None,
                 "confidence": top.get("confidence"),
                 "marketing_focus": bool(top.get("marketing_focus")),
+                "last_verified": top.get("last_verified"),  # Airtable "Last verified" date on the row used; None = unverified
                 "grade_bands": [b for _, b in rows_],
                 "ela_list": top.get("route"),
                 "next_adoption": label,
