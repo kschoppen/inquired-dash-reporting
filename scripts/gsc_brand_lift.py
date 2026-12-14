@@ -122,7 +122,8 @@ LIVE_NOTE_WEEKLY = (
     "but are not returned by the Search Analytics API, so those two channels "
     "cannot be filled automatically and stay blank. LinkedIn has no GSC "
     "connector at all: it's owned by Microsoft and isn't integrated with "
-    "Google."
+    "Google. Paid video views (LinkedIn now, YouTube later) are on the "
+    "Brand tab."
 )
 # Appended to the note when the newest week is still inside the GSC lag.
 PROVISIONAL_NOTE = (

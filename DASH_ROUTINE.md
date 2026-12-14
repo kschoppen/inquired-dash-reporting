@@ -212,7 +212,9 @@ The script upserts the TWO most recently completed ISO weeks each run — re-pul
 
 **YouTube / Instagram are not fillable via the API.** They are Search Console **platform properties** (the property type Google launched July 2026 for Instagram / TikTok / X / YouTube). They show in the Search Console UI — and inquirED has both connected — but `sites.list` returns only `sc-domain:inquired.com` and `https://www.inquired.org/`, so the Search Analytics API cannot query them. This is not a credential or API-enablement gap and more OAuth scopes will not fix it. The script auto-detects their absence, lists them in `unavailable`, leaves the channels null (never a fabricated zero), and both surfaces render "Not in API" with an explanation. Revisit if Google exposes platform properties through the API. First meaningful WoW is the Aug 17, 2026 run.
 
-No extra git step: both files are in PHASE 3's `git add`.
+**Paid video views (added 2026-12-14).** Separate from Search Console. `python3 scripts/paid_video.py` pulls monthly LinkedIn video views (Marketing API, ad account 508696656) into `data/paid-video.json`, which the Brand tab's "Paid video views" section and the portfolio routine read. It re-pulls the last two months each run. Exit 1 means a LinkedIn auth or API failure: report the line and leave the file as is, never hand-edit values in. YouTube views stay `null` until Google Ads credentials exist.
+
+No extra git step: the Search Console files are in PHASE 3's `git add`; `data/paid-video.json` is added there too.
 
 ---
 
@@ -374,7 +376,7 @@ Fetch current `data/overview.json` from GitHub. Update ONLY these keys — prese
 
 ```bash
 cd inquired-dash-reporting
-git add data/weekly-digest.json data/overview.json data/brand.json data/run-logs/weekly-marketing-digest-run-log.json
+git add data/weekly-digest.json data/overview.json data/brand.json data/paid-video.json data/run-logs/weekly-marketing-digest-run-log.json
 git commit -m "Weekly dash update — $(date +%Y-%m-%d)"
 git push origin main
 git fetch origin && git log --oneline -2 origin/main
