@@ -1,0 +1,70 @@
+{
+  "updated": "2026-12-14",
+  "note": "LinkedIn: Marketing API adAnalytics (videoViews), ad account 508696656, monthly, by campaign. YouTube: not pulled yet (needs Google Ads credentials), so it stays null, never zero.",
+  "months": [
+    {
+      "period": "2026-08",
+      "linkedin": {
+        "views": 11544,
+        "impressions": 33030,
+        "clicks": 122,
+        "spend": 1908.91,
+        "campaigns": [
+          {
+            "id": "821010583",
+            "name": "PS2 | Inside Inkwell | Aug10-Oct31",
+            "views": 9776,
+            "impressions": 27329,
+            "spend": 1609.11
+          },
+          {
+            "id": "867185016",
+            "name": "Boost Post Gif Views [Inkwell Launch - Match Gif] August 11, 2026 at 3:10 PM",
+            "views": 1768,
+            "impressions": 5701,
+            "spend": 299.8
+          }
+        ]
+      },
+      "youtube": null
+    },
+    {
+      "period": "2026-09",
+      "linkedin": {
+        "views": 7872,
+        "impressions": 23353,
+        "clicks": 93,
+        "spend": 1838.68,
+        "campaigns": [
+          {
+            "id": "821010583",
+            "name": "PS2 | Inside Inkwell | Aug10-Oct31",
+            "views": 7872,
+            "impressions": 23353,
+            "spend": 1838.68
+          }
+        ]
+      },
+      "youtube": null
+    },
+    {
+      "period": "2026-10",
+      "linkedin": {
+        "views": 10199,
+        "impressions": 30471,
+        "clicks": 144,
+        "spend": 2552.04,
+        "campaigns": [
+          {
+            "id": "821010583",
+            "name": "PS2 | Inside Inkwell | Aug10-Oct31",
+            "views": 10199,
+            "impressions": 30471,
+            "spend": 2552.04
+          }
+        ]
+      },
+      "youtube": null
+    }
+  ]
+}
