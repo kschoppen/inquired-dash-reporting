@@ -1,6 +1,6 @@
 {
   "channel": "https://inquired.slack.com/archives/CM7FF7TSP",
-  "pulled": "2026-12-09",
+  "pulled": "2026-12-14",
   "scans": [
     {
       "ts": "1796820521.922589",
@@ -12,9 +12,7 @@
           "buyer": "Pendergast Elementary SD 92",
           "state": "AZ",
           "due": "Jan 22",
-          "products": [
-            "inkwell"
-          ],
+          "products": ["inkwell"],
           "on_state_list": false,
           "url": "https://dashboard.starbridge.ai/bridge/dcc18a67-1b69-4f64-9dfe-342e588e1aa7?id=426ca3b3-4ef4-4207-98e8-c36e4289ef23"
         },
@@ -23,15 +21,98 @@
           "buyer": "County of San Mateo",
           "state": "CA",
           "due": "Jan 29",
-          "products": [
-            "gf8",
-            "inkwell"
-          ],
+          "products": ["gf8", "inkwell"],
           "on_state_list": false,
           "url": "https://dashboard.starbridge.ai/bridge/3b98c6a6-76f6-4353-8807-f7eb3f59031e?id=c20b0ff9-6c48-4940-9a74-d541887d316c"
         }
       ],
-      "replies": []
+      "replies": [
+        {"user_id": "UL1QAM58E", "user": "Jeanette Hardy Baum", "ts": "1796820534.437419", "text": "*Not relevant*\n• Curriculum Consultant RFP · Cesar Chavez Academy, MI • Software Licenses and Services · Morris-Union Jointure Commission, NJ • Charter School Training Services · New Hampshire Dept. of Education, NH • Equitable Services Vendors, Non-Public Schools · Lee County SD, FL • Pre-K Partnership Providers · Spring Branch ISD, TX • Universal Pre-K Services · Harborfields CSD, NY • Spanish Dual Language Immersion Curriculum · Davis SD, UT • 4 ELOP bids · Newport-Mesa USD, CA • PSS Academy Coordinator · CNMI Public School System, MP • Instructional Materials Supplemental II, addendum · Belton ISD, TX • Universal Pre-K Program · Eastchester UFSD, NY • Classroom and Instructional Supplies · Leander ISD, TX"}
+      ]
+    },
+    {
+      "ts": "1796906890.486139",
+      "date": "2026-12-10",
+      "link": "https://inquired.slack.com/archives/CM7FF7TSP/p1796906890486139",
+      "items": [
+        {
+          "title": "Instructional Materials",
+          "buyer": "Humble ISD",
+          "state": "TX",
+          "due": "Feb 8",
+          "products": ["inkwell", "ij"],
+          "on_state_list": false,
+          "url": "https://humbleisd.ionwave.net/PublicDetail.aspx?bidID=1440&SourceType=1"
+        }
+      ],
+      "replies": [
+        {"user_id": "UL1QAM58E", "user": "Jeanette Hardy Baum", "ts": "1796906896.209259", "text": "*Not relevant*\n• Consolidated Application, updated · California Dept. of Education, CA • Elementary Mathematics Basal Resources · Fairfax County PS, VA • Universal Pre-Kindergarten Program · Guilderland CSD, NY • House Bill 5405 Funding Grant · West Virginia Dept. of Education, WV • Educator Preparation Innovation Center Continuation · Texas Education Agency, TX • Instructional Supplies and Equipment · Jefferson County PS, KY • PD and Supplemental Materials, Round 2 · McAllen ISD, TX • Literacy Tutoring Grant · Arkansas Dept. of Education, AR"}
+      ]
+    },
+    {
+      "ts": "1796993534.887339",
+      "date": "2026-12-11",
+      "link": "https://inquired.slack.com/archives/CM7FF7TSP/p1796993534887339",
+      "items": [
+        {
+          "title": "Professional Learning Network Services, Addendum 1",
+          "buyer": "CiTi BOCES",
+          "state": "NY",
+          "due": "Dec 17",
+          "products": ["inkwell", "ij"],
+          "on_state_list": false,
+          "url": "https://files.smartsites.parentsquare.com/11051/rfp27-0008_professional_learning_network_services.pdf"
+        },
+        {
+          "title": "Source Based Inquiries for Social Studies, Grades 3-12",
+          "buyer": "Baltimore County PS",
+          "state": "MD",
+          "due": "Dec 22",
+          "products": ["ij"],
+          "on_state_list": false,
+          "url": "https://www.bcps.org/operations/fiscalservices/purchasing/invitation_to_bid"
+        },
+        {
+          "title": "Instructional Support",
+          "buyer": "South Plainfield SD",
+          "state": "NJ",
+          "due": "Dec 22",
+          "products": ["inkwell", "ij"],
+          "on_state_list": false,
+          "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3007/Spsd/74d9ae95-ffa4-45a0-9aac-934bd0443127/RFP-06-27-Instructional-support.pdf?disposition=inline"
+        }
+      ],
+      "replies": [
+        {"user_id": "UL1QAM58E", "user": "Jeanette Hardy Baum", "ts": "1796993540.082959", "text": "*Not relevant*\n• Universal Pre-K Services Re-Let · Bedford CSD, NY • Special Education PD and Consulting · Newark Board of Education, NJ • Pre-Kindergarten Services · Dobbs Ferry UFSD, NY • 2 ELOP bids · Oxnard SD, CA"}
+      ]
+    },
+    {
+      "ts": "1797252728.497189",
+      "date": "2026-12-14",
+      "link": "https://inquired.slack.com/archives/CM7FF7TSP/p1797252728497189",
+      "items": [
+        {
+          "title": "Customized Coaching and Professional Learning Program",
+          "buyer": "Oregon Dept. of Education",
+          "state": "OR",
+          "due": "Dec 17",
+          "products": ["ij", "inkwell"],
+          "on_state_list": true,
+          "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?bidId=S-DASOBO-00018603&parentUrl=activeBids"
+        },
+        {
+          "title": "Professional Development Partnerships for Early Childhood Education",
+          "buyer": "Texas Education Agency",
+          "state": "TX",
+          "due": "Feb 8",
+          "products": ["gf8"],
+          "on_state_list": false,
+          "url": "https://burleson.tea.state.tx.us/GrantOpportunities/forms/GrantProgramSearch.aspx"
+        }
+      ],
+      "replies": [
+        {"user_id": "UL1QAM58E", "user": "Jeanette Hardy Baum", "ts": "1797252736.948649", "text": "*Not relevant*\n• Tutoring Services · DC Prep Public Charter School, DC • Specialized Mathematics Instructional Training · Mercer County Board of Education, WV • Rebound Mentorship Services · Mastery Schools, NJ/PA • Spanish Instructional Materials Review · Anoka-Hennepin Schools, MN • Algebra 1 Professional Learning · Tennessee Dept. of Education, TN • High Dosage Tutorials · Meriwether County Schools, GA • Supplemental Services for Non-Public Students · Jefferson Parish Schools, LA • Certified Montessori Training Provider · Metro Nashville PS, TN • High School Math Supplemental Resource · Deer Valley USD, AZ • Universal Pre-Kindergarten Program · Cold Spring Harbor CSD, NY • Out of School Time Capital Fund Grant · MA Dept. of Early Education and Care, MA • Fine Arts Clinicians and Accompanist · Katy ISD, TX"}
+      ]
     }
   ],
   "reply_shape": {
