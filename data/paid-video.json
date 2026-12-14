@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-14",
-  "note": "LinkedIn: Marketing API adAnalytics (videoViews), ad account 508696656, monthly, by campaign. YouTube: not pulled yet (needs Google Ads credentials), so it stays null, never zero.",
+  "note": "LinkedIn: Marketing API adAnalytics (videoViews), ad account 508696656, monthly, by campaign. YouTube: Google Ads API, metrics.video_trueview_views by campaign and month, null when the pull is skipped or a month has no video views, never zero.",
   "months": [
     {
       "period": "2026-08",
@@ -26,7 +26,28 @@
           }
         ]
       },
-      "youtube": null
+      "youtube": {
+        "views": 60574,
+        "impressions": 103234,
+        "clicks": 9158,
+        "spend": 885.86,
+        "campaigns": [
+          {
+            "id": "23903221163",
+            "name": "Sonar | ELA PMax | PMax",
+            "views": 55569,
+            "impressions": 94826,
+            "spend": 733.05
+          },
+          {
+            "id": "23907663334",
+            "name": "Sonar | Social Studies | PMax",
+            "views": 5005,
+            "impressions": 8408,
+            "spend": 152.81
+          }
+        ]
+      }
     },
     {
       "period": "2026-09",
@@ -45,7 +66,28 @@
           }
         ]
       },
-      "youtube": null
+      "youtube": {
+        "views": 21675,
+        "impressions": 67431,
+        "clicks": 2984,
+        "spend": 902.74,
+        "campaigns": [
+          {
+            "id": "23903221163",
+            "name": "Sonar | ELA PMax | PMax",
+            "views": 16473,
+            "impressions": 58458,
+            "spend": 752.03
+          },
+          {
+            "id": "23907663334",
+            "name": "Sonar | Social Studies | PMax",
+            "views": 5202,
+            "impressions": 8973,
+            "spend": 150.71
+          }
+        ]
+      }
     },
     {
       "period": "2026-10",
@@ -64,7 +106,80 @@
           }
         ]
       },
-      "youtube": null
+      "youtube": {
+        "views": 102,
+        "impressions": 8342,
+        "clicks": 511,
+        "spend": 992.98,
+        "campaigns": [
+          {
+            "id": "23903221163",
+            "name": "Sonar | ELA PMax | PMax",
+            "views": 15,
+            "impressions": 5608,
+            "spend": 837.78
+          },
+          {
+            "id": "23907663334",
+            "name": "Sonar | Social Studies | PMax",
+            "views": 87,
+            "impressions": 2734,
+            "spend": 155.2
+          }
+        ]
+      }
+    },
+    {
+      "period": "2026-11",
+      "linkedin": null,
+      "youtube": {
+        "views": 370,
+        "impressions": 10054,
+        "clicks": 1145,
+        "spend": 1028.43,
+        "campaigns": [
+          {
+            "id": "23903221163",
+            "name": "Sonar | ELA PMax | PMax",
+            "views": 84,
+            "impressions": 5206,
+            "spend": 848.13
+          },
+          {
+            "id": "23907663334",
+            "name": "Sonar | Social Studies | PMax",
+            "views": 286,
+            "impressions": 4848,
+            "spend": 180.3
+          }
+        ]
+      }
+    },
+    {
+      "period": "2026-12",
+      "linkedin": null,
+      "youtube": {
+        "views": 292,
+        "impressions": 2948,
+        "clicks": 414,
+        "spend": 456.06,
+        "campaigns": [
+          {
+            "id": "23903221163",
+            "name": "Sonar | ELA PMax | PMax",
+            "views": 3,
+            "impressions": 1018,
+            "spend": 374.39
+          },
+          {
+            "id": "23907663334",
+            "name": "Sonar | Social Studies | PMax",
+            "views": 289,
+            "impressions": 1930,
+            "spend": 81.67
+          }
+        ]
+      }
     }
   ]
 }

@@ -1371,21 +1371,28 @@ async function renderPaidVideo() {
   let pv = null;
   try { const r = await fetch("data/paid-video.json", { cache: "no-store" }); if (r.ok) pv = await r.json(); } catch (e) {}
   const host = document.querySelector("#view .rd");
-  const ms = pv && (pv.months || []).filter((x) => x.linkedin);
-  if (!host || !ms || !ms.length) return;
-  const last = ms[ms.length - 1], lab = (x) => new Date(x.period + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-  const camps = last.linkedin.campaigns.map((c) => `${escapeHtml(c.name)}: ${fmtN(c.views)}`).join("; ");
+  const all = pv ? pv.months || [] : [], li = all.filter((x) => x.linkedin), yt = all.filter((x) => x.youtube);
+  if (!host || (!li.length && !yt.length)) return;
+  const lab = (x) => new Date(x.period + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  const short = (x) => lab(x).replace(" 20", " ’");
+  const camps = (o) => o.campaigns.map((c) => `${escapeHtml(c.name)}: ${fmtN(c.views)}`).join("; ");
+  const lastLi = li[li.length - 1], lastYt = yt[yt.length - 1];
   const sec = document.createElement("div");
-  sec.innerHTML = `${rdTier(3, "Paid video views", `LinkedIn video ads by month. The latest month with ads running is ${lab(last)}.`)}
+  sec.innerHTML = `${rdTier(3, "Paid video views", "LinkedIn video ads and Google Ads (Performance Max) video views by month.")}
     <div class="rd-grid g3">
-      ${rdKpi({ label: `LinkedIn video views, ${lab(last)}`, value: fmtN(last.linkedin.views), cap: `${fmtN(last.linkedin.impressions)} impressions · ${camps}` })}
-      ${rdKpi({ label: "YouTube video views", value: "—", cap: "Not pulled yet: needs Google Ads access" })}
+      ${lastLi ? rdKpi({ label: `LinkedIn video views, ${lab(lastLi)}`, value: fmtN(lastLi.linkedin.views), cap: `${fmtN(lastLi.linkedin.impressions)} impressions · ${camps(lastLi.linkedin)}` }) : ""}
+      ${lastYt ? rdKpi({ label: `Google Ads video views, ${lab(lastYt)}`, value: fmtN(lastYt.youtube.views), cap: `${fmtN(lastYt.youtube.impressions)} impressions · ${camps(lastYt.youtube)}` }) : rdKpi({ label: "Google Ads video views", value: "—", cap: "Not pulled yet" })}
     </div>
-    <div class="rd-card" style="margin-top:12px"><div class="eyebrow">LinkedIn video views by month</div><div class="chartbox sm"><canvas id="brLi"></canvas></div></div>
-    ${rdAbout("Where these come from", `<p>LinkedIn Marketing API, adAnalytics (video views), ad account 508696656, monthly and by campaign, pulled ${escapeHtml(pv.updated)} by scripts/paid_video.py. Months with no video ads running have no bar. YouTube views will come from Google Ads once that access is set up.</p>`)}`;
+    <div class="rd-grid g2" style="margin-top:12px">
+      ${li.length ? `<div class="rd-card"><div class="eyebrow">LinkedIn video views by month</div><div class="chartbox sm"><canvas id="brLi"></canvas></div></div>` : ""}
+      ${yt.length ? `<div class="rd-card"><div class="eyebrow">Google Ads video views by month</div><div class="chartbox sm"><canvas id="brYt"></canvas></div></div>` : ""}
+    </div>
+    ${rdAbout("Where these come from", `<p>LinkedIn: Marketing API, adAnalytics (video views), ad account 508696656, monthly and by campaign. Google Ads: Google Ads API, metrics.video_trueview_views, monthly and by campaign. Both pulled ${escapeHtml(pv.updated)} by scripts/paid_video.py. Months with no video views have no bar. The Google Ads campaigns are Performance Max, which serve across YouTube and other Google placements, so these are not views of a single YouTube video campaign.</p>`)}`;
   host.appendChild(sec);
-  mkChart("brLi", { type: "bar", data: { labels: ms.map((x) => lab(x).replace(" 20", " ’")), datasets: [{ data: ms.map((x) => x.linkedin.views), backgroundColor: "#144745", borderRadius: 3 }] },
+  const bar = (id, ms, key, color) => mkChart(id, { type: "bar", data: { labels: ms.map(short), datasets: [{ data: ms.map((x) => x[key].views), backgroundColor: color, borderRadius: 3 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { maxTicksLimit: 5 } } } } });
+  if (li.length) bar("brLi", li, "linkedin", "#144745");
+  if (yt.length) bar("brYt", yt, "youtube", "#d97b29");
 }
 
 function renderSearch(d) {
