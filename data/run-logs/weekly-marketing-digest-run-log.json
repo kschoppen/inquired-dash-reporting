@@ -7113,5 +7113,627 @@
       "GSC brand lift (Phase 2.5): script exited 0. Weeks upserted: all 13 weeks in the rolling window (re-pull refreshes revision-adjusted historical data), with 2026-11-30 provisional (5/7 days settled) and 2026-11-23 now finalized. Aligned comparison not separately computed here -- see data/weekly-digest.json brand_lift.series for the week-by-week trend. YouTube and Instagram remain unavailable via the Search Analytics API (Search Console platform properties, not a credentials issue -- unchanged from prior weeks)."
     ],
     "correction": "2026-12-07: HIH 41 -> 38 after dropping 3 'Subscriber User' junk form fills (new junk exclusion). Then 38 -> 37 after adding sadlier.com to the competitor list."
+  },
+  {
+    "run_date": "2026-12-14",
+    "period_label": "2026-W50",
+    "window_current": [
+      "2026-12-07",
+      "2026-12-13"
+    ],
+    "window_prior": [
+      "2026-11-30",
+      "2026-12-06"
+    ],
+    "slack_message_ts": "",
+    "totals": {
+      "hih_current": 20,
+      "hih_prior": 37,
+      "hih_wow_pct": -45.9,
+      "mql_current": 87,
+      "mql_prior": 114,
+      "mql_wow_pct": -23.7,
+      "sql_current": 21,
+      "sql_prior": 6,
+      "sql_wow_pct": 250.0,
+      "opp_current": 23,
+      "opp_prior": 5,
+      "opp_wow_pct": 360.0
+    },
+    "by_product": {
+      "ij": {
+        "hih": [
+          2,
+          5
+        ],
+        "mql": [
+          22,
+          13
+        ],
+        "sql": [
+          5,
+          0
+        ],
+        "opp": [
+          5,
+          0
+        ]
+      },
+      "inkwell": {
+        "hih": [
+          11,
+          24
+        ],
+        "mql": [
+          36,
+          57
+        ],
+        "sql": [
+          3,
+          3
+        ],
+        "opp": [
+          3,
+          3
+        ]
+      },
+      "wh": {
+        "hih": [
+          1,
+          2
+        ],
+        "mql": [
+          4,
+          5
+        ],
+        "sql": [
+          0,
+          2
+        ],
+        "opp": [
+          0,
+          2
+        ]
+      },
+      "gf8": {
+        "hih": [
+          6,
+          4
+        ],
+        "mql": [
+          7,
+          4
+        ],
+        "sql": [
+          0,
+          1
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      }
+    },
+    "by_segment": {
+      "single_small": {
+        "hih": [
+          2,
+          12
+        ],
+        "mql": [
+          21,
+          25
+        ],
+        "sql": [
+          6,
+          3
+        ],
+        "opp": [
+          7,
+          3
+        ]
+      },
+      "medium": {
+        "hih": [
+          2,
+          8
+        ],
+        "mql": [
+          10,
+          16
+        ],
+        "sql": [
+          2,
+          0
+        ],
+        "opp": [
+          3,
+          0
+        ]
+      },
+      "large": {
+        "hih": [
+          0,
+          1
+        ],
+        "mql": [
+          0,
+          8
+        ],
+        "sql": [
+          0,
+          0
+        ],
+        "opp": [
+          0,
+          0
+        ]
+      },
+      "enterprise": {
+        "hih": [
+          0,
+          4
+        ],
+        "mql": [
+          13,
+          8
+        ],
+        "sql": [
+          10,
+          2
+        ],
+        "opp": [
+          10,
+          2
+        ]
+      }
+    },
+    "coverage_pct": {
+      "product": {
+        "hih": 100.0,
+        "mql": 79.3,
+        "sql": 38.1,
+        "opp": 34.8
+      },
+      "segment": {
+        "hih": 20.0,
+        "mql": 50.6,
+        "sql": 85.7,
+        "opp": 87.0
+      }
+    },
+    "disposition": {
+      "disqualified_current": 254,
+      "disqualified_prior": 175,
+      "entered_nurture_current": 62,
+      "entered_nurture_prior": 80,
+      "by_product_current": {
+        "ij": {
+          "disqualified": 25,
+          "entered_nurture": 5
+        },
+        "inkwell": {
+          "disqualified": 52,
+          "entered_nurture": 21
+        },
+        "wh": {
+          "disqualified": 2,
+          "entered_nurture": 1
+        },
+        "gf8": {
+          "disqualified": 6,
+          "entered_nurture": 2
+        }
+      }
+    },
+    "pipeline": {
+      "new_business_open_deals": 189,
+      "account_growth_open_deals": 11,
+      "renewal_open_deals": 288,
+      "district_open_deals": 6,
+      "school_open_deals": 3,
+      "by_product": {
+        "ij": {
+          "count": 418,
+          "amount": 8923322.83
+        },
+        "inkwell": {
+          "count": 27,
+          "amount": 1004120.0
+        },
+        "wh": {
+          "count": 79,
+          "amount": 771433.53
+        },
+        "gf8": {
+          "count": 32,
+          "amount": 1873696.0
+        },
+        "untagged": {
+          "count": 23,
+          "amount": 493062.73
+        }
+      },
+      "by_stage": {
+        "new_business": [
+          {
+            "stage": "Sales Qualified",
+            "count": 17,
+            "amount": 171784.0
+          },
+          {
+            "stage": "Interest",
+            "count": 149,
+            "amount": 3961374.33
+          },
+          {
+            "stage": "Consideration",
+            "count": 20,
+            "amount": 1573937.0
+          },
+          {
+            "stage": "Conviction",
+            "count": 3,
+            "amount": 17120.0
+          }
+        ],
+        "account_growth": [
+          {
+            "stage": "Interest",
+            "count": 9,
+            "amount": 191600.0
+          },
+          {
+            "stage": "Sales Qualified",
+            "count": 2,
+            "amount": 0.0
+          }
+        ],
+        "renewal": [
+          {
+            "stage": "Engaged",
+            "count": 10,
+            "amount": 504026.17
+          },
+          {
+            "stage": "Nurture",
+            "count": 273,
+            "amount": 5533082.75
+          },
+          {
+            "stage": "Validation/Approval",
+            "count": 5,
+            "amount": 155582.44
+          }
+        ],
+        "district": [
+          {
+            "stage": "Interest",
+            "count": 2,
+            "amount": 54000.0
+          },
+          {
+            "stage": "Sales Qualified",
+            "count": 1,
+            "amount": 0.0
+          },
+          {
+            "stage": "Consideration",
+            "count": 2,
+            "amount": 6650.0
+          },
+          {
+            "stage": "Desire",
+            "count": 1,
+            "amount": 0.0
+          }
+        ],
+        "school": [
+          {
+            "stage": "Consideration",
+            "count": 1,
+            "amount": 1.0
+          },
+          {
+            "stage": "Interest",
+            "count": 2,
+            "amount": 0.0
+          }
+        ]
+      }
+    },
+    "top_pieces": [
+      {
+        "offer": "IJ-DL: Scope & Sequence",
+        "fills": 20
+      },
+      {
+        "offer": "Lit Talk with Dr. Nell K. Duke (webinar)",
+        "fills": 13
+      },
+      {
+        "offer": "ELA-DL: Inkwell PPC Lander",
+        "fills": 12
+      },
+      {
+        "offer": "ELA-DL: Inkwell K2 Sample Lesson",
+        "fills": 9
+      },
+      {
+        "offer": "ELA-DL: Inkwell The Integrated Instructional Block",
+        "fills": 9
+      },
+      {
+        "offer": "Source Material Webinar Series",
+        "fills": 9
+      },
+      {
+        "offer": "SS-DL: WH-Scope and Sequence",
+        "fills": 8
+      },
+      {
+        "offer": "Meetings Link: Jason1734",
+        "fills": 6
+      },
+      {
+        "offer": "SS-DL: IJ-Sample Lesson",
+        "fills": 6
+      },
+      {
+        "offer": "Contact Us (website) [HIH]",
+        "fills": 5
+      }
+    ],
+    "dq_reasons": [
+      {
+        "reason": "Gmail",
+        "count": 20
+      },
+      {
+        "reason": "Non-Sellable Company",
+        "count": 9
+      },
+      {
+        "reason": "University Professor",
+        "count": 4
+      },
+      {
+        "reason": "Bounced/Opted Out",
+        "count": 3
+      },
+      {
+        "reason": "Parent/Student",
+        "count": 1
+      }
+    ],
+    "nurture_reasons": [
+      {
+        "reason": "Did Not Engage",
+        "count": 47
+      },
+      {
+        "reason": "Not interested - no reason specified",
+        "count": 5
+      },
+      {
+        "reason": "Timing (>6 months)",
+        "count": 5
+      },
+      {
+        "reason": "Teacher - No influence",
+        "count": 1
+      },
+      {
+        "reason": "Current Partner (No Upsell)",
+        "count": 3
+      },
+      {
+        "reason": "No Budget",
+        "count": 1
+      }
+    ],
+    "list_event_detected": true,
+    "acknowledged_events": [],
+    "data_flags": [
+      "HIH segment coverage 20.0% (<30%) this week; by-segment HIH mix is directional only.",
+      "Possible list event detected: Disqualified (254) + Nurture (62) = 316 > 2x this week's funnel total (302, HIH+MQL+SQL+Opp=151); not yet in acknowledged_events, flagged for confirmation.",
+      "SQL (+250% WoW) and Opp (+360% WoW) driven largely by one offline-sourced batch of ~9 Enterprise District contacts created within minutes of each other on 2026-12-11, not organic conversions; HIH (-45.9% WoW) and MQL (-23.7% WoW) are a reversion from last week's one-time Lit Talk webinar surge, both back near their 8-week averages.",
+      "Brand lift (GSC): newest week (Dec 7) is provisional, 5/7 days settled; WoW shown on the aligned 5-day window, full-week totals revise next run.",
+      "content_engagement snapshot taken same as prior runs; WoW computed against the prior run's stored snapshot."
+    ],
+    "content_engagement": {
+      "as_of": "2026-12-14",
+      "intent_tier": {
+        "high": 2664,
+        "medium": 2046,
+        "low": 31457
+      },
+      "content_tags": [
+        {
+          "tag": "Other Form",
+          "count": 6522
+        },
+        {
+          "tag": "IJ-DL: Scope & Sequence (Scope & Sequence)",
+          "count": 1888
+        },
+        {
+          "tag": "ELA-WEB: Lit Talk Webinar Registration",
+          "count": 1829
+        },
+        {
+          "tag": "SS-WEB: Thought Leadership Series (Thought Leadership Webinar)",
+          "count": 1609
+        },
+        {
+          "tag": "IJ-DL: Curriculum Review Guide (Curriculum Review Guide)",
+          "count": 1195
+        },
+        {
+          "tag": "Contact Us",
+          "count": 663
+        },
+        {
+          "tag": "SS-WEB: Source Material Webinar Registra (SS-WEB: Source Material Webinar Registration)",
+          "count": 525
+        },
+        {
+          "tag": "Book a Demo",
+          "count": 470
+        },
+        {
+          "tag": "ELA-WEB: Thought Leadership Series (ELA Webinar Sign Up)",
+          "count": 407
+        },
+        {
+          "tag": "IJ-DL: Pacing Guide (Pacing Guide)",
+          "count": 404
+        },
+        {
+          "tag": "Newsletter Sign Up",
+          "count": 388
+        },
+        {
+          "tag": "IJ-DL: PD Deck-Literacy & SS Outcomes (PD Deck: Literacy & SS Outcomes)",
+          "count": 372
+        },
+        {
+          "tag": "IJ-DL: Scope & Sequence (PPC) (Scope & Sequence (PPC))",
+          "count": 292
+        },
+        {
+          "tag": "IW-DL: Fundamentals of Integrating 2-pager",
+          "count": 281
+        },
+        {
+          "tag": "IW-DL: Inkwell Lesson Sample_K2 (Inkwell Lesson Sample_K2)",
+          "count": 257
+        },
+        {
+          "tag": "IJ-DL: Inquiry in Social Studies Guide (Inquiry in Social Studies Guide)",
+          "count": 234
+        },
+        {
+          "tag": "IW-DL: Inkwell K2 Curriculum Map Sample (Inkwell K2 Curriculum Map Sample)",
+          "count": 186
+        },
+        {
+          "tag": "IJ-Demo: Product Demo (Product Webinar)",
+          "count": 174
+        },
+        {
+          "tag": "IJ-DL: Literary Rubric (Literary Rubric)",
+          "count": 163
+        },
+        {
+          "tag": "IJ-DL: Sample Lesson (IJ Sample Lesson)",
+          "count": 135
+        },
+        {
+          "tag": "IJ-DL: SS In Practice - Implementation Brief",
+          "count": 135
+        },
+        {
+          "tag": "IJ-CONV: IJ-Pilot Request (Pilot Request)",
+          "count": 128
+        },
+        {
+          "tag": "IW-FORM: Integrated Instructional Block",
+          "count": 127
+        },
+        {
+          "tag": "IW-DL: Inkwell PPC Lander (IW PPC Lander: Download)",
+          "count": 111
+        },
+        {
+          "tag": "GF8-CONV: Great First Eight Interest (Great First Eight Interest)",
+          "count": 104
+        },
+        {
+          "tag": "IW-Form: ROI Smartfocus",
+          "count": 104
+        },
+        {
+          "tag": "IW-Demo: Product Demo (IW-Demo: Product Walkthrough)",
+          "count": 100
+        },
+        {
+          "tag": "ELA-DL: SmartFocus Integrated Curr. Advantage",
+          "count": 85
+        },
+        {
+          "tag": "ELA-WEB: Better Together Recap (ELA Webinar: Better Together Recap)",
+          "count": 83
+        },
+        {
+          "tag": "IJ-DL: Literary Practices Guide (Literary Practices Guide)",
+          "count": 73
+        },
+        {
+          "tag": "IJ-DL: Print Sample (Print Sample)",
+          "count": 68
+        },
+        {
+          "tag": "GF8-Demo: Product Demo (GF8-Demo: Product Walkthrough)",
+          "count": 65
+        },
+        {
+          "tag": "IW-CONV: Inkwell Early Adopter (Inkwell Form)",
+          "count": 56
+        },
+        {
+          "tag": "IJ-Demo: Experience a Lesson (Experience a Lesson Registration: Inquiry Journeys)",
+          "count": 44
+        },
+        {
+          "tag": "IW-DL: Case for Integrated Curr.",
+          "count": 42
+        },
+        {
+          "tag": "IW-CONV:  Inkwell Review Site Gated Page (Inkwell Review Site Gated Page)",
+          "count": 35
+        },
+        {
+          "tag": "IW-DL: Inkwell K2 Curriculum Map (Inkwell K2 Unit Sample)",
+          "count": 23
+        },
+        {
+          "tag": "IW-DL: Integration SmartFocus (Integration SmartFocus)",
+          "count": 23
+        },
+        {
+          "tag": "IW-FORM: ROI Infographic Doc",
+          "count": 15
+        },
+        {
+          "tag": "IW-CONV: Inkwell Interest Form (Inkwell Interest Form)",
+          "count": 11
+        },
+        {
+          "tag": "WEB: Lit Talk Takeaway Download",
+          "count": 11
+        },
+        {
+          "tag": "ECE-WEB: Giving-Writing-It's-Due_S26 (ELA Webinar Recap: Writing_S26)",
+          "count": 8
+        },
+        {
+          "tag": "IJ-CONV: Interactive Demo (IJ Interactive Demo)",
+          "count": 6
+        },
+        {
+          "tag": "WEB: Source Material Takeaway Download",
+          "count": 2
+        },
+        {
+          "tag": "IW-Demo: Experience a Lesson",
+          "count": 1
+        },
+        {
+          "tag": "IW-Form: ESSA IV Report",
+          "count": 1
+        }
+      ]
+    }
   }
 ]

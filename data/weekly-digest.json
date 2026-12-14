@@ -1,26 +1,13 @@
 {
   "skill": "weekly-marketing-digest",
   "title": "Weekly Digest",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "notes": "Weekly funnel velocity by ISO week (MQL/SQL/Opp by stage-entry date; HIH by create date). Last 10 complete weeks; the in-progress current week is excluded until it closes. Breakdowns: by product (primary product per contact) and by account segment, plus lead disposition and an open-pipeline snapshot.",
   "brand_lift": {
-    "updated": "2026-12-07",
+    "updated": "2026-12-14",
     "status": "live",
-    "note": "These are Google Search numbers, not social engagement \u2014 how often our brand and channels surface when people search. Branded search counts searches that name inquirED on the inquired.com property, using the same filters as the Brand tab (careers and jobs searches and the bare word \"inquired\" are left out). YouTube and Instagram are Search Console platform properties: they exist in the Search Console UI but are not returned by the Search Analytics API, so those two channels cannot be filled automatically and stay blank. LinkedIn has no GSC connector at all: it's owned by Microsoft and isn't integrated with Google. \u23f3 The week of Nov 30 is still provisional: Google has finalized only 5 of its 7 days, so its full-week total (170 branded clicks) is understated and will revise upward on the next run. The WoW figure shown compares the same 5 settled days in each week, which is the like-for-like read; the full-week comparison would be misleading until the week settles.",
+    "note": "These are Google Search numbers, not social engagement \u2014 how often our brand and channels surface when people search. Branded search counts searches that name inquirED on the inquired.com property, using the same filters as the Brand tab (careers and jobs searches and the bare word \"inquired\" are left out). YouTube and Instagram are Search Console platform properties: they exist in the Search Console UI but are not returned by the Search Analytics API, so those two channels cannot be filled automatically and stay blank. LinkedIn has no GSC connector at all: it's owned by Microsoft and isn't integrated with Google. \u23f3 The week of Dec 7 is still provisional: Google has finalized only 5 of its 7 days, so its full-week total (162 branded clicks) is understated and will revise upward on the next run. The WoW figure shown compares the same 5 settled days in each week, which is the like-for-like read; the full-week comparison would be misleading until the week settles.",
     "series": [
-      {
-        "period": "2026-09-07",
-        "label": "Sep 7",
-        "branded": {
-          "clicks": 275,
-          "impressions": 791
-        },
-        "youtube": null,
-        "instagram": null,
-        "settled_days": 7,
-        "provisional": false,
-        "filter_version": 2
-      },
       {
         "period": "2026-09-14",
         "label": "Sep 14",
@@ -168,139 +155,159 @@
         "period": "2026-11-30",
         "label": "Nov 30",
         "branded": {
-          "clicks": 170,
-          "impressions": 738
+          "clicks": 171,
+          "impressions": 740
         },
-        "youtube": null,
-        "instagram": null,
+        "youtube": {
+          "clicks": 25,
+          "impressions": 7365
+        },
+        "instagram": {
+          "clicks": 1,
+          "impressions": 2052
+        },
+        "settled_days": 7,
+        "provisional": false,
+        "filter_version": 2
+      },
+      {
+        "period": "2026-12-07",
+        "label": "Dec 7",
+        "branded": {
+          "clicks": 162,
+          "impressions": 791
+        },
+        "youtube": {
+          "clicks": 18,
+          "impressions": 7832
+        },
+        "instagram": {
+          "clicks": 2,
+          "impressions": 1714
+        },
         "settled_days": 5,
         "provisional": true,
         "filter_version": 2
       }
     ],
     "lag_days": 3,
-    "unavailable": [
-      "youtube",
-      "instagram"
-    ],
+    "unavailable": [],
     "comparable": {
       "days": 5,
       "window": "first 5 days of each week",
       "channels": {
         "branded": {
-          "current": 154,
-          "previous": 50
+          "current": 152,
+          "previous": 154
+        },
+        "youtube": {
+          "current": 15,
+          "previous": 21
+        },
+        "instagram": {
+          "current": 2,
+          "previous": 0
         }
       }
     }
   },
   "pipeline": {
-    "new_business_open": 182,
-    "account_growth_open": 14,
-    "renewal_open": 289,
+    "new_business_open": 189,
+    "account_growth_open": 11,
+    "renewal_open": 288,
     "district_open": 6,
     "school_open": 3,
-    "as_of": "2026-12-07",
-    "note": "Active pipelines per RevOps: New Business, Account Growth, Renewal. District/School are legacy, kept in data but hidden from display.",
+    "as_of": "2026-12-14",
+    "note": "New Business, Account Growth and Renewal are the three active pipelines per RevOps (2026-09-16); District and School are legacy, kept until RevOps confirms the migration/archive is complete.",
     "by_product": {
       "ij": {
-        "count": 417,
-        "amount": 8612472.68
+        "count": 418,
+        "amount": 8923322.83
       },
       "inkwell": {
         "count": 27,
         "amount": 1004120.0
       },
       "wh": {
-        "count": 80,
-        "amount": 776996.93
+        "count": 79,
+        "amount": 771433.53
       },
       "gf8": {
-        "count": 34,
-        "amount": 1727396.0
+        "count": 32,
+        "amount": 1873696.0
       },
       "untagged": {
-        "count": 20,
-        "amount": 517026.48
+        "count": 23,
+        "amount": 493062.73
       }
     },
     "active_by_product": {
       "ij": {
-        "count": 408,
-        "amount": 8595821.68
+        "count": 409,
+        "amount": 8862671.83
       },
       "inkwell": {
-        "count": 25,
+        "count": 26,
         "amount": 1004120.0
       },
       "wh": {
-        "count": 80,
-        "amount": 776996.93
+        "count": 79,
+        "amount": 771433.53
       },
       "gf8": {
-        "count": 34,
-        "amount": 1727396.0
+        "count": 32,
+        "amount": 1873696.0
       },
       "untagged": {
-        "count": 20,
-        "amount": 517026.48
+        "count": 23,
+        "amount": 493062.73
       }
     },
     "by_stage": {
       "new_business": [
         {
           "stage": "Sales Qualified",
-          "count": 11,
-          "amount": 0.0
+          "count": 17,
+          "amount": 171784.0
         },
         {
           "stage": "Interest",
-          "count": 147,
-          "amount": 3995274.33
+          "count": 149,
+          "amount": 3961374.33
         },
         {
           "stage": "Consideration",
-          "count": 19,
-          "amount": 1470737.0
+          "count": 20,
+          "amount": 1573937.0
         },
         {
           "stage": "Conviction",
           "count": 3,
           "amount": 17120.0
-        },
-        {
-          "stage": "Desire",
-          "count": 1,
-          "amount": 0.0
-        },
-        {
-          "stage": "Validation/Approval",
-          "count": 1,
-          "amount": 0.0
         }
       ],
       "account_growth": [
         {
-          "stage": "Sales Qualified",
-          "count": 4,
-          "amount": 0.0
+          "stage": "Interest",
+          "count": 9,
+          "amount": 191600.0
         },
         {
-          "stage": "Interest",
-          "count": 10,
-          "amount": 200100.0
+          "stage": "Sales Qualified",
+          "count": 2,
+          "amount": 0.0
         }
       ],
       "renewal": [
         {
           "stage": "Engaged",
-          "count": 9,
-          "amount": 132357.17
+          "count": 10,
+          "amount": 504026.17
         },
         {
           "stage": "Nurture",
-          "count": 275,
-          "amount": 5748149.35
+          "count": 273,
+          "amount": 5533082.75
         },
         {
           "stage": "Validation/Approval",
@@ -310,14 +317,14 @@
       ],
       "district": [
         {
-          "stage": "Sales Qualified",
+          "stage": "Interest",
           "count": 2,
-          "amount": 0.0
+          "amount": 54000.0
         },
         {
-          "stage": "Interest",
+          "stage": "Sales Qualified",
           "count": 1,
-          "amount": 10000.0
+          "amount": 0.0
         },
         {
           "stage": "Consideration",
@@ -332,14 +339,14 @@
       ],
       "school": [
         {
-          "stage": "Interest",
-          "count": 2,
-          "amount": 0.0
-        },
-        {
           "stage": "Consideration",
           "count": 1,
           "amount": 1.0
+        },
+        {
+          "stage": "Interest",
+          "count": 2,
+          "amount": 0.0
         }
       ]
     },
@@ -348,58 +355,50 @@
         "stages": [
           {
             "stage": "Sales Qualified",
-            "count": 6,
-            "amount": null,
-            "entered": 6,
-            "forward": 6,
+            "count": 17,
+            "amount": 171784.0,
+            "entered": 10,
+            "forward": 10,
             "back": 0
           },
           {
             "stage": "Interest",
-            "count": 5,
-            "amount": null,
-            "entered": 5,
-            "forward": 5,
+            "count": 149,
+            "amount": 3961374.33,
+            "entered": 4,
+            "forward": 4,
             "back": 0
           },
           {
             "stage": "Consideration",
-            "count": 1,
-            "amount": null,
+            "count": 20,
+            "amount": 1573937.0,
             "entered": 1,
             "forward": 1,
             "back": 0
           },
           {
-            "stage": "Desire",
-            "count": 1,
-            "amount": null,
-            "entered": 1,
-            "forward": 1,
-            "back": 0
-          },
-          {
-            "stage": "Validation/Approval",
-            "count": 1,
-            "amount": null,
-            "entered": 1,
-            "forward": 1,
+            "stage": "Conviction",
+            "count": 3,
+            "amount": 17120.0,
+            "entered": 0,
+            "forward": 0,
             "back": 0
           },
           {
             "stage": "Closed Lost",
-            "count": 6,
-            "amount": null,
-            "entered": 6,
+            "count": 0,
+            "amount": 0,
+            "entered": 3,
             "forward": 0,
-            "back": 6
+            "back": 3
           },
           {
             "stage": "Closed Won",
-            "count": 1,
-            "amount": null,
-            "entered": 1,
-            "forward": 1,
+            "count": 0,
+            "amount": 0,
+            "entered": 2,
+            "forward": 2,
             "back": 0
           }
         ]
@@ -407,20 +406,28 @@
       "account_growth": {
         "stages": [
           {
-            "stage": "Sales Qualified",
-            "count": 1,
-            "amount": null,
-            "entered": 1,
-            "forward": 1,
+            "stage": "Interest",
+            "count": 9,
+            "amount": 191600.0,
+            "entered": 0,
+            "forward": 0,
             "back": 0
           },
           {
-            "stage": "Interest",
-            "count": 1,
-            "amount": null,
-            "entered": 1,
-            "forward": 1,
+            "stage": "Sales Qualified",
+            "count": 2,
+            "amount": 0.0,
+            "entered": 0,
+            "forward": 0,
             "back": 0
+          },
+          {
+            "stage": "Closed Lost",
+            "count": 0,
+            "amount": 0,
+            "entered": 2,
+            "forward": 0,
+            "back": 2
           }
         ]
       },
@@ -428,10 +435,26 @@
         "stages": [
           {
             "stage": "Engaged",
-            "count": 1,
-            "amount": null,
+            "count": 10,
+            "amount": 504026.17,
             "entered": 1,
             "forward": 1,
+            "back": 0
+          },
+          {
+            "stage": "Nurture",
+            "count": 273,
+            "amount": 5533082.75,
+            "entered": 0,
+            "forward": 0,
+            "back": 0
+          },
+          {
+            "stage": "Validation/Approval",
+            "count": 5,
+            "amount": 155582.44,
+            "entered": 0,
+            "forward": 0,
             "back": 0
           }
         ]
@@ -439,228 +462,201 @@
     },
     "moved_deals": [
       {
-        "name": "Helping Hands Learning Center, MI, 27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69148699179",
+        "name": "Eastern Allamakee Schools, IA, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69565227862",
         "pipeline": "New Business",
         "from": null,
         "to": "Sales Qualified",
         "amount": 0,
-        "segment": ""
+        "segment": "Small District"
       },
       {
-        "name": "Everett Public Schools, MA, 27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69148128335",
+        "name": "Lawndale Elementary School District, CA, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69493484073",
         "pipeline": "New Business",
         "from": null,
         "to": "Sales Qualified",
         "amount": 0,
-        "segment": "Medium"
+        "segment": "Medium District"
       },
       {
-        "name": "Riverside District 96,IL,27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68960917540",
+        "name": "Sharon Public Schools, MA, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69420300325",
         "pipeline": "New Business",
         "from": null,
         "to": "Sales Qualified",
         "amount": 0,
-        "segment": "Other"
+        "segment": "Medium District"
       },
       {
-        "name": "Southbridge Public Schools, MA, 27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68961007801",
+        "name": "Lake Forest Country Day School, IL, '26-'27 Pilot Expansion",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69403056707",
         "pipeline": "New Business",
         "from": null,
         "to": "Sales Qualified",
         "amount": 0,
-        "segment": "Small"
+        "segment": "Single Site"
       },
       {
-        "name": "Academic Arts High School, MN, 27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68874307980",
+        "name": "Libertyville School District 70, IL - SS Pilot Expansion",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69391967378",
+        "pipeline": "New Business",
+        "from": null,
+        "to": "Sales Qualified",
+        "amount": 28284,
+        "segment": "Medium District"
+      },
+      {
+        "name": "Knoxville Community School District,IA, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69382076013",
+        "pipeline": "New Business",
+        "from": null,
+        "to": "Sales Qualified",
+        "amount": 0,
+        "segment": "Small District"
+      },
+      {
+        "name": "North Bend School District,OR - SY2728",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69382070869",
         "pipeline": "New Business",
         "from": "Sales Qualified",
         "to": "Interest",
-        "amount": 3000.0,
-        "segment": "Single"
+        "amount": 15000,
+        "segment": "Medium District"
       },
       {
-        "name": "Germantown School District, SS-IJ Pilot Expansion",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68812588457",
-        "pipeline": "New Business",
-        "from": "Interest",
-        "to": "Consideration",
-        "amount": 15000.0,
-        "segment": "Medium"
-      },
-      {
-        "name": "Quabbin Regional High School, MA, 27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68719141157",
+        "name": "Jenks Public Schools,OK,27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69263665522",
         "pipeline": "New Business",
         "from": null,
         "to": "Sales Qualified",
         "amount": 0,
-        "segment": "Single"
+        "segment": "Large District"
       },
       {
-        "name": "Saline Area Schools, MI, 27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68719130128",
+        "name": "Polytechnic School,CA, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69361520435",
         "pipeline": "New Business",
         "from": null,
         "to": "Sales Qualified",
         "amount": 0,
-        "segment": "Medium"
+        "segment": "Single Site"
       },
       {
-        "name": "'Ele'ele Elementary, Pilot Pilot Expansion",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68675571322",
+        "name": "Livingston Public Schools,NJ - IJ",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69263561495",
         "pipeline": "New Business",
         "from": "Sales Qualified",
         "to": "Interest",
-        "amount": 2500.0,
-        "segment": ""
+        "amount": 10000,
+        "segment": "Medium District"
       },
       {
-        "name": "St. Rita School,CT - SS",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68392277854",
-        "pipeline": "New Business",
-        "from": "Sales Qualified",
-        "to": "Interest",
-        "amount": 3000.0,
-        "segment": ""
-      },
-      {
-        "name": "Corvallis School District 509J, OR, 27-28 SS",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68148112736",
-        "pipeline": "New Business",
-        "from": "Sales Qualified",
-        "to": "Interest",
-        "amount": 1500.0,
-        "segment": "Medium"
-      },
-      {
-        "name": "Lexington Public Schools,NE,27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/67886698398",
-        "pipeline": "New Business",
-        "from": "Sales Qualified",
-        "to": "Interest",
-        "amount": 20000.0,
-        "segment": "Medium"
-      },
-      {
-        "name": "Lake Forest Country Day School, IL, '26-'27",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/63434073155",
-        "pipeline": "New Business",
-        "from": "Conviction",
-        "to": "Desire",
-        "amount": 0.0,
-        "segment": "Single"
-      },
-      {
-        "name": "Libertyville D70, IL - SS",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/54421162842",
-        "pipeline": "New Business",
-        "from": "Desire",
-        "to": "Validation/Approval",
-        "amount": 0.0,
-        "segment": "Medium"
-      },
-      {
-        "name": "Mendocino County Office Of Education,CA, 27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/67424024328",
-        "pipeline": "New Business",
-        "from": "Interest",
-        "to": "Closed Lost",
-        "amount": 0.0,
-        "segment": "Small"
-      },
-      {
-        "name": "Delwood Elementary,IA,27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/66475779729",
-        "pipeline": "New Business",
-        "from": "Sales Qualified",
-        "to": "Closed Lost",
-        "amount": 0,
-        "segment": "Single"
-      },
-      {
-        "name": "Pittsburgh Public School District,PA,28-29",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/65740068375",
-        "pipeline": "New Business",
-        "from": "Sales Qualified",
-        "to": "Closed Lost",
-        "amount": 0,
-        "segment": "Enterprise"
-      },
-      {
-        "name": "Monticello School District,MN,27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/65162288418",
-        "pipeline": "New Business",
-        "from": "Interest",
-        "to": "Closed Lost",
-        "amount": 25000.0,
-        "segment": "Medium"
-      },
-      {
-        "name": "Craven Co Schools,NC,27-28",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/65027679058",
-        "pipeline": "New Business",
-        "from": "Interest",
-        "to": "Closed Lost",
-        "amount": 70000.0,
-        "segment": "Large"
-      },
-      {
-        "name": "Lake Oswego School District - IJ",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/58686565134",
-        "pipeline": "New Business",
-        "from": "Interest",
-        "to": "Closed Lost",
-        "amount": 51301.0,
-        "segment": "Medium"
-      },
-      {
-        "name": "Germantown School District, SS-IJ",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/59370000265",
+        "name": "Pewaukee Schools,WI,27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69264551960",
         "pipeline": "New Business",
         "from": null,
-        "to": "Closed Won",
-        "amount": 0.0,
-        "segment": "Medium"
+        "to": "Sales Qualified",
+        "amount": 0,
+        "segment": "Medium District"
       },
       {
         "name": "Peninsula Family Service, CA, 27-28",
         "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68961007921",
-        "pipeline": "Account Growth",
+        "pipeline": "New Business",
         "from": null,
         "to": "Sales Qualified",
         "amount": 0,
-        "segment": ""
+        "segment": null
       },
       {
-        "name": "Norwalk Public Schools, CT , 27-28 (GF8)",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68837576574",
-        "pipeline": "Account Growth",
+        "name": "Quabbin Regional School District, MA, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68719141157",
+        "pipeline": "New Business",
         "from": "Sales Qualified",
         "to": "Interest",
-        "amount": 8600.0,
-        "segment": "Large"
+        "amount": 17200,
+        "segment": "Single Site"
       },
       {
-        "name": "Readington Township Public Schools, NJ, 27-28 Renewal",
-        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/64288693140",
+        "name": "Chelsea Public Schools, MA, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/68392378531",
+        "pipeline": "New Business",
+        "from": "Interest",
+        "to": "Consideration",
+        "amount": 103200,
+        "segment": "Medium District"
+      },
+      {
+        "name": "Allen Park Public Schools,MI - Soc Stu",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/67794266951",
+        "pipeline": "New Business",
+        "from": "Sales Qualified",
+        "to": "Interest",
+        "amount": 33000,
+        "segment": "Medium District"
+      },
+      {
+        "name": "Helping Hands Learning Center, MI, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/69148699179",
+        "pipeline": "New Business",
+        "from": null,
+        "to": "Closed Lost",
+        "amount": 0,
+        "segment": null
+      },
+      {
+        "name": "Kiski Area School District,PA,27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/65211115099",
+        "pipeline": "New Business",
+        "from": null,
+        "to": "Closed Lost",
+        "amount": 0,
+        "segment": "Medium District"
+      },
+      {
+        "name": "Little Blessings Learning House, MI, 27-28",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/64286280614",
+        "pipeline": "New Business",
+        "from": null,
+        "to": "Closed Lost",
+        "amount": 5900,
+        "segment": "Small District"
+      },
+      {
+        "name": "Syracuse City School District,NY,School Year",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/65730792472",
+        "pipeline": "Account Growth",
+        "from": null,
+        "to": "Closed Lost",
+        "amount": 0,
+        "segment": "Single Site"
+      },
+      {
+        "name": "Iowa City Community School District, IW- GF8",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/58208236196",
+        "pipeline": "Account Growth",
+        "from": null,
+        "to": "Closed Lost",
+        "amount": 8500,
+        "segment": "Large District"
+      },
+      {
+        "name": "Harmony Public Schools, TX, Inquiry Journeys, 27-28 Renewal",
+        "url": "https://app.hubspot.com/contacts/4451852/record/0-3/63247843158",
         "pipeline": "Renewal",
         "from": "Nurture",
         "to": "Engaged",
-        "amount": 15743.0,
-        "segment": "Small"
+        "amount": 371669,
+        "segment": "Enterprise District"
       }
     ]
   },
   "segment_coverage": {
-    "hih": 61.0,
-    "mql": 50.0,
-    "sql": 83.3,
-    "opp": 100.0
+    "hih": 20.0,
+    "mql": 50.6,
+    "sql": 85.7,
+    "opp": 87.0
   },
   "product_caveat": "Product coverage Dec 7 week: HIH 87.8% tagged (36 of 41, excluding one contact tagged product_interest='Other' which is neither Unassigned nor one of the four tracked products), MQL 69.3%, SQL 100%, Opp 100% -- all above the 30% flag threshold this week.",
   "segment_caveat": "segment__company_ is single-select and clean, but partially populated (coverage shown per stage). 'Single/Small' = Single Site + Small District combined for display. This run's by_segment totals (HIH, MQL, SQL, Opp) were derived from the same full record-level drill pulls used to build the drill-down rows (not a separate aggregate query), so they reconcile exactly -- no overlap or undercount.",
@@ -671,108 +667,6 @@
     "gf8"
   ],
   "weeks": [
-    {
-      "period": "2026-09-07",
-      "label": "Sep 7",
-      "funnel": {
-        "hih": 13,
-        "mql": 48,
-        "sql": 13,
-        "opp": 12,
-        "hih_excluded": {
-          "internal": 0,
-          "higher_ed": 0,
-          "competitor": 0
-        }
-      },
-      "products_included": [
-        "ij",
-        "inkwell",
-        "wh",
-        "gf8"
-      ],
-      "by_product": {
-        "ij": {
-          "hih": 6,
-          "mql": 16,
-          "sql": 8,
-          "opp": 7
-        },
-        "inkwell": {
-          "hih": 3,
-          "mql": 23,
-          "sql": 0,
-          "opp": 0
-        },
-        "wh": {
-          "hih": 0,
-          "mql": 1,
-          "sql": 0,
-          "opp": 0
-        },
-        "gf8": {
-          "hih": 4,
-          "mql": 3,
-          "sql": 0,
-          "opp": 0
-        }
-      },
-      "by_segment": {
-        "single_small": {
-          "hih": 5,
-          "mql": 17,
-          "sql": 5,
-          "opp": 5
-        },
-        "medium": {
-          "hih": 2,
-          "mql": 6,
-          "sql": 0,
-          "opp": 0
-        },
-        "large": {
-          "hih": 0,
-          "mql": 0,
-          "sql": 0,
-          "opp": 0
-        },
-        "enterprise": {
-          "hih": 1,
-          "mql": 1,
-          "sql": 9,
-          "opp": 8
-        }
-      },
-      "disposition": {
-        "dq": 91,
-        "nurture": 34,
-        "by_product": {
-          "ij": {
-            "dq": 20,
-            "nurture": 4
-          },
-          "inkwell": {
-            "dq": 11,
-            "nurture": 3
-          },
-          "wh": {
-            "dq": 0,
-            "nurture": 0
-          },
-          "gf8": {
-            "dq": 2,
-            "nurture": 2
-          }
-        }
-      },
-      "drill": {
-        "hih": [],
-        "mql": [],
-        "sql": [],
-        "opp": []
-      },
-      "note": "Labor Day (Sep 7) fell within this window, suppressing conversion activity. MQL -30%, SQL -58%, Opp -59% WoW \u2014 seasonal, expect recovery. Inkwell drove top-of-funnel (23/48 MQLs). Stage IDs used in pipeline by_stage \u2014 name mapping not available this run."
-    },
     {
       "period": "2026-09-14",
       "label": "Sep 14",
@@ -15600,29 +15494,1552 @@
           ]
         ]
       }
+    },
+    {
+      "period": "2026-12-07",
+      "label": "Dec 7",
+      "funnel": {
+        "hih": 20,
+        "mql": 87,
+        "sql": 21,
+        "opp": 23,
+        "hih_excluded": {
+          "internal": 0,
+          "higher_ed": 0,
+          "competitor": 0,
+          "junk": 0
+        }
+      },
+      "yoy": {
+        "period": "2025-12-08",
+        "label": "Dec 8, 2025",
+        "mql": 64,
+        "sql": 40,
+        "opp": 40,
+        "hih": null,
+        "hih_note": "No HIH YoY: HIH uses the current intent tier, so a year-old cohort has had 12 months to reach High and isn't comparable."
+      },
+      "by_product": {
+        "ij": {
+          "hih": 2,
+          "mql": 22,
+          "sql": 5,
+          "opp": 5
+        },
+        "inkwell": {
+          "hih": 11,
+          "mql": 36,
+          "sql": 3,
+          "opp": 3
+        },
+        "wh": {
+          "hih": 1,
+          "mql": 4,
+          "sql": 0,
+          "opp": 0
+        },
+        "gf8": {
+          "hih": 6,
+          "mql": 7,
+          "sql": 0,
+          "opp": 0
+        },
+        "untagged": {
+          "hih": 0,
+          "mql": 18,
+          "sql": 13,
+          "opp": 15
+        }
+      },
+      "products_included": [
+        "ij",
+        "inkwell",
+        "wh",
+        "gf8"
+      ],
+      "by_segment": {
+        "single_small": {
+          "hih": 2,
+          "mql": 21,
+          "sql": 6,
+          "opp": 7
+        },
+        "medium": {
+          "hih": 2,
+          "mql": 10,
+          "sql": 2,
+          "opp": 3
+        },
+        "large": {
+          "hih": 0,
+          "mql": 0,
+          "sql": 0,
+          "opp": 0
+        },
+        "enterprise": {
+          "hih": 0,
+          "mql": 13,
+          "sql": 10,
+          "opp": 10
+        }
+      },
+      "disposition": {
+        "dq": 254,
+        "nurture": 62,
+        "by_product": {
+          "ij": {
+            "disqualified": 25,
+            "entered_nurture": 5
+          },
+          "inkwell": {
+            "disqualified": 52,
+            "entered_nurture": 21
+          },
+          "wh": {
+            "disqualified": 2,
+            "entered_nurture": 1
+          },
+          "gf8": {
+            "disqualified": 6,
+            "entered_nurture": 2
+          }
+        },
+        "dq_reasons": [
+          {
+            "reason": "Gmail",
+            "count": 20,
+            "avg8": 17.6
+          },
+          {
+            "reason": "Non-Sellable Company",
+            "count": 9,
+            "avg8": 7.9
+          },
+          {
+            "reason": "University Professor",
+            "count": 4,
+            "avg8": 3.8
+          },
+          {
+            "reason": "Bounced/Opted Out",
+            "count": 3,
+            "avg8": 4.1
+          },
+          {
+            "reason": "Parent/Student",
+            "count": 1,
+            "avg8": 0.8
+          }
+        ],
+        "nurture_reasons": [
+          {
+            "reason": "Did Not Engage",
+            "count": 47,
+            "avg8": 164.5
+          },
+          {
+            "reason": "Not interested - no reason specified",
+            "count": 5,
+            "avg8": 10.9
+          },
+          {
+            "reason": "Timing (>6 months)",
+            "count": 5,
+            "avg8": 4.0
+          },
+          {
+            "reason": "Teacher - No influence",
+            "count": 1,
+            "avg8": 4.8
+          },
+          {
+            "reason": "Current Partner (No Upsell)",
+            "count": 3,
+            "avg8": 0.9
+          },
+          {
+            "reason": "No Budget",
+            "count": 1,
+            "avg8": 0.5
+          }
+        ],
+        "dq_reasons_note": "LEAD-object disqualification reasons (37 LEADs entered 7-Disqualified this week) run far below the contact-level DQ count (254 this week); the two measure different workflows and aren't directly comparable."
+      },
+      "top_pieces": [
+        {
+          "offer": "IJ-DL: Scope & Sequence",
+          "type": "Download",
+          "product": "Inquiry Journeys",
+          "fills": 20,
+          "avg8": 17.8,
+          "new_contacts": 16,
+          "to_hih": 0,
+          "to_mql": 8
+        },
+        {
+          "offer": "Lit Talk with Dr. Nell K. Duke (webinar)",
+          "type": "Webinar",
+          "product": "Inquiry Journeys",
+          "fills": 13,
+          "avg8": 75.0,
+          "new_contacts": 6,
+          "to_hih": 0,
+          "to_mql": 0
+        },
+        {
+          "offer": "ELA-DL: Inkwell PPC Lander",
+          "type": "Download",
+          "product": "Inkwell",
+          "fills": 12,
+          "avg8": 4.9,
+          "new_contacts": 12,
+          "to_hih": 0,
+          "to_mql": 12
+        },
+        {
+          "offer": "ELA-DL: Inkwell K2 Sample Lesson",
+          "type": "Download",
+          "product": "Inkwell",
+          "fills": 9,
+          "avg8": 9.8,
+          "new_contacts": 7,
+          "to_hih": 0,
+          "to_mql": 8
+        },
+        {
+          "offer": "ELA-DL: Inkwell The Integrated Instructional Block",
+          "type": "Download",
+          "product": "Inkwell",
+          "fills": 9,
+          "avg8": 9.3,
+          "new_contacts": 6,
+          "to_hih": 9,
+          "to_mql": 6
+        },
+        {
+          "offer": "Source Material Webinar Series",
+          "type": "Webinar",
+          "product": "Inquiry Journeys",
+          "fills": 9,
+          "avg8": 23.9,
+          "new_contacts": 2,
+          "to_hih": 1,
+          "to_mql": 1
+        },
+        {
+          "offer": "SS-DL: WH-Scope and Sequence",
+          "type": "Download",
+          "product": "World History",
+          "fills": 8,
+          "avg8": 5.1,
+          "new_contacts": 3,
+          "to_hih": 0,
+          "to_mql": 1
+        },
+        {
+          "offer": "Meetings Link: Jason1734",
+          "type": "Form",
+          "product": "\u2014",
+          "fills": 6,
+          "avg8": 0,
+          "new_contacts": 4,
+          "to_hih": 0,
+          "to_mql": 6
+        },
+        {
+          "offer": "SS-DL: IJ-Sample Lesson",
+          "type": "Download",
+          "product": "Inquiry Journeys",
+          "fills": 6,
+          "avg8": 0,
+          "new_contacts": 5,
+          "to_hih": 0,
+          "to_mql": 4
+        },
+        {
+          "offer": "Contact Us (website) [HIH]",
+          "type": "Hand-raise",
+          "product": "\u2014",
+          "fills": 5,
+          "avg8": 1.9,
+          "new_contacts": 4,
+          "to_hih": 5,
+          "to_mql": 4
+        }
+      ],
+      "read": {
+        "up": "SQL and Opportunity both ran well above their 8-week averages this week, SQL at <b>21</b> (about 1.6x avg) and Opp at <b>23</b> (about 1.8x avg), though the gain traces to one offline-sourced enterprise account whose contacts moved through the funnel together, not new organic conversions.",
+        "down": "HIH fell to <b>20</b>, below the 8-week average of 21.6, as last week's Lit Talk webinar-driven spike (37) didn't repeat; MQL normalized to <b>87</b>, in line with its 79.8 average, for the same reason.",
+        "watch": "Disqualified (<b>254</b>) and Nurture (<b>62</b>) crossed the list-event threshold again this week; it is flagged in the run log for confirmation rather than folded into the WoW comparison."
+      },
+      "drill": {
+        "hih": [
+          [
+            269833787448,
+            "",
+            "Direct",
+            "GF8"
+          ],
+          [
+            269670986639,
+            "",
+            "Referral",
+            "Inkwell"
+          ],
+          [
+            269405970966,
+            "",
+            "Direct",
+            "GF8"
+          ],
+          [
+            269284936364,
+            "",
+            "Direct",
+            "GF8"
+          ],
+          [
+            269048815900,
+            "",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269189247662,
+            "Medium",
+            "Direct",
+            "GF8"
+          ],
+          [
+            269000459544,
+            "",
+            "Organic",
+            "Inkwell"
+          ],
+          [
+            268941321573,
+            "",
+            "Paid",
+            "IJ"
+          ],
+          [
+            268924129838,
+            "Other",
+            "Organic",
+            "GF8"
+          ],
+          [
+            268499796831,
+            "",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268499590498,
+            "",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            268163388495,
+            "",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            268122266420,
+            "Single",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268113991711,
+            "Medium",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268108448151,
+            "",
+            "Direct",
+            "WH"
+          ],
+          [
+            268102437526,
+            "",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268092820056,
+            "Single",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268093179026,
+            "",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268086977858,
+            "",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            267900563001,
+            "",
+            "Direct",
+            "GF8"
+          ]
+        ],
+        "mql": [
+          [
+            270042939721,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            270021759359,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269993435791,
+            "Enterprise",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269956355399,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            269908558342,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            269877831350,
+            "Other",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269833787448,
+            "",
+            "Direct",
+            "GF8"
+          ],
+          [
+            269821379432,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            269849672482,
+            "Single",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            269810780207,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            269653323340,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            269670986639,
+            "",
+            "Referral",
+            "Inkwell"
+          ],
+          [
+            269638792961,
+            "Small",
+            "Offline",
+            ""
+          ],
+          [
+            269638965420,
+            "",
+            "Offline",
+            ""
+          ],
+          [
+            269638160485,
+            "",
+            "Offline",
+            ""
+          ],
+          [
+            269638159387,
+            "",
+            "Direct",
+            ""
+          ],
+          [
+            269448129947,
+            "Other",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269429616950,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269437932627,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430035097,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269431539752,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430750572,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430426625,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269431582342,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430682996,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269429888271,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269405970966,
+            "",
+            "Direct",
+            "GF8"
+          ],
+          [
+            269348627754,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            269308586582,
+            "Small",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269303169937,
+            "Small",
+            "Offline",
+            "Inkwell"
+          ],
+          [
+            269304020998,
+            "Other",
+            "Offline",
+            "Inkwell"
+          ],
+          [
+            269284936364,
+            "",
+            "Direct",
+            "GF8"
+          ],
+          [
+            269275637909,
+            "Small",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269048815900,
+            "",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269190890386,
+            "Enterprise",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269267224680,
+            "",
+            "Direct",
+            ""
+          ],
+          [
+            269190143344,
+            "Medium",
+            "Offline",
+            ""
+          ],
+          [
+            269188723745,
+            "Small",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269183062176,
+            "Small",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269025284201,
+            "Medium",
+            "Organic",
+            "GF8"
+          ],
+          [
+            269153655173,
+            "",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269002041101,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269140745740,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269000459544,
+            "",
+            "Organic",
+            "Inkwell"
+          ],
+          [
+            268999225259,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269141110319,
+            "Small",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268986952629,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            268965263743,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268924177298,
+            "",
+            "Direct",
+            ""
+          ],
+          [
+            268930694474,
+            "Medium",
+            "Offline",
+            ""
+          ],
+          [
+            268924167424,
+            "",
+            "Direct",
+            ""
+          ],
+          [
+            268941321573,
+            "",
+            "Paid",
+            "IJ"
+          ],
+          [
+            268924176257,
+            "",
+            "Direct",
+            ""
+          ],
+          [
+            268924129838,
+            "Other",
+            "Organic",
+            "GF8"
+          ],
+          [
+            268926097318,
+            "Medium",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268670030132,
+            "Small",
+            "Direct",
+            "WH"
+          ],
+          [
+            268626216304,
+            "Small",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268626396577,
+            "",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268504099477,
+            "Medium",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268499796831,
+            "",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268499590498,
+            "",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            268461900979,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            268292241441,
+            "Medium",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268277617771,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            268254227007,
+            "",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268163388495,
+            "",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            268122266420,
+            "Single",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268119587155,
+            "Small",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            268113991711,
+            "Medium",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268108448151,
+            "",
+            "Direct",
+            "WH"
+          ],
+          [
+            268102437526,
+            "",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268092820056,
+            "Single",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            268093179026,
+            "",
+            "Direct",
+            "IJ"
+          ],
+          [
+            268086977858,
+            "",
+            "Campaign",
+            "Inkwell"
+          ],
+          [
+            267972970921,
+            "Single",
+            "Direct",
+            "WH"
+          ],
+          [
+            267939719188,
+            "Enterprise",
+            "Email",
+            "Inkwell"
+          ],
+          [
+            267900563001,
+            "",
+            "Direct",
+            "GF8"
+          ],
+          [
+            267892206614,
+            "",
+            "Paid",
+            "Inkwell"
+          ],
+          [
+            267887201185,
+            "Small",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            267590133111,
+            "",
+            "Direct",
+            ""
+          ],
+          [
+            267590194829,
+            "",
+            "Direct",
+            ""
+          ],
+          [
+            264969489958,
+            "",
+            "Direct",
+            "IJ"
+          ],
+          [
+            253509237401,
+            "Medium",
+            "Direct",
+            "IJ"
+          ],
+          [
+            217690730499,
+            "Small",
+            "Offline",
+            "Inkwell"
+          ],
+          [
+            217711238582,
+            "Enterprise",
+            "Offline",
+            "Inkwell"
+          ],
+          [
+            161507290635,
+            "Medium",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            123711810691,
+            "Medium",
+            "Direct",
+            ""
+          ]
+        ],
+        "sql": [
+          [
+            269638792961,
+            "Small",
+            "Offline",
+            ""
+          ],
+          [
+            269638965420,
+            "",
+            "Offline",
+            ""
+          ],
+          [
+            269638160485,
+            "",
+            "Offline",
+            ""
+          ],
+          [
+            269429616950,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269437932627,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430035097,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269431539752,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430750572,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430426625,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269431582342,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430682996,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269429888271,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269275637909,
+            "Small",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269190890386,
+            "Enterprise",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269190143344,
+            "Medium",
+            "Offline",
+            ""
+          ],
+          [
+            269002041101,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269140745740,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269000459544,
+            "",
+            "Organic",
+            "Inkwell"
+          ],
+          [
+            268999225259,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            267887201185,
+            "Small",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            259805107837,
+            "Medium",
+            "Direct",
+            ""
+          ]
+        ],
+        "opp": [
+          [
+            269638792961,
+            "Small",
+            "Offline",
+            ""
+          ],
+          [
+            269638965420,
+            "",
+            "Offline",
+            ""
+          ],
+          [
+            269638160485,
+            "",
+            "Offline",
+            ""
+          ],
+          [
+            269429616950,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269437932627,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430035097,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269431539752,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430750572,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430426625,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269431582342,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269430682996,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269429888271,
+            "Enterprise",
+            "Offline",
+            ""
+          ],
+          [
+            269364056970,
+            "Single",
+            "Offline",
+            ""
+          ],
+          [
+            269329952600,
+            "Medium",
+            "Offline",
+            ""
+          ],
+          [
+            269275637909,
+            "Small",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            269190890386,
+            "Enterprise",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269190143344,
+            "Medium",
+            "Offline",
+            ""
+          ],
+          [
+            269002041101,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269140745740,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            269000459544,
+            "",
+            "Organic",
+            "Inkwell"
+          ],
+          [
+            268999225259,
+            "Single",
+            "Direct",
+            "IJ"
+          ],
+          [
+            267887201185,
+            "Small",
+            "Direct",
+            "Inkwell"
+          ],
+          [
+            259805107837,
+            "Medium",
+            "Direct",
+            ""
+          ]
+        ]
+      },
+      "deals_opp": {
+        "definition": "Deals that entered the Interest stage in New Business or Account Growth during the week (Interest is where the pipeline starts).",
+        "count": 4,
+        "amount": 75200,
+        "by_product": {
+          "ij": 3,
+          "inkwell": 0,
+          "wh": 0,
+          "gf8": 1,
+          "untagged": 0
+        },
+        "by_segment": {
+          "single_small": 1,
+          "medium": 3,
+          "large": 0,
+          "enterprise": 0,
+          "other": 0
+        },
+        "drill": [
+          [
+            69382070869,
+            "North Bend School District,OR - SY2728",
+            "New Business",
+            "Medium",
+            "IJ",
+            15000,
+            "Interest"
+          ],
+          [
+            69263561495,
+            "Livingston Public Schools,NJ - IJ",
+            "New Business",
+            "Medium",
+            "IJ",
+            10000,
+            "Interest"
+          ],
+          [
+            68719141157,
+            "Quabbin Regional School District, MA, 27-28",
+            "New Business",
+            "Single",
+            "GF8",
+            17200,
+            "Interest"
+          ],
+          [
+            67794266951,
+            "Allen Park Public Schools,MI - Soc Stu",
+            "New Business",
+            "Medium",
+            "IJ",
+            33000,
+            "Interest"
+          ]
+        ]
+      },
+      "content_touch": {
+        "population": "Contacts who became MQL this week",
+        "total": 87,
+        "unassigned": 18,
+        "rows": [
+          {
+            "piece": "ELA-DL: Inkwell PPC Lander",
+            "product": "Inkwell",
+            "first": 12,
+            "last": 12
+          },
+          {
+            "piece": "Meetings link (sales rep)",
+            "product": "\u2014",
+            "first": 8,
+            "last": 9
+          },
+          {
+            "piece": "ELA-DL: Inkwell K2 Sample Lesson",
+            "product": "Inkwell",
+            "first": 9,
+            "last": 8
+          },
+          {
+            "piece": "IJ-DL: Scope & Sequence",
+            "product": "Inquiry Journeys",
+            "first": 9,
+            "last": 8
+          },
+          {
+            "piece": "Contact Sales form (website)",
+            "product": "\u2014",
+            "first": 6,
+            "last": 7
+          },
+          {
+            "piece": "ELA-DL: Inkwell The Integrated Instructional Block",
+            "product": "Inkwell",
+            "first": 7,
+            "last": 6
+          },
+          {
+            "piece": "Great First Eight Contact Us (website)",
+            "product": "Great First 8",
+            "first": 4,
+            "last": 5
+          },
+          {
+            "piece": "SS-DL: IJ-Sample Lesson",
+            "product": "Inquiry Journeys",
+            "first": 6,
+            "last": 4
+          },
+          {
+            "piece": "SS-DL: IJ-Printed Materials Interest",
+            "product": "Inquiry Journeys",
+            "first": 1,
+            "last": 4
+          },
+          {
+            "piece": "SS-DL: WH-Scope and Sequence",
+            "product": "World History",
+            "first": 2,
+            "last": 1
+          }
+        ],
+        "note": "First touch is the contact's very first conversion; last touch is their most recent. Rows under 2 in both columns are dropped. Variant page/form labels for one underlying piece (e.g. every [HIH] Lead Gen Form: Contact Sales page, every Meetings Link) are grouped into one row."
+      },
+      "hih_existing": {
+        "count": 16,
+        "excluded": {
+          "internal": 2,
+          "higher_ed": 0,
+          "competitor": 0,
+          "junk": 0
+        },
+        "by_piece": [
+          {
+            "piece": "Meetings link (sales rep)",
+            "count": 5
+          },
+          {
+            "piece": "IJ Demo: Experience a Lesson (webinar)",
+            "count": 3
+          },
+          {
+            "piece": "ELA-DL: Inkwell The Integrated Instructional Block",
+            "count": 3
+          },
+          {
+            "piece": "Contact Sales form (website)",
+            "count": 2
+          },
+          {
+            "piece": "Contact Us (website) [HIH]",
+            "count": 2
+          },
+          {
+            "piece": "Great First Eight Contact Us (website)",
+            "count": 1
+          }
+        ],
+        "drill": [
+          [
+            267803360934,
+            "",
+            "",
+            "Contact Us (website) [HIH]"
+          ],
+          [
+            267179044366,
+            "Small",
+            "WH",
+            "Meetings link (sales rep)"
+          ],
+          [
+            267168240249,
+            "Medium",
+            "Inkwell",
+            "IJ Demo: Experience a Lesson (webinar)"
+          ],
+          [
+            267020050514,
+            "Small",
+            "Inkwell",
+            "Meetings link (sales rep)"
+          ],
+          [
+            266955201081,
+            "Single",
+            "IJ",
+            "Meetings link (sales rep)"
+          ],
+          [
+            260803275864,
+            "",
+            "GF8",
+            "Great First Eight Contact Us (website)"
+          ],
+          [
+            257717243917,
+            "Single",
+            "IJ",
+            "Contact Sales form (website)"
+          ],
+          [
+            256187371146,
+            "Medium",
+            "Inkwell",
+            "IJ Demo: Experience a Lesson (webinar)"
+          ],
+          [
+            253473350993,
+            "Small",
+            "IJ",
+            "Meetings link (sales rep)"
+          ],
+          [
+            248401332619,
+            "Medium",
+            "",
+            "IJ Demo: Experience a Lesson (webinar)"
+          ],
+          [
+            123711810691,
+            "Medium",
+            "",
+            "Meetings link (sales rep)"
+          ],
+          [
+            116177915268,
+            "Enterprise",
+            "WH",
+            "Contact Sales form (website)"
+          ],
+          [
+            102684864115,
+            "",
+            "Inkwell",
+            "ELA-DL: Inkwell The Integrated Instructional Block"
+          ],
+          [
+            69368959234,
+            "Single",
+            "Inkwell",
+            "ELA-DL: Inkwell The Integrated Instructional Block"
+          ],
+          [
+            10959401,
+            "Other",
+            "Inkwell",
+            "ELA-DL: Inkwell The Integrated Instructional Block"
+          ],
+          [
+            261401,
+            "Medium",
+            "IJ",
+            "Contact Us (website) [HIH]"
+          ]
+        ],
+        "note": "HubSpot stores no date for an intent-tier change, so recent_conversion_date on an already-High-intent contact is a proxy for 'became HIH this week' -- not exact. Same exclusions as the funnel HIH metric applied."
+      },
+      "content_engagement": {
+        "as_of": "2026-12-14",
+        "intent_tier": {
+          "high": 2664,
+          "medium": 2046,
+          "low": 31457
+        },
+        "top_content_tags": [
+          {
+            "tag": "Other Form",
+            "count": 6522,
+            "delta": 86
+          },
+          {
+            "tag": "IJ-DL: Scope & Sequence",
+            "count": 1888,
+            "delta": 26
+          },
+          {
+            "tag": "ELA-WEB: Lit Talk Webinar Registration",
+            "count": 1829,
+            "delta": 8
+          },
+          {
+            "tag": "SS-WEB: Thought Leadership Series",
+            "count": 1609,
+            "delta": -4
+          },
+          {
+            "tag": "IJ-DL: Curriculum Review Guide",
+            "count": 1195,
+            "delta": 0
+          },
+          {
+            "tag": "Contact Us",
+            "count": 663,
+            "delta": 6
+          },
+          {
+            "tag": "SS-WEB: Source Material Webinar Registra",
+            "count": 525,
+            "delta": 7
+          },
+          {
+            "tag": "Book a Demo",
+            "count": 470,
+            "delta": 4
+          },
+          {
+            "tag": "ELA-WEB: Thought Leadership Series",
+            "count": 407,
+            "delta": 0
+          },
+          {
+            "tag": "IJ-DL: Pacing Guide",
+            "count": 404,
+            "delta": 0
+          },
+          {
+            "tag": "Newsletter Sign Up",
+            "count": 388,
+            "delta": 5
+          },
+          {
+            "tag": "IJ-DL: PD Deck-Literacy & SS Outcomes",
+            "count": 372,
+            "delta": 1
+          }
+        ]
+      }
     }
   ],
   "drill_note": "Latest-week drill-down stores only HubSpot record ID + segment + source (no names/emails) \u2014 repo is public. Each row links to the access-gated HubSpot record.",
   "pipeline_goal": {
     "school_year": "SY27-28",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-14",
     "goal": {
       "generated": 10000000,
       "closed_won": 2000000
     },
     "actual": {
-      "open": 4178074.33,
-      "lost": 2646848.5,
+      "open": 4453158.33,
+      "lost": 2652748.5,
       "won": 72521.91
     },
     "by_segment": {
       "single_small": {
-        "open": 441550.0,
-        "lost": 61000.0,
+        "open": 488850.0,
+        "lost": 66900.0,
         "won": 2583.0
       },
       "medium": {
-        "open": 1357561.0,
+        "open": 1585345.0,
         "lost": 757031.5,
         "won": 0.0
       },
@@ -15639,7 +17056,7 @@
     },
     "by_product": {
       "ij": {
-        "open": 2683778.33,
+        "open": 2804062.33,
         "lost": 2538148.5,
         "won": 72521.91
       },
@@ -15654,8 +17071,8 @@
         "won": 0.0
       },
       "gf8": {
-        "open": 1331796.0,
-        "lost": 103700.0,
+        "open": 1486596.0,
+        "lost": 109600.0,
         "won": 0.0
       },
       "untagged": {
@@ -15666,7 +17083,7 @@
     },
     "by_pipeline": {
       "district": {
-        "open": 0.0,
+        "open": 44000.0,
         "lost": 1321371.0,
         "won": 2583.0
       },
@@ -15676,85 +17093,20 @@
         "won": 0.0
       },
       "new_business": {
-        "open": 4178074.33,
-        "lost": 1319177.5,
+        "open": 4409158.33,
+        "lost": 1325077.5,
         "won": 69938.91
       }
     },
     "reference_year": {
       "school_year": "SY25-26",
+      "field_value": "25-26",
       "generated": 11655470.61,
       "closed_won": 2143798.43,
       "closed_lost": 9504395.18,
-      "win_rate_pct": 18.4,
-      "by_segment": {
-        "single_small": {
-          "open": 6477.0,
-          "lost": 842107.7,
-          "won": 250884.75
-        },
-        "medium": {
-          "open": 0.0,
-          "lost": 2148393.48,
-          "won": 342105.76
-        },
-        "large": {
-          "open": 800.0,
-          "lost": 2727220.0,
-          "won": 409189.32
-        },
-        "enterprise": {
-          "open": 0.0,
-          "lost": 2513279.0,
-          "won": 1126519.6
-        }
-      },
-      "by_product": {
-        "ij": {
-          "open": 7277.0,
-          "lost": 6284861.13,
-          "won": 1049306.75
-        },
-        "inkwell": {
-          "open": 0.0,
-          "lost": 6000.0,
-          "won": 0.0
-        },
-        "wh": {
-          "open": 6477.0,
-          "lost": 211061.0,
-          "won": 252271.0
-        },
-        "gf8": {
-          "open": 0.0,
-          "lost": 0.0,
-          "won": 0.0
-        },
-        "untagged": {
-          "open": 0.0,
-          "lost": 3039231.05,
-          "won": 1018240.68
-        }
-      },
-      "by_pipeline": {
-        "district": {
-          "open": 800.0,
-          "lost": 9298718.18,
-          "won": 1986315.56
-        },
-        "school": {
-          "open": 6477.0,
-          "lost": 205677.0,
-          "won": 157482.87
-        },
-        "new_business": {
-          "open": 0.0,
-          "lost": 0.0,
-          "won": 0.0
-        }
-      }
+      "win_rate_pct": 18.4
     },
-    "note": "Generated = open+lost+won combined across District, School and New Business pipelines (lost deals count on purpose, the goal implies a target win rate). Renewal and Account Growth are excluded (not new-growth pipelines).",
+    "note": "CORRECTED 2026-09-08 -- an earlier version of this file used deal closedate and only the District+School Sales pipelines, which was wrong on both counts: (1) the field the team actually uses to mean '27-28' etc. is the dedicated deal property deal_start_year (confirmed against Kelsey's real HubSpot list, view 69121201), not a closedate-window derivation -- a similarly-named decoy property deal_close_year__sy_ exists too and returns nothing for this cohort, don't use it; (2) deals with deal_start_year='27-28' span 5 pipelines, but only 3 belong in a NEW-business pipeline goal: District Sales, School Sales, and New Business Pipeline (each has deals that actually reach Closed Won). Awareness Pipeline is excluded -- checked its full stage history and zero deals have ever reached Closed Won there, so it isn't real revenue pipeline. Renewal Pipeline is excluded -- it's existing-customer retention (510 of 875 lifetime deals already Closed Won), not new growth. Account Growth Pipeline and Partnerships are excluded for being immaterial ($1,500 and $40,000 lifetime respectively) and have zero deal_start_year='27-28' deals anyway. 'Generated' = SUM(amount) across open+lost+won combined (lost deals count on purpose -- the $10M/$2M goal implies a ~20% target win rate). reference_year is SY25-26 under this same corrected methodology -- note it does NOT match the ~$7.1M figure Jeanette mentioned in the original goal-setting meeting; that discrepancy is unresolved and worth a sanity check with her, but isn't blocking since the corrected pipeline/field scope is now confirmed correct. Edit pipeline_goal / closed_won_goal here directly when the target changes -- no code change needed. Read (not written) by weekly-marketing-digest and monthly-marketing-digest.",
     "hubspot_list_url": "https://app.hubspot.com/contacts/4451852/objects/0-3/views/69121201/list",
     "field_value": "27-28"
   },

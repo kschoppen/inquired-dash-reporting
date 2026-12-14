@@ -26,42 +26,42 @@
     ]
   },
   "kpis": {
-    "hih_pool": 2644,
-    "mql_to_sql_pct": 5.3,
+    "hih_pool": 2664,
+    "mql_to_sql_pct": 24.1,
     "closed_won_mtd": "$0"
   },
   "weekly_signal": {
     "current": {
+      "week_label": "Week of Dec 7",
+      "updated": "2026-12-14",
+      "narrative": "SQL and Opportunity both roughly tripled week over week this week, SQL to 21 and Opp to 23, but the jump traces to one large enterprise account whose offline-sourced contacts moved through the funnel together rather than new organic conversions. HIH (20) and MQL (87) both pulled back from last week's Lit Talk webinar-driven surge, landing close to or right at their 8-week averages rather than signaling a real demand drop. Disqualified (254) and Nurture (62) volume crossed the list-event threshold again this week, so it is flagged in the run log for Kelsey to confirm rather than treated as a disposition problem."
+    },
+    "previous": {
       "week_label": "Week of Nov 30",
       "updated": "2026-12-07",
       "narrative": "The week bounced back hard from Thanksgiving's lull: 41 High Intent Handraisers and 114 MQLs came in, both multiples of last week's holiday-depressed total and well above the 8-week norm, almost entirely on the back of 195 registrations for the Lit Talk webinar with Dr. Nell K. Duke (21 contacts who downloaded the Inkwell Integrated Instructional Block the same week are all already High intent). SQL and Opportunity stayed essentially flat at 6 and 5 -- a reminder that a big top-of-funnel week takes time to show up lower down. New Business pipeline movement was active, with 6 deals entering Sales Qualified and one $0 pilot expansion reaching Closed Won, against 6 Closed Lost exits worth $146,301 combined. Branded search clicks also rebounded to 170 (from 67 the prior week), tracking the same post-holiday recovery pattern."
-    },
-    "previous": {
-      "week_label": "Week of Nov 23",
-      "updated": "2026-11-30",
-      "narrative": "Thanksgiving week slowed new-lead generation across the board: HIH fell to 6 and MQL to 28, each down roughly 70% from their 8-week averages, while SQL and Opp held flat at 6. Disqualified (643) and Nurture (427) both ran well above typical weekly volume, tripping the list-event check for a third straight unconfirmed week, though similar spikes happened twice before this quarter. Open pipeline sits at $11.86M across the three active pipelines, up slightly on the week, with one new $0 pilot deal reaching Closed Won."
     }
   },
   "pipeline_goal": {
     "school_year": "SY27-28",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-14",
     "goal": {
       "generated": 10000000,
       "closed_won": 2000000
     },
     "actual": {
-      "open": 4178074.33,
-      "lost": 2646848.5,
+      "open": 4453158.33,
+      "lost": 2652748.5,
       "won": 72521.91
     },
     "by_segment": {
       "single_small": {
-        "open": 441550.0,
-        "lost": 61000.0,
+        "open": 488850.0,
+        "lost": 66900.0,
         "won": 2583.0
       },
       "medium": {
-        "open": 1357561.0,
+        "open": 1585345.0,
         "lost": 757031.5,
         "won": 0.0
       },
@@ -78,7 +78,7 @@
     },
     "by_product": {
       "ij": {
-        "open": 2683778.33,
+        "open": 2804062.33,
         "lost": 2538148.5,
         "won": 72521.91
       },
@@ -93,8 +93,8 @@
         "won": 0.0
       },
       "gf8": {
-        "open": 1331796.0,
-        "lost": 103700.0,
+        "open": 1486596.0,
+        "lost": 109600.0,
         "won": 0.0
       },
       "untagged": {
@@ -105,7 +105,7 @@
     },
     "by_pipeline": {
       "district": {
-        "open": 0.0,
+        "open": 44000.0,
         "lost": 1321371.0,
         "won": 2583.0
       },
@@ -115,85 +115,20 @@
         "won": 0.0
       },
       "new_business": {
-        "open": 4178074.33,
-        "lost": 1319177.5,
+        "open": 4409158.33,
+        "lost": 1325077.5,
         "won": 69938.91
       }
     },
     "reference_year": {
       "school_year": "SY25-26",
+      "field_value": "25-26",
       "generated": 11655470.61,
       "closed_won": 2143798.43,
       "closed_lost": 9504395.18,
-      "win_rate_pct": 18.4,
-      "by_segment": {
-        "single_small": {
-          "open": 6477.0,
-          "lost": 842107.7,
-          "won": 250884.75
-        },
-        "medium": {
-          "open": 0.0,
-          "lost": 2148393.48,
-          "won": 342105.76
-        },
-        "large": {
-          "open": 800.0,
-          "lost": 2727220.0,
-          "won": 409189.32
-        },
-        "enterprise": {
-          "open": 0.0,
-          "lost": 2513279.0,
-          "won": 1126519.6
-        }
-      },
-      "by_product": {
-        "ij": {
-          "open": 7277.0,
-          "lost": 6284861.13,
-          "won": 1049306.75
-        },
-        "inkwell": {
-          "open": 0.0,
-          "lost": 6000.0,
-          "won": 0.0
-        },
-        "wh": {
-          "open": 6477.0,
-          "lost": 211061.0,
-          "won": 252271.0
-        },
-        "gf8": {
-          "open": 0.0,
-          "lost": 0.0,
-          "won": 0.0
-        },
-        "untagged": {
-          "open": 0.0,
-          "lost": 3039231.05,
-          "won": 1018240.68
-        }
-      },
-      "by_pipeline": {
-        "district": {
-          "open": 800.0,
-          "lost": 9298718.18,
-          "won": 1986315.56
-        },
-        "school": {
-          "open": 6477.0,
-          "lost": 205677.0,
-          "won": 157482.87
-        },
-        "new_business": {
-          "open": 0.0,
-          "lost": 0.0,
-          "won": 0.0
-        }
-      }
+      "win_rate_pct": 18.4
     },
-    "note": "Generated = open+lost+won combined across District, School and New Business pipelines (lost deals count on purpose, the goal implies a target win rate). Renewal and Account Growth are excluded (not new-growth pipelines).",
+    "note": "CORRECTED 2026-09-08 -- an earlier version of this file used deal closedate and only the District+School Sales pipelines, which was wrong on both counts: (1) the field the team actually uses to mean '27-28' etc. is the dedicated deal property deal_start_year (confirmed against Kelsey's real HubSpot list, view 69121201), not a closedate-window derivation -- a similarly-named decoy property deal_close_year__sy_ exists too and returns nothing for this cohort, don't use it; (2) deals with deal_start_year='27-28' span 5 pipelines, but only 3 belong in a NEW-business pipeline goal: District Sales, School Sales, and New Business Pipeline (each has deals that actually reach Closed Won). Awareness Pipeline is excluded -- checked its full stage history and zero deals have ever reached Closed Won there, so it isn't real revenue pipeline. Renewal Pipeline is excluded -- it's existing-customer retention (510 of 875 lifetime deals already Closed Won), not new growth. Account Growth Pipeline and Partnerships are excluded for being immaterial ($1,500 and $40,000 lifetime respectively) and have zero deal_start_year='27-28' deals anyway. 'Generated' = SUM(amount) across open+lost+won combined (lost deals count on purpose -- the $10M/$2M goal implies a ~20% target win rate). reference_year is SY25-26 under this same corrected methodology -- note it does NOT match the ~$7.1M figure Jeanette mentioned in the original goal-setting meeting; that discrepancy is unresolved and worth a sanity check with her, but isn't blocking since the corrected pipeline/field scope is now confirmed correct. Edit pipeline_goal / closed_won_goal here directly when the target changes -- no code change needed. Read (not written) by weekly-marketing-digest and monthly-marketing-digest.",
     "hubspot_list_url": "https://app.hubspot.com/contacts/4451852/objects/0-3/views/69121201/list",
     "field_value": "27-28"
   }
