@@ -1363,6 +1363,29 @@ function renderBrand(d) {
     options: { maintainAspectRatio: false, layout: { padding: { top: 16 } }, plugins: { legend: { display: true, position: "bottom", labels: { boxWidth: 14 } }, rdLabels: { on: true, fmt: (n) => n >= 1000 ? (n / 1000).toFixed(1) + "K" : n } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { maxTicksLimit: 5 } } } } });
   mkChart("brInk", { type: "bar", data: { labels: m.map((x) => x.label.replace(" 20", " ’")), datasets: [{ data: m.map((x) => v(x, "inkwell")), backgroundColor: "#63245F", borderRadius: 3 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { maxTicksLimit: 5 } } } } });
+  renderPaidVideo();
+}
+
+// Paid video views under the Brand tab (data/paid-video.json, scripts/paid_video.py). Loaded on its own, so the tab still draws without it.
+async function renderPaidVideo() {
+  let pv = null;
+  try { const r = await fetch("data/paid-video.json", { cache: "no-store" }); if (r.ok) pv = await r.json(); } catch (e) {}
+  const host = document.querySelector("#view .rd");
+  const ms = pv && (pv.months || []).filter((x) => x.linkedin);
+  if (!host || !ms || !ms.length) return;
+  const last = ms[ms.length - 1], lab = (x) => new Date(x.period + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  const camps = last.linkedin.campaigns.map((c) => `${escapeHtml(c.name)}: ${fmtN(c.views)}`).join("; ");
+  const sec = document.createElement("div");
+  sec.innerHTML = `${rdTier(3, "Paid video views", `LinkedIn video ads by month. The latest month with ads running is ${lab(last)}.`)}
+    <div class="rd-grid g3">
+      ${rdKpi({ label: `LinkedIn video views, ${lab(last)}`, value: fmtN(last.linkedin.views), cap: `${fmtN(last.linkedin.impressions)} impressions · ${camps}` })}
+      ${rdKpi({ label: "YouTube video views", value: "—", cap: "Not pulled yet: needs Google Ads access" })}
+    </div>
+    <div class="rd-card" style="margin-top:12px"><div class="eyebrow">LinkedIn video views by month</div><div class="chartbox sm"><canvas id="brLi"></canvas></div></div>
+    ${rdAbout("Where these come from", `<p>LinkedIn Marketing API, adAnalytics (video views), ad account 508696656, monthly and by campaign, pulled ${escapeHtml(pv.updated)} by scripts/paid_video.py. Months with no video ads running have no bar. YouTube views will come from Google Ads once that access is set up.</p>`)}`;
+  host.appendChild(sec);
+  mkChart("brLi", { type: "bar", data: { labels: ms.map((x) => lab(x).replace(" 20", " ’")), datasets: [{ data: ms.map((x) => x.linkedin.views), backgroundColor: "#144745", borderRadius: 3 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { maxTicksLimit: 5 } } } } });
 }
 
 function renderSearch(d) {
