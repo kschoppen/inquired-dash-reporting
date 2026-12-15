@@ -1,74 +1,74 @@
 {
  "skill": "nurture-dashboard-refresh",
  "title": "Nurture Programs",
- "updated": "2026-12-08",
+ "updated": "2026-12-15",
  "flows_linked": 5,
  "stale_after_days": 14,
- "note": "2026-09-22: full refresh, every section re-pulled. Lifecycle movement measured from Aug 18, the launch date per the Asana milestone. Email window Jul 30 to Sep 22. Key open items: World History still zero sends, Agnostic suppresses 75% of delivered, IJ carries 78% of volume with 1 lifecycle move, nothing has sent past module 2 in any program. 2026-09-28: page moved to a data-driven render from this file (same numbers, no re-pull). 2026-09-29: full refresh, every section re-pulled. Nothing has sent past module 3 in Inquiry Journeys or Inkwell, module 4 in Agnostic; Agnostic suppression down to 45% of delivered; Inquiry Journeys lifecycle moves up to 2; Inkwell and GF8 unsubscribe rates back under the 1% guardrail. 2026-10-06: full refresh, every section re-pulled. Agnostic's suppression rate jumped sharply, now exceeding delivered program-wide (465 suppressed against 358 delivered), driven by module 1 alone (372 suppressed, 164 delivered). Inquiry Journeys Leadership reached module 5 and Agnostic reached module 5, both at real volume for the first time. Inkwell's top click and exit email shifted to Classroom module 2. 2026-10-13: full refresh, every section re-pulled. Module 4 crossed into real send volume for the first time across Inquiry Journeys, Inkwell and Great First Eight, pushing portfolio delivery from 9,478 to 12,680 in a week. Agnostic's suppression problem worsened again, now 142% of delivered (up from 130%), with module 1 alone suppressing more than 3x its own delivery. Lifecycle movement is unchanged: still 2 in Inquiry Journeys and 14 in Inkwell since the Aug 18 launch. World History remains at zero sends and still has no nurture_track__world_history property. 2026-10-14: lifecycle and audience re-based on workflow enrollment (ever-enrolled lists per workflow, enrollment date from the Nurture Enrollment Date property) instead of the nurture_track tag, which is written only when a contact completes a workflow. Headline moved from 16 (tag population of 524 contacts, moves counted from Aug 18) to 46 (6,124 enrolled, moves counted after each contact's own enrollment day). Email blocks were not re-pulled and stay at Oct 13. Same-day stage entries are not counted as moved. 35 contacts have no enrollment date yet. 2026-10-20: full refresh, every section re-pulled. Enrollment grew to 6,415 (from 6,124), with 47 contacts now moved to a new lifecycle stage after enrolling (37 Inquiry Journeys, 10 Inkwell). Inkwell crossed its fifth full-volume module on both tracks and Agnostic's sixth email (module 6) sent at real volume for the first time, so every registered Agnostic email has now sent. Agnostic's suppression problem worsened again, now 186% of delivered (up from 142%). World History remains at zero sends. 2026-10-27: full refresh, every section re-pulled. Enrollment grew to 6,516 (from 6,415), with 53 contacts now moved to a new lifecycle stage after enrolling (40 Inquiry Journeys, 13 Inkwell), up from 47. Inkwell drove most of this week's delivery growth (+565), and its Leadership module 5 became the strongest single open-rate email in the portfolio. Inquiry Journeys Leadership module 6 crossed the 20-delivered test threshold (23 delivered) but is still too thin to read. Agnostic's suppression problem worsened again, now 206% of delivered (up from 186%). World History remains at zero sends. 2026-11-03: full refresh, every section re-pulled. Enrollment grew to 6,921 (from 6,516), with 62 contacts now moved to a new lifecycle stage after enrolling (42 Inquiry Journeys, 19 Inkwell and, for the first time, 1 Great First Eight), up from 53. Great First Eight's module 6 crossed into real volume for the first time, so every registered Great First Eight email has now sent at least once at real volume; Inkwell's Classroom module 3 and Leadership module 6 also crossed into real volume, driving most of this week's delivery growth. Agnostic's suppression problem worsened again, now 254% of delivered, up from 206%. World History remains at zero sends. 2026-11-10: full refresh, every section re-pulled. Enrollment grew to 7,004 (from 6,921), with 65 contacts now moved to a new lifecycle stage after enrolling (43 Inquiry Journeys, 21 Inkwell and 1 Great First Eight), up from 62. Inkwell's Classroom modules 3 and 4 and Leadership modules 3 and 4 all moved into fuller volume this week, driving most of the portfolio's delivery growth (20,231 to 21,107). Inquiry Journeys Leadership module 8 began sending for the first time (15 delivered, below the volume floor). Agnostic's suppression problem worsened again, now 260% of delivered, up from 254%. World History remains at zero sends. 2026-11-17: full refresh, every section re-pulled. Enrollment grew to 7,126 (from 7,004), with 73 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, 28 Inkwell and 1 Great First Eight), up from 65. Inkwell's Classroom module 7 and Leadership module 7, and Inquiry Journeys's Leadership module 7, all crossed into real volume for the first time, driving portfolio delivery from 21,107 to 23,967. Agnostic's suppression problem worsened again, now 300% of delivered, up from 260%. World History remains at zero sends. 2026-11-24: full refresh, every section re-pulled. Enrollment grew to 7,271 (from 7,126), with 74 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, 29 Inkwell and 1 Great First Eight), up from 73. Inkwell's Knowledge-building module 5 scaled sharply on both tracks (135 to 386 delivered on Classroom, 228 to 396 on Leadership), driving most of this week's delivery growth (23,967 to 24,934). Agnostic's suppression problem worsened again, now 325% of delivered, up from 300%, with module 4 overtaking module 1 as the worst suppressing module (696 suppressed against 161 delivered). World History remains at zero sends. The Nurture Stage at Enrollment property has started populating for recent enrollees (1,146 contacts account wide) but covers only 8 of this week's 74 movers, still too sparse to split movement by starting stage. 2026-12-01: full refresh, every section re-pulled. Enrollment grew to 7,587 (from 7,271) across the four workflows with contacts, and World History enrolled its first contact ever (1, up from 0); that contact's lifecycle detail could not be retrieved this run. 78 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, unchanged for a third straight week; 33 Inkwell, up from 29; 1 Great First Eight), up from 74. Inkwell's move rate (1.5%) overtook Inquiry Journeys's (1.3%) for the first time. Inquiry Journeys's Classroom module 8 and Leadership module 8, and Inkwell's Classroom module 8 and Leadership module 8, all crossed into real volume for the first time this week, so every registered email in both programs has now sent at real volume, driving portfolio delivery from 24,934 to 28,027. Agnostic's suppression rate held essentially flat (325% to about 322% of delivered) after six straight weeks of worsening, though module 5 overtook modules 3 and 4 as the single worst offender. World History remains at zero sends despite its first-ever enrollment. 2026-12-08: full refresh, every section re-pulled. Enrollment grew to 7,681 across the four workflows with contacts (from 7,587), with 81 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, unchanged for a fourth straight week; 36 Inkwell, up from 33; 1 Great First Eight, unchanged), up from 78. The Aug 31 bulk cohort moved out of active status in large numbers this week: Inquiry Journeys's in progress count fell from 3,127 to 357 and Inkwell's from 1,929 to 1,612, with Agnostic (1,510 to 1,009) and Great First Eight (22 to 20) showing smaller versions of the same pattern, consistent with that cohort reaching about fourteen weeks since enrollment. Cause not fully confirmable via API; could reflect workflow completion, suppression, or both. World History's single enrolled contact from last week no longer appears in its ever enrolled list, so its enrollment count is back to 0. Inkwell's Classroom module 6 and Leadership module 6 both scaled sharply (170 to 708 delivered on Classroom, 284 to 623 on Leadership), driving most of this week's delivery growth (28,027 to 29,417). Agnostic's suppression rate kept climbing, now about 353% of delivered, up from about 322%, with module 6 overtaking module 5 as the worst offender. World History remains at zero sends.",
+ "note": "2026-09-22: full refresh, every section re-pulled. Lifecycle movement measured from Aug 18, the launch date per the Asana milestone. Email window Jul 30 to Sep 22. Key open items: World History still zero sends, Agnostic suppresses 75% of delivered, IJ carries 78% of volume with 1 lifecycle move, nothing has sent past module 2 in any program. 2026-09-28: page moved to a data-driven render from this file (same numbers, no re-pull). 2026-09-29: full refresh, every section re-pulled. Nothing has sent past module 3 in Inquiry Journeys or Inkwell, module 4 in Agnostic; Agnostic suppression down to 45% of delivered; Inquiry Journeys lifecycle moves up to 2; Inkwell and GF8 unsubscribe rates back under the 1% guardrail. 2026-10-06: full refresh, every section re-pulled. Agnostic's suppression rate jumped sharply, now exceeding delivered program-wide (465 suppressed against 358 delivered), driven by module 1 alone (372 suppressed, 164 delivered). Inquiry Journeys Leadership reached module 5 and Agnostic reached module 5, both at real volume for the first time. Inkwell's top click and exit email shifted to Classroom module 2. 2026-10-13: full refresh, every section re-pulled. Module 4 crossed into real send volume for the first time across Inquiry Journeys, Inkwell and Great First Eight, pushing portfolio delivery from 9,478 to 12,680 in a week. Agnostic's suppression problem worsened again, now 142% of delivered (up from 130%), with module 1 alone suppressing more than 3x its own delivery. Lifecycle movement is unchanged: still 2 in Inquiry Journeys and 14 in Inkwell since the Aug 18 launch. World History remains at zero sends and still has no nurture_track__world_history property. 2026-10-14: lifecycle and audience re-based on workflow enrollment (ever-enrolled lists per workflow, enrollment date from the Nurture Enrollment Date property) instead of the nurture_track tag, which is written only when a contact completes a workflow. Headline moved from 16 (tag population of 524 contacts, moves counted from Aug 18) to 46 (6,124 enrolled, moves counted after each contact's own enrollment day). Email blocks were not re-pulled and stay at Oct 13. Same-day stage entries are not counted as moved. 35 contacts have no enrollment date yet. 2026-10-20: full refresh, every section re-pulled. Enrollment grew to 6,415 (from 6,124), with 47 contacts now moved to a new lifecycle stage after enrolling (37 Inquiry Journeys, 10 Inkwell). Inkwell crossed its fifth full-volume module on both tracks and Agnostic's sixth email (module 6) sent at real volume for the first time, so every registered Agnostic email has now sent. Agnostic's suppression problem worsened again, now 186% of delivered (up from 142%). World History remains at zero sends. 2026-10-27: full refresh, every section re-pulled. Enrollment grew to 6,516 (from 6,415), with 53 contacts now moved to a new lifecycle stage after enrolling (40 Inquiry Journeys, 13 Inkwell), up from 47. Inkwell drove most of this week's delivery growth (+565), and its Leadership module 5 became the strongest single open-rate email in the portfolio. Inquiry Journeys Leadership module 6 crossed the 20-delivered test threshold (23 delivered) but is still too thin to read. Agnostic's suppression problem worsened again, now 206% of delivered (up from 186%). World History remains at zero sends. 2026-11-03: full refresh, every section re-pulled. Enrollment grew to 6,921 (from 6,516), with 62 contacts now moved to a new lifecycle stage after enrolling (42 Inquiry Journeys, 19 Inkwell and, for the first time, 1 Great First Eight), up from 53. Great First Eight's module 6 crossed into real volume for the first time, so every registered Great First Eight email has now sent at least once at real volume; Inkwell's Classroom module 3 and Leadership module 6 also crossed into real volume, driving most of this week's delivery growth. Agnostic's suppression problem worsened again, now 254% of delivered, up from 206%. World History remains at zero sends. 2026-11-10: full refresh, every section re-pulled. Enrollment grew to 7,004 (from 6,921), with 65 contacts now moved to a new lifecycle stage after enrolling (43 Inquiry Journeys, 21 Inkwell and 1 Great First Eight), up from 62. Inkwell's Classroom modules 3 and 4 and Leadership modules 3 and 4 all moved into fuller volume this week, driving most of the portfolio's delivery growth (20,231 to 21,107). Inquiry Journeys Leadership module 8 began sending for the first time (15 delivered, below the volume floor). Agnostic's suppression problem worsened again, now 260% of delivered, up from 254%. World History remains at zero sends. 2026-11-17: full refresh, every section re-pulled. Enrollment grew to 7,126 (from 7,004), with 73 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, 28 Inkwell and 1 Great First Eight), up from 65. Inkwell's Classroom module 7 and Leadership module 7, and Inquiry Journeys's Leadership module 7, all crossed into real volume for the first time, driving portfolio delivery from 21,107 to 23,967. Agnostic's suppression problem worsened again, now 300% of delivered, up from 260%. World History remains at zero sends. 2026-11-24: full refresh, every section re-pulled. Enrollment grew to 7,271 (from 7,126), with 74 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, 29 Inkwell and 1 Great First Eight), up from 73. Inkwell's Knowledge-building module 5 scaled sharply on both tracks (135 to 386 delivered on Classroom, 228 to 396 on Leadership), driving most of this week's delivery growth (23,967 to 24,934). Agnostic's suppression problem worsened again, now 325% of delivered, up from 300%, with module 4 overtaking module 1 as the worst suppressing module (696 suppressed against 161 delivered). World History remains at zero sends. The Nurture Stage at Enrollment property has started populating for recent enrollees (1,146 contacts account wide) but covers only 8 of this week's 74 movers, still too sparse to split movement by starting stage. 2026-12-01: full refresh, every section re-pulled. Enrollment grew to 7,587 (from 7,271) across the four workflows with contacts, and World History enrolled its first contact ever (1, up from 0); that contact's lifecycle detail could not be retrieved this run. 78 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, unchanged for a third straight week; 33 Inkwell, up from 29; 1 Great First Eight), up from 74. Inkwell's move rate (1.5%) overtook Inquiry Journeys's (1.3%) for the first time. Inquiry Journeys's Classroom module 8 and Leadership module 8, and Inkwell's Classroom module 8 and Leadership module 8, all crossed into real volume for the first time this week, so every registered email in both programs has now sent at real volume, driving portfolio delivery from 24,934 to 28,027. Agnostic's suppression rate held essentially flat (325% to about 322% of delivered) after six straight weeks of worsening, though module 5 overtook modules 3 and 4 as the single worst offender. World History remains at zero sends despite its first-ever enrollment. 2026-12-08: full refresh, every section re-pulled. Enrollment grew to 7,681 across the four workflows with contacts (from 7,587), with 81 contacts now moved to a new lifecycle stage after enrolling (44 Inquiry Journeys, unchanged for a fourth straight week; 36 Inkwell, up from 33; 1 Great First Eight, unchanged), up from 78. The Aug 31 bulk cohort moved out of active status in large numbers this week: Inquiry Journeys's in progress count fell from 3,127 to 357 and Inkwell's from 1,929 to 1,612, with Agnostic (1,510 to 1,009) and Great First Eight (22 to 20) showing smaller versions of the same pattern, consistent with that cohort reaching about fourteen weeks since enrollment. Cause not fully confirmable via API; could reflect workflow completion, suppression, or both. World History's single enrolled contact from last week no longer appears in its ever enrolled list, so its enrollment count is back to 0. Inkwell's Classroom module 6 and Leadership module 6 both scaled sharply (170 to 708 delivered on Classroom, 284 to 623 on Leadership), driving most of this week's delivery growth (28,027 to 29,417). Agnostic's suppression rate kept climbing, now about 353% of delivered, up from about 322%, with module 6 overtaking module 5 as the worst offender. World History remains at zero sends. 2026-12-15: full refresh, every section re-pulled. Enrollment grew to 7,794 across the four workflows with contacts (from 7,681), with 85 contacts now moved to a new lifecycle stage after enrolling (46 Inquiry Journeys, up from 44; 38 Inkwell, up from 36; 1 Great First Eight, unchanged), up from 81. Inkwell's Classroom module 7 and Leadership modules 6 and 7 all scaled sharply this week, driving most of the week's delivery growth (29,417 to 30,423). Agnostic's suppression ratio actually eased this week, from about 353% to about 339% of delivered, even though the suppressed count kept climbing (5,355 to 5,950), because delivered grew faster. Agnostic's in progress count fell again, from 1,009 to 939, continuing the pattern seen since early December. World History remains at zero enrollment and zero sends.",
  "launch_date": "2026-08-18",
  "email_window": {
   "start": "2026-07-30",
-  "end": "2026-12-08"
+  "end": "2026-12-15"
  },
  "source_line": "HubSpot portal 4451852 · CRM contacts + Marketing Email Analytics API",
- "intro_html": "Built directly from HubSpot's CRM API and marketing-email analytics, contact-level lifecycle stages, workflow enrollment lists, and per-email send data, as an independent read alongside Tim's own workflow-reporting build. <strong>Enrollment, lifecycle movement, audience and email performance were all pulled on Dec 8, 2026.</strong> Movement is measured from each contact&apos;s own enrollment date. The program went live Aug 18 per the Asana launch milestone, and most contacts enrolled in bulk runs from Aug 31.",
+ "intro_html": "Built directly from HubSpot's CRM API and marketing-email analytics, contact-level lifecycle stages, workflow enrollment lists, and per-email send data, as an independent read alongside Tim's own workflow-reporting build. <strong>Enrollment, lifecycle movement, audience and email performance were all pulled on Dec 15, 2026.</strong> Movement is measured from each contact&apos;s own enrollment date. The program went live Aug 18 per the Asana launch milestone, and most contacts enrolled in bulk runs from Aug 31.",
  "lifecycle": {
   "note_html": "Contacts enrolled in a Fall 2026 nurture workflow whose <code>lifecyclestage</code> advanced (entered MQL, SQL, Opportunity or Customer) <strong>after the day they enrolled</strong>. Enrollment comes from each workflow's history (an ever-enrolled list per workflow), not from the <code>nurture_track</code> tag, which is written only when a contact completes the full workflow. Stage entries on the enrollment day itself cannot be ordered against the enrollment and are not counted.",
   "tiles": [
    {
-    "value": "81",
+    "value": "85",
     "tone": "accent",
     "label": "Enrolled contacts moved to a new lifecycle stage after they enrolled",
-    "cap": "44 in Inquiry Journeys, 36 in Inkwell and 1 in Great First Eight, out of 7,681 enrollments across the four workflows with contacts. Agnostic has none yet. 74 are MQL entries; the other 7 entered SQL, Opportunity or Customer only. 8 reached Customer: 4 in Inkwell at the same school (the same cluster seen in prior weeks, still likely one sales close) and 4 in Inquiry Journeys at four different schools."
+    "cap": "46 in Inquiry Journeys, 38 in Inkwell and 1 in Great First Eight, out of 7,794 enrollments across the four workflows with contacts. Agnostic has none yet. 72 are MQL entries; the other 13 entered SQL, Opportunity or Customer only. 8 reached Customer: 4 in Inkwell at the same school (the same cluster seen in prior weeks, still likely one sales close) and 4 in Inquiry Journeys at four different schools."
    },
    {
-    "value": "7,681",
+    "value": "7,794",
     "tone": "",
     "label": "Contacts enrolled across the four workflows",
-    "cap": "2,998 in progress and 4,683 no longer active (removed by a suppression list or completed). Inquiry Journeys 3,500, Inkwell 2,238, Agnostic 1,761, Great First Eight 182. World History's single enrollment from last week no longer appears in its ever enrolled list. The large majority of Inquiry Journeys enrolled in one bulk run on Aug 31, and that cohort moved out of active status in large numbers this week across every program."
+    "cap": "2,937 in progress and 4,857 no longer active (removed by a suppression list or completed). Inquiry Journeys 3,528, Inkwell 2,259, Agnostic 1,822, Great First Eight 185. World History's enrollment remains at 0."
    },
    {
-    "value": "89.8%",
+    "value": "48.5%",
     "tone": "flag",
-    "label": "Of Inquiry Journeys enrolled contacts now no longer active, the sharpest one-week shift in the portfolio",
-    "cap": "Inquiry Journeys's in progress count fell from 3,127 to 357 this week (3,143 of 3,500 enrolled contacts are now no longer active, up from 355 last week). Inkwell (1,929 to 1,612), Agnostic (1,510 to 1,009) and Great First Eight (22 to 20) show smaller versions of the same pattern. Consistent with the Aug 31 bulk cohort reaching about fourteen weeks since enrollment and finishing its run through the workflow, though this cannot be confirmed via API; it could also reflect suppression."
+    "label": "Of Agnostic enrolled contacts now no longer active, the sharpest one-week shift in the portfolio",
+    "cap": "Agnostic's in progress count fell from 1,009 to 939 this week (883 of 1,822 enrolled contacts are now no longer active, up from 752 last week). Inquiry Journeys (357 to 363) and Inkwell (1,612 to 1,615) ticked up slightly as new contacts enrolled, while Great First Eight held flat at 20. Consistent with earlier bulk cohorts continuing to age out of active status, though this cannot be confirmed via API; it could also reflect suppression."
    },
    {
-    "value": "about 548",
+    "value": "about 592",
     "tone": "flag",
     "label": "Enrolled contacts had already entered a lifecycle stage before they enrolled",
-    "cap": "About 175 in Inquiry Journeys and about 373 in Inkwell entered MQL or a later stage between Aug 6 and their enrollment, plus 12 in Great First Eight and 6 in Agnostic. For these contacts the content conversion that made them MQL is likely also what enrolled them, so reaching MQL cannot be counted as a nurture result. MQL to SQL is a cleaner test of the nurture."
+    "cap": "About 187 in Inquiry Journeys and about 386 in Inkwell entered MQL or a later stage between Aug 6 and their enrollment, plus 13 in Great First Eight and 6 in Agnostic. For these contacts the content conversion that made them MQL is likely also what enrolled them, so reaching MQL cannot be counted as a nurture result. MQL to SQL is a cleaner test of the nurture."
    }
   ],
   "by_program": [
    {
     "key": "ij",
     "program": "Inquiry Journeys",
-    "enrolled": 3500,
-    "in_progress": 357,
-    "no_longer_active": 3143,
-    "moved": 44,
-    "moved_note": "44 after the enrollment day: 41 entered MQL, plus 3 whose only new stage was SQL, Opportunity or Customer. 4 reached Customer, at four different schools. 4 enrolled contacts have no enrollment date yet.",
+    "enrolled": 3528,
+    "in_progress": 363,
+    "no_longer_active": 3165,
+    "moved": 46,
+    "moved_note": "46 after the enrollment day: 42 entered MQL (including 3 who progressed further, to Opportunity or Customer), and 4 moved straight to SQL, Opportunity or Customer without a new MQL entry. 4 reached Customer, at four different schools. 4 enrolled contacts have no enrollment date yet.",
     "tracking": "good",
     "tracking_label": "By enrollment"
    },
    {
     "key": "inkwell",
     "program": "Inkwell",
-    "enrolled": 2238,
-    "in_progress": 1612,
-    "no_longer_active": 626,
-    "moved": 36,
-    "moved_note": "36 after the enrollment day: 32 entered MQL, 3 entered Customer only and 1 entered Sales Qualified Lead or Opportunity only. 4 total reached Customer, all contacts at the same school, the same cluster seen in prior weeks and still likely one sales close. 29 enrolled contacts have no enrollment date yet.",
+    "enrolled": 2259,
+    "in_progress": 1615,
+    "no_longer_active": 644,
+    "moved": 38,
+    "moved_note": "38 after the enrollment day: 33 entered MQL, including 1 who progressed all the way to Customer, 2 moved to Sales Qualified Lead or Opportunity without a new MQL entry, and 3 moved straight to Customer. 4 total reached Customer, all contacts at the same school, the same cluster seen in prior weeks and still likely one sales close. 29 enrolled contacts have no enrollment date yet.",
     "tracking": "good",
     "tracking_label": "By enrollment"
    },
    {
     "key": "gf8",
     "program": "Great First Eight",
-    "enrolled": 182,
+    "enrolled": 185,
     "in_progress": 20,
-    "no_longer_active": 162,
+    "no_longer_active": 165,
     "moved": 1,
     "moved_note": "1 after the enrollment day: entered MQL, unchanged from last week.",
     "tracking": "good",
@@ -77,9 +77,9 @@
    {
     "key": "agnostic",
     "program": "Agnostic",
-    "enrolled": 1761,
-    "in_progress": 1009,
-    "no_longer_active": 752,
+    "enrolled": 1822,
+    "in_progress": 939,
+    "no_longer_active": 883,
     "moved": 0,
     "moved_note": "No stage entries after the enrollment day. 1 enrolled contact has no enrollment date yet.",
     "tracking": "good",
@@ -92,30 +92,30 @@
     "in_progress": 0,
     "no_longer_active": 0,
     "moved": 0,
-    "moved_note": "World History's single enrolled contact from last week no longer appears in the ever enrolled list, so enrollment is back to 0 this week. No emails have sent.",
+    "moved_note": "World History remains at 0 enrolled contacts. Cause unconfirmed: it may be an empty enrollment audience or a workflow not fully switched on, neither of which can be confirmed through the API.",
     "tracking": "gap",
     "tracking_label": "Data gap"
    }
   ],
   "coverage": {
    "title": "What is and is not counted",
-   "html": "Enrollment counts come from lists that read each workflow's status, so every program is covered, including Great First Eight and Agnostic, which the <code>nurture_track</code> tag never captured. Three limits. <strong>34 contacts</strong> (Inquiry Journeys 4, Inkwell 29, Agnostic 1) have no <code>Nurture Enrollment Date</code> yet, so they are counted as enrolled but cannot be counted as moved. <strong>World History's only enrolled contact from last week no longer appears</strong> in its ever enrolled list, so it is not counted as enrolled or moved this week, cause unconfirmed. <strong>The before-enrollment-only counts for Inquiry Journeys and Inkwell are approximate this run</strong>, built from the contacts returned by the stage-entry queries rather than every enrolled contact individually."
+   "html": "Enrollment counts come from lists that read each workflow's status, so every program is covered, including Great First Eight and Agnostic, which the <code>nurture_track</code> tag never captured. Two limits. <strong>34 contacts</strong> (Inquiry Journeys 4, Inkwell 29, Agnostic 1) have no <code>Nurture Enrollment Date</code> yet, so they are counted as enrolled but cannot be counted as moved. <strong>The before-enrollment-only counts are approximate this run</strong>, built from the contacts returned by the stage-entry queries rather than every enrolled contact individually."
   }
  },
  "portfolio": {
-  "note_html": "Delivery grew again this week (28,027 to 29,417), driven mainly by Inkwell, whose Classroom module 6 and Leadership module 6 both scaled sharply into real volume (170 to 708 delivered on Classroom, 284 to 623 on Leadership). Agnostic's suppression rate kept climbing this week, now about 353% of delivered, up from about 322%, with module 6 now the worst offender at about 6.8x, overtaking module 5. That is still worth checking before reading anything else into Agnostic's numbers.",
+  "note_html": "Delivery grew again this week (29,417 to 30,423), driven mainly by Inkwell, whose Classroom module 7 and Leadership modules 6 and 7 all scaled sharply into real volume (110 to 257 delivered on Classroom module 7, 623 to 738 on Leadership module 6, 193 to 288 on Leadership module 7). Agnostic's suppression ratio actually eased this week, from about 353% to about 339% of delivered, even though the suppressed count kept climbing (5,355 to 5,950), because delivered grew faster. Still worth checking before reading anything else into Agnostic's numbers.",
   "tiles": [
    {
-    "value": "29,417",
+    "value": "30,423",
     "tone": "",
-    "label": "Total delivered across the portfolio, up from 28,027 on Dec 1",
-    "cap": "IJ 16,277 &middot; Inkwell 11,007 &middot; GF8 617 &middot; Agnostic 1,516 &middot; World History 0. Inquiry Journeys alone is 55% of all delivery."
+    "label": "Total delivered across the portfolio, up from 29,417 on Dec 8",
+    "cap": "IJ 16,429 &middot; Inkwell 11,604 &middot; GF8 634 &middot; Agnostic 1,756 &middot; World History 0. Inquiry Journeys alone is 54% of all delivery."
    },
    {
-    "value": "28.9%",
+    "value": "29.0%",
     "tone": "accent",
     "label": "Unique open rate portfolio-wide, bots excluded",
-    "cap": "8,489 unique opens on 29,417 delivered. By program: Inquiry Journeys 30.5%, Inkwell 26.7%, GF8 22.9%, Agnostic 29.6%. Click rate is 1.5% and unsubscribe 0.4%, inside the under-1% guardrail portfolio wide."
+    "cap": "8,828 unique opens on 30,423 delivered. By program: Inquiry Journeys 30.6%, Inkwell 26.6%, GF8 22.7%, Agnostic 32.1%. Click rate is 1.4% and unsubscribe 0.4%, inside the under-1% guardrail portfolio wide."
    },
    {
     "value": "44 / 49",
@@ -124,10 +124,10 @@
     "cap": "5 of the 49 registered emails still have no real volume: all 4 World History emails and a duplicate Inquiry Journeys Leadership module 7 test record. Every other registered email across Inquiry Journeys, Inkwell, Great First Eight and Agnostic has now sent at real volume."
    },
    {
-    "value": "353.2%",
+    "value": "338.8%",
     "tone": "flag",
     "label": "Agnostic suppression rate against delivered, the worst in the portfolio",
-    "cap": "5,355 suppressed against 1,516 delivered program wide, up from about 322% last week. Module 6 is now the worst offender at about 6.8x (623 suppressed against 92 delivered), overtaking module 5. The cause is not confirmable through the API."
+    "cap": "5,950 suppressed against 1,756 delivered program wide, down from about 353% last week even as the suppressed count grew. Module 6 remains the worst offender at about 6.5x (730 suppressed against 112 delivered). The cause is not confirmable through the API."
    }
   ]
  },
@@ -142,14 +142,14 @@
     "tone": "good"
    },
    "status_label": "Active this fall",
-   "delivered": 16277,
-   "suppressed": 5169,
-   "open_rate": 0.305,
+   "delivered": 16429,
+   "suppressed": 5228,
+   "open_rate": 0.3062,
    "click_rate": 0.0154,
    "unsub_rate": 0.0031,
    "emails_sending": 16,
    "emails_total": 17,
-   "note_html": "Classroom module 7 is now the highest single open rate in the portfolio this week at 40.9% (325 of 794), just ahead of Classroom module 8 at 40.8% (328 of 805). Delivery grew modestly again this week (16,145 to 16,277), spread across modules rather than driven by any single one. This program still carries 55% of portfolio delivery and has 3,500 enrolled contacts, of whom 44 moved to a new lifecycle stage after enrolling (1.3%), unchanged for a fourth straight week; 4 reached Customer this week, at four different schools. The in progress count fell sharply this week, from 3,127 to 357, as the large Aug 31 bulk cohort appears to have finished its run through the workflow after about fourteen weeks. Cause not confirmable via API; could also reflect suppression."
+   "note_html": "Classroom module 7 remains the highest single open rate in the portfolio this week at 41.2% (332 of 806), just ahead of Classroom module 8 at 40.7% (328 of 805). Delivery grew modestly again this week (16,277 to 16,429), spread across modules rather than driven by any single one. This program still carries 54% of portfolio delivery and has 3,528 enrolled contacts, of whom 46 moved to a new lifecycle stage after enrolling (1.3%), up from 44; 4 reached Customer this week, at four different schools. The in progress count ticked up slightly, from 357 to 363, as new contacts enrolled."
   },
   {
    "key": "inkwell",
@@ -160,14 +160,14 @@
     "tone": "good"
    },
    "status_label": "Active this fall",
-   "delivered": 11007,
-   "suppressed": 511,
-   "open_rate": 0.2666,
-   "click_rate": 0.0159,
+   "delivered": 11604,
+   "suppressed": 547,
+   "open_rate": 0.2664,
+   "click_rate": 0.0155,
    "unsub_rate": 0.0053,
    "emails_sending": 16,
    "emails_total": 16,
-   "note_html": "Still the lowest suppression rate in the portfolio by a wide margin (4.6% of delivered, against 38.0% portfolio wide). Classroom module 6 and Leadership module 6 both scaled sharply this week (170 to 708 delivered on Classroom, 284 to 623 on Leadership), driving most of the program's delivery growth (9,870 to 11,007). Leadership module 8 is now the strongest single open rate result at 36.8% (61 of 166), just ahead of Leadership module 1's 35.7% (361 of 1,012). Leadership module 2 remains the program's strongest click rate at 2.2% (22 of 980). Program wide unsubscribe holds at 0.53%, under the 1% guardrail. Of 2,238 enrolled contacts, 36 moved to a new lifecycle stage after enrolling (1.6%), up from 33 (1.5%) last week; 4 reached Customer this week, all at the same school, the same cluster seen in prior weeks and still likely one sales close. The in progress count fell from 1,929 to 1,612 this week, a smaller version of the pattern seen in Inquiry Journeys."
+   "note_html": "Still the lowest suppression rate in the portfolio by a wide margin (4.7% of delivered, against 39.0% portfolio wide). Classroom module 7 and Leadership modules 6 and 7 all scaled sharply this week (110 to 257 delivered on Classroom module 7, 623 to 738 and 193 to 288 on Leadership modules 6 and 7), driving most of the program's delivery growth (11,007 to 11,604). Leadership module 8 remains the strongest single open rate result at 36.0% (64 of 178). Program wide unsubscribe holds at 0.53%, under the 1% guardrail. Of 2,259 enrolled contacts, 38 moved to a new lifecycle stage after enrolling (1.7%), up from 36 (1.6%) last week; 4 reached Customer this week, all at the same school, the same cluster seen in prior weeks and still likely one sales close. The in progress count ticked up from 1,612 to 1,615."
   },
   {
    "key": "gf8",
@@ -178,14 +178,14 @@
     "tone": "watch"
    },
    "status_label": "Active this fall",
-   "delivered": 617,
+   "delivered": 634,
    "suppressed": 130,
-   "open_rate": 0.2285,
-   "click_rate": 0.0081,
-   "unsub_rate": 0.013,
+   "open_rate": 0.2271,
+   "click_rate": 0.0079,
+   "unsub_rate": 0.0126,
    "emails_sending": 6,
    "emails_total": 6,
-   "note_html": "Every registered Great First Eight email continues sending at real volume for a sixth week: module 1 still carries the most volume at 145 delivered, flat week over week, while modules 2 through 6 each grew by 1 to 2 delivered. Clicks remain thin across the program (5 total), so no reliable click read is possible yet. Unsubscribe holds just over the 1% guardrail at 1.30% (8 of 617), with module 1 continuing to carry half of them (4 of 8). 182 contacts are enrolled; 1 moved to a new lifecycle stage after enrolling, unchanged from last week, reaching MQL only. The in progress count held close to flat, 22 to 20."
+   "note_html": "Every registered Great First Eight email continues sending at real volume for a seventh week: module 1 grew modestly to 149 delivered (from 145), with modules 2 through 6 each growing by a handful more. Clicks remain thin across the program (5 total), so no reliable click read is possible yet. Unsubscribe holds just over the 1% guardrail at 1.26% (8 of 634), with module 1 continuing to carry half of them. 185 contacts are enrolled; 1 moved to a new lifecycle stage after enrolling, unchanged from last week, reaching MQL only. The in progress count held flat at 20."
   },
   {
    "key": "agnostic",
@@ -196,14 +196,14 @@
     "tone": "watch"
    },
    "status_label": "Active this fall",
-   "delivered": 1516,
-   "suppressed": 5355,
-   "open_rate": 0.2955,
-   "click_rate": 0.002,
+   "delivered": 1756,
+   "suppressed": 5950,
+   "open_rate": 0.3206,
+   "click_rate": 0.0017,
    "unsub_rate": 0.004,
    "emails_sending": 6,
    "emails_total": 6,
-   "note_html": "Suppression worsened again this week after a one week pause: 5,355 suppressed against 1,516 delivered program wide, suppressing about 353% of what it delivers, up from about 322% last week. Module 6 is now the worst offender relative to its own delivery (623 suppressed against 92 delivered, about 6.8x), overtaking module 5. Open rate is 29.5% program wide, up from 27.9%; module 6, now at 92 delivered, remains the strongest performer at 42.4% (39 of 92), though its volume stays thin. No contacts moved to a new lifecycle stage after enrolling this week, unchanged since launch. The in progress count fell from 1,510 to 1,009 this week, echoing the pattern seen across the portfolio. Worth checking the suppression lists and frequency caps on this track immediately; the cause is not confirmable from the API."
+   "note_html": "Suppression grew again in absolute terms this week (5,355 to 5,950 suppressed) but its ratio to delivered actually eased, from about 353% to about 339%, since delivered grew faster (1,516 to 1,756). Module 6 remains the worst offender relative to its own delivery (730 suppressed against 112 delivered, about 6.5x). Open rate is 32.1% program wide, up from 29.5%; module 6, now at 112 delivered, remains the strongest performer at 46.4% (52 of 112). No contacts moved to a new lifecycle stage after enrolling this week, unchanged since launch. The in progress count fell from 1,009 to 939 this week, continuing the pattern seen since early December. Worth checking the suppression lists and frequency caps on this track immediately; the cause is not confirmable from the API."
   },
   {
    "key": "wh",
@@ -221,25 +221,25 @@
    "unsub_rate": null,
    "emails_sending": 0,
    "emails_total": 4,
-   "note_html": "World History's single enrolled contact from last week no longer appears in the ever enrolled list, so enrollment is back to 0 this week. Cause unconfirmed: it may have been removed by a suppression list, or list membership may have changed. All four World History emails still exist and carry the correct nurture property, but none has ever sent. Two possible causes remain, neither confirmable through the API: the enrollment audience is still effectively empty, or the workflow is not fully switched on. The nurture_track__world_history property does not exist, but the enrollment and exit lists read workflow status and do not need it."
+   "note_html": "World History remains at 0 enrolled contacts and 0 delivered across all 4 emails. Cause unconfirmed: it may be an empty enrollment audience or a workflow not fully switched on, neither of which can be confirmed through the API. The nurture_track__world_history property does not exist, but the enrollment and exit lists read workflow status and do not need it."
   }
  ],
  "emails": {
   "note_html": "Click-to-open rate (clicks &divide; opens, excluding bots) directly from HubSpot's marketing-email analytics, a purer read on content quality than open rate, since it isolates people who opened and then found something worth clicking. Listed: emails with real volume (20+ delivered as of the last pull); everything thinner is too early to rank. CT = Classroom Track (teacher-facing), LT = Leadership Track (admin-facing).",
   "min_delivered": 20,
-  "callout_html": "<strong>Inkwell's Classroom Track emails continue to convert opens to clicks better than its Leadership Track</strong> (5.8% average CTOR across eight CT emails vs. 4.2% across eight LT emails, about 1.4x, now that Classroom module 6 and Leadership module 6 have both scaled to real volume). Inquiry Journeys's Classroom and Leadership tracks remain about even this week (4.8% CT vs. 4.4% LT).",
+  "callout_html": "<strong>Inkwell's Classroom Track emails continue to convert opens to clicks better than its Leadership Track</strong> (6.7% average CTOR across eight CT emails vs. 5.2% across eight LT emails, about 1.3x). Inquiry Journeys's Classroom and Leadership tracks remain about even this week (4.9% CT vs. 5.2% LT).",
   "rows": [
    {
     "program": "ij",
     "code": "NE-IJ-CT-1",
     "subject": "When social studies keeps getting pushed to the end of the day",
     "url": "https://app.hubspot.com/email/4451852/details/575828855855/performance",
-    "delivered": 1396,
-    "opened": 380,
-    "open_rate": 0.2722,
-    "clicks": 36,
+    "delivered": 1407,
+    "opened": 385,
+    "open_rate": 0.2736,
+    "clicks": 37,
     "unsubs": 6,
-    "ctor": 0.0947,
+    "ctor": 0.0961,
     "track": "CT"
    },
    {
@@ -247,12 +247,12 @@
     "code": "NE-IJ-CT-2",
     "subject": "What your students are building in social studies shows up in reading",
     "url": "https://app.hubspot.com/email/4451852/details/575828298664/performance",
-    "delivered": 1349,
-    "opened": 299,
+    "delivered": 1358,
+    "opened": 301,
     "open_rate": 0.2216,
     "clicks": 29,
     "unsubs": 7,
-    "ctor": 0.097,
+    "ctor": 0.0963,
     "track": "CT"
    },
    {
@@ -260,12 +260,12 @@
     "code": "NE-IJ-CT-3",
     "subject": "What the compelling question is actually for",
     "url": "https://app.hubspot.com/email/4451852/details/575828238256/performance",
-    "delivered": 1283,
-    "opened": 393,
-    "open_rate": 0.3063,
+    "delivered": 1292,
+    "opened": 397,
+    "open_rate": 0.3073,
     "clicks": 29,
     "unsubs": 3,
-    "ctor": 0.0738,
+    "ctor": 0.073,
     "track": "CT"
    },
    {
@@ -273,12 +273,12 @@
     "code": "NE-IJ-LT-2",
     "subject": "Social studies time and reading gains: what the research found",
     "url": "https://app.hubspot.com/email/4451852/details/575261181258/performance",
-    "delivered": 1234,
-    "opened": 277,
-    "open_rate": 0.2245,
+    "delivered": 1238,
+    "opened": 280,
+    "open_rate": 0.2262,
     "clicks": 35,
     "unsubs": 6,
-    "ctor": 0.1264,
+    "ctor": 0.125,
     "track": "LT"
    },
    {
@@ -286,12 +286,12 @@
     "code": "NE-IJ-LT-1",
     "subject": "K-5 social studies time: what nine districts found",
     "url": "https://app.hubspot.com/email/4451852/details/575352992950/performance",
-    "delivered": 1190,
-    "opened": 334,
-    "open_rate": 0.2807,
-    "clicks": 30,
+    "delivered": 1202,
+    "opened": 338,
+    "open_rate": 0.2812,
+    "clicks": 31,
     "unsubs": 5,
-    "ctor": 0.0898,
+    "ctor": 0.0917,
     "track": "LT"
    },
    {
@@ -299,12 +299,12 @@
     "code": "NE-IJ-LT-3",
     "subject": "What changes when a unit starts with a question students want to answer",
     "url": "https://app.hubspot.com/email/4451852/details/575367773522/performance",
-    "delivered": 1177,
-    "opened": 314,
-    "open_rate": 0.2668,
+    "delivered": 1189,
+    "opened": 316,
+    "open_rate": 0.2658,
     "clicks": 10,
     "unsubs": 3,
-    "ctor": 0.0318,
+    "ctor": 0.0316,
     "track": "LT"
    },
    {
@@ -312,12 +312,12 @@
     "code": "NE-IJ-CT-4",
     "subject": "The part of teaching inquiry that takes practice",
     "url": "https://app.hubspot.com/email/4451852/details/575368270978/performance",
-    "delivered": 1031,
-    "opened": 312,
-    "open_rate": 0.3026,
+    "delivered": 1041,
+    "opened": 316,
+    "open_rate": 0.3036,
     "clicks": 5,
     "unsubs": 1,
-    "ctor": 0.016,
+    "ctor": 0.0158,
     "track": "CT"
    },
    {
@@ -325,12 +325,12 @@
     "code": "NE-IJ-CT-5",
     "subject": "Why staying with the same content for weeks makes a difference",
     "url": "https://app.hubspot.com/email/4451852/details/575828857370/performance",
-    "delivered": 967,
-    "opened": 320,
-    "open_rate": 0.3309,
+    "delivered": 977,
+    "opened": 324,
+    "open_rate": 0.3316,
     "clicks": 11,
     "unsubs": 2,
-    "ctor": 0.0344,
+    "ctor": 0.034,
     "track": "CT"
    },
    {
@@ -338,12 +338,12 @@
     "code": "NE-IJ-LT-4",
     "subject": "“The people doing the talking are doing the thinking”: inquiry in Eastern Carver County Schools",
     "url": "https://app.hubspot.com/email/4451852/details/575367958942/performance",
-    "delivered": 960,
-    "opened": 264,
-    "open_rate": 0.275,
+    "delivered": 970,
+    "opened": 267,
+    "open_rate": 0.2753,
     "clicks": 5,
     "unsubs": 3,
-    "ctor": 0.0189,
+    "ctor": 0.0187,
     "track": "LT"
    },
    {
@@ -351,12 +351,12 @@
     "code": "NE-IJ-CT-6",
     "subject": "What the culminating task is designed to show you",
     "url": "https://app.hubspot.com/email/4451852/details/575828423430/performance",
-    "delivered": 937,
-    "opened": 352,
-    "open_rate": 0.3757,
-    "clicks": 10,
+    "delivered": 953,
+    "opened": 361,
+    "open_rate": 0.3788,
+    "clicks": 11,
     "unsubs": 2,
-    "ctor": 0.0284,
+    "ctor": 0.0305,
     "track": "CT"
    },
    {
@@ -364,12 +364,12 @@
     "code": "NE-IJ-LT-5",
     "subject": "What assessment looks like across an inquiry unit",
     "url": "https://app.hubspot.com/email/4451852/details/575368065074/performance",
-    "delivered": 888,
-    "opened": 298,
-    "open_rate": 0.3356,
+    "delivered": 895,
+    "opened": 301,
+    "open_rate": 0.3363,
     "clicks": 11,
     "unsubs": 3,
-    "ctor": 0.0369,
+    "ctor": 0.0365,
     "track": "LT"
    },
    {
@@ -377,12 +377,12 @@
     "code": "NE-IJ-LT-6",
     "subject": "K-5 social studies and your Portrait of a Graduate goals",
     "url": "https://app.hubspot.com/email/4451852/details/575261182997/performance",
-    "delivered": 850,
-    "opened": 277,
-    "open_rate": 0.3259,
+    "delivered": 862,
+    "opened": 281,
+    "open_rate": 0.326,
     "clicks": 13,
     "unsubs": 1,
-    "ctor": 0.0469,
+    "ctor": 0.0463,
     "track": "LT"
    },
    {
@@ -390,9 +390,9 @@
     "code": "NE-IJ-CT-8",
     "subject": "What students experience in an Inquiry Journeys classroom",
     "url": "https://app.hubspot.com/email/4451852/details/575828423733/performance",
-    "delivered": 805,
+    "delivered": 806,
     "opened": 328,
-    "open_rate": 0.4075,
+    "open_rate": 0.4069,
     "clicks": 6,
     "unsubs": 5,
     "ctor": 0.0183,
@@ -403,12 +403,12 @@
     "code": "NE-IJ-CT-7",
     "subject": "What changes when a district shifts to inquiry-based social studies",
     "url": "https://app.hubspot.com/email/4451852/details/575368271733/performance",
-    "delivered": 794,
-    "opened": 325,
-    "open_rate": 0.4093,
+    "delivered": 806,
+    "opened": 332,
+    "open_rate": 0.4119,
     "clicks": 7,
     "unsubs": 2,
-    "ctor": 0.0215,
+    "ctor": 0.0211,
     "track": "CT"
    },
    {
@@ -416,12 +416,12 @@
     "code": "NE-IJ-LT-7",
     "subject": "How district leaders build the conditions for inquiry-based instruction",
     "url": "https://app.hubspot.com/email/4451852/details/575368268912/performance",
-    "delivered": 710,
-    "opened": 270,
-    "open_rate": 0.3803,
+    "delivered": 724,
+    "opened": 280,
+    "open_rate": 0.3867,
     "clicks": 8,
     "unsubs": 0,
-    "ctor": 0.0296,
+    "ctor": 0.0286,
     "track": "LT"
    },
    {
@@ -429,12 +429,12 @@
     "code": "NE-IJ-LT-8",
     "subject": "What it actually takes to implement social studies in K-5",
     "url": "https://app.hubspot.com/email/4451852/details/575828855379/performance",
-    "delivered": 706,
-    "opened": 222,
-    "open_rate": 0.3144,
+    "delivered": 709,
+    "opened": 223,
+    "open_rate": 0.3145,
     "clicks": 5,
     "unsubs": 2,
-    "ctor": 0.0225,
+    "ctor": 0.0224,
     "track": "LT"
    },
    {
@@ -442,12 +442,12 @@
     "code": "NE-IW-LT-1",
     "subject": "What “integrated ELA and social studies” actually means in practice",
     "url": "https://app.hubspot.com/email/4451852/details/575258277299/performance",
-    "delivered": 1012,
-    "opened": 361,
-    "open_rate": 0.3567,
+    "delivered": 1026,
+    "opened": 364,
+    "open_rate": 0.3548,
     "clicks": 20,
     "unsubs": 11,
-    "ctor": 0.0554,
+    "ctor": 0.0549,
     "track": "LT"
    },
    {
@@ -455,9 +455,9 @@
     "code": "NE-IW-CT-1",
     "subject": "When social studies keeps getting pushed out of the K-2 day",
     "url": "https://app.hubspot.com/email/4451852/details/574629478506/performance",
-    "delivered": 996,
+    "delivered": 1000,
     "opened": 182,
-    "open_rate": 0.1827,
+    "open_rate": 0.182,
     "clicks": 22,
     "unsubs": 5,
     "ctor": 0.1209,
@@ -468,12 +468,12 @@
     "code": "NE-IW-LT-2",
     "subject": "What it actually takes to improve ELA comprehension in K-2",
     "url": "https://app.hubspot.com/email/4451852/details/575261008716/performance",
-    "delivered": 980,
-    "opened": 326,
+    "delivered": 983,
+    "opened": 327,
     "open_rate": 0.3327,
-    "clicks": 22,
+    "clicks": 23,
     "unsubs": 3,
-    "ctor": 0.0675,
+    "ctor": 0.0703,
     "track": "LT"
    },
    {
@@ -481,25 +481,12 @@
     "code": "NE-IW-CT-2",
     "subject": "What your students are learning in social studies shows up in reading",
     "url": "https://app.hubspot.com/email/4451852/details/575261028635/performance",
-    "delivered": 965,
-    "opened": 224,
-    "open_rate": 0.2321,
+    "delivered": 973,
+    "opened": 225,
+    "open_rate": 0.2312,
     "clicks": 21,
     "unsubs": 4,
-    "ctor": 0.0938,
-    "track": "CT"
-   },
-   {
-    "program": "inkwell",
-    "code": "NE-IW-CT-3",
-    "subject": "How Inkwell lessons are designed to work for K-2 students and teachers",
-    "url": "https://app.hubspot.com/email/4451852/details/575291043248/performance",
-    "delivered": 910,
-    "opened": 173,
-    "open_rate": 0.1901,
-    "clicks": 9,
-    "unsubs": 5,
-    "ctor": 0.052,
+    "ctor": 0.0933,
     "track": "CT"
    },
    {
@@ -507,25 +494,38 @@
     "code": "NE-IW-LT3",
     "subject": "There's more to teach in K-2 than the school day has room for",
     "url": "https://app.hubspot.com/email/4451852/details/575260997768/performance",
-    "delivered": 908,
-    "opened": 235,
-    "open_rate": 0.2588,
+    "delivered": 926,
+    "opened": 238,
+    "open_rate": 0.257,
     "clicks": 13,
     "unsubs": 2,
-    "ctor": 0.0553,
+    "ctor": 0.0546,
     "track": "LT"
+   },
+   {
+    "program": "inkwell",
+    "code": "NE-IW-CT-3",
+    "subject": "How Inkwell lessons are designed to work for K-2 students and teachers",
+    "url": "https://app.hubspot.com/email/4451852/details/575291043248/performance",
+    "delivered": 919,
+    "opened": 174,
+    "open_rate": 0.1893,
+    "clicks": 10,
+    "unsubs": 6,
+    "ctor": 0.0575,
+    "track": "CT"
    },
    {
     "program": "inkwell",
     "code": "NE-IW-CT-4",
     "subject": "The reading comprehension case for social studies in K-2",
     "url": "https://app.hubspot.com/email/4451852/details/575321516951/performance",
-    "delivered": 875,
-    "opened": 226,
-    "open_rate": 0.2583,
-    "clicks": 18,
+    "delivered": 884,
+    "opened": 229,
+    "open_rate": 0.259,
+    "clicks": 19,
     "unsubs": 4,
-    "ctor": 0.0796,
+    "ctor": 0.083,
     "track": "CT"
    },
    {
@@ -533,12 +533,12 @@
     "code": "NE-IW-LT-4",
     "subject": "The cognitive load problem: what one integrated block changes for K-2 teachers",
     "url": "https://app.hubspot.com/email/4451852/details/574629465905/performance",
-    "delivered": 852,
-    "opened": 255,
-    "open_rate": 0.2993,
+    "delivered": 864,
+    "opened": 260,
+    "open_rate": 0.3009,
     "clicks": 14,
     "unsubs": 5,
-    "ctor": 0.0549,
+    "ctor": 0.0538,
     "track": "LT"
    },
    {
@@ -546,9 +546,9 @@
     "code": "NE-IW-CT-5",
     "subject": "Every lesson should make the next one more meaningful.",
     "url": "https://app.hubspot.com/email/4451852/details/575261034116/performance",
-    "delivered": 837,
-    "opened": 201,
-    "open_rate": 0.2401,
+    "delivered": 849,
+    "opened": 202,
+    "open_rate": 0.2379,
     "clicks": 3,
     "unsubs": 2,
     "ctor": 0.0149,
@@ -556,41 +556,41 @@
    },
    {
     "program": "inkwell",
-    "code": "NE-IW-LT-5",
-    "subject": "What sustained investigation produces that topic-based programs can't",
-    "url": "https://app.hubspot.com/email/4451852/details/574629466436/performance",
-    "delivered": 784,
-    "opened": 228,
-    "open_rate": 0.2908,
-    "clicks": 12,
-    "unsubs": 5,
-    "ctor": 0.0526,
-    "track": "LT"
-   },
-   {
-    "program": "inkwell",
     "code": "NE-IW-CT-6",
     "subject": "How one 70-minute block teaches ELA and social studies",
     "url": "https://app.hubspot.com/email/4451852/details/575261038911/performance",
-    "delivered": 708,
-    "opened": 183,
-    "open_rate": 0.2585,
-    "clicks": 11,
+    "delivered": 816,
+    "opened": 208,
+    "open_rate": 0.2549,
+    "clicks": 12,
     "unsubs": 3,
-    "ctor": 0.0601,
+    "ctor": 0.0577,
     "track": "CT"
+   },
+   {
+    "program": "inkwell",
+    "code": "NE-IW-LT-5",
+    "subject": "What sustained investigation produces that topic-based programs can't",
+    "url": "https://app.hubspot.com/email/4451852/details/574629466436/performance",
+    "delivered": 805,
+    "opened": 237,
+    "open_rate": 0.2944,
+    "clicks": 13,
+    "unsubs": 5,
+    "ctor": 0.0549,
+    "track": "LT"
    },
    {
     "program": "inkwell",
     "code": "NE-IW-LT-6",
     "subject": "How one 70-minute block teaches ELA and social studies",
     "url": "https://app.hubspot.com/email/4451852/details/574629469188/performance",
-    "delivered": 623,
-    "opened": 171,
-    "open_rate": 0.2745,
+    "delivered": 738,
+    "opened": 205,
+    "open_rate": 0.2778,
     "clicks": 9,
-    "unsubs": 2,
-    "ctor": 0.0526,
+    "unsubs": 3,
+    "ctor": 0.0439,
     "track": "LT"
    },
    {
@@ -598,22 +598,9 @@
     "code": "NE-IW-LT-7",
     "subject": "The consolidation case for Inkwell: one program, two sets of standards",
     "url": "https://app.hubspot.com/email/4451852/details/575261014161/performance",
-    "delivered": 193,
-    "opened": 58,
-    "open_rate": 0.3005,
-    "clicks": 0,
-    "unsubs": 3,
-    "ctor": 0.0,
-    "track": "LT"
-   },
-   {
-    "program": "inkwell",
-    "code": "NE-IW-LT-8",
-    "subject": "What adoption actually looks like in the first year with Inkwell",
-    "url": "https://app.hubspot.com/email/4451852/details/575261014654/performance",
-    "delivered": 166,
-    "opened": 61,
-    "open_rate": 0.3675,
+    "delivered": 288,
+    "opened": 86,
+    "open_rate": 0.2986,
     "clicks": 0,
     "unsubs": 3,
     "ctor": 0.0,
@@ -624,9 +611,9 @@
     "code": "NE-IW-CT-7",
     "subject": "What students experience in an Inkwell K-2 classroom",
     "url": "https://app.hubspot.com/email/4451852/details/575261039495/performance",
-    "delivered": 110,
-    "opened": 29,
-    "open_rate": 0.2636,
+    "delivered": 257,
+    "opened": 62,
+    "open_rate": 0.2412,
     "clicks": 0,
     "unsubs": 1,
     "ctor": 0.0,
@@ -634,15 +621,28 @@
    },
    {
     "program": "inkwell",
+    "code": "NE-IW-LT-8",
+    "subject": "What adoption actually looks like in the first year with Inkwell",
+    "url": "https://app.hubspot.com/email/4451852/details/575261014654/performance",
+    "delivered": 178,
+    "opened": 64,
+    "open_rate": 0.3596,
+    "clicks": 0,
+    "unsubs": 4,
+    "ctor": 0.0,
+    "track": "LT"
+   },
+   {
+    "program": "inkwell",
     "code": "NE-IW-CT-8",
     "subject": "What it takes to bring an integrated ELA and social studies program to K-2",
     "url": "https://app.hubspot.com/email/4451852/details/575367755605/performance",
-    "delivered": 88,
-    "opened": 22,
-    "open_rate": 0.25,
+    "delivered": 98,
+    "opened": 28,
+    "open_rate": 0.2857,
     "clicks": 1,
-    "unsubs": 0,
-    "ctor": 0.0455,
+    "unsubs": 1,
+    "ctor": 0.0357,
     "track": "CT"
    },
    {
@@ -650,12 +650,12 @@
     "code": "NE-GF8-LT-1",
     "subject": "The difference between a real Pre-K curriculum and a box of activities",
     "url": "https://app.hubspot.com/email/4451852/details/575849181295/performance",
-    "delivered": 145,
-    "opened": 35,
-    "open_rate": 0.2414,
+    "delivered": 149,
+    "opened": 36,
+    "open_rate": 0.2416,
     "clicks": 1,
     "unsubs": 4,
-    "ctor": 0.0286,
+    "ctor": 0.0278,
     "track": "LT"
    },
    {
@@ -676,9 +676,9 @@
     "code": "NE-GF8-LT-3",
     "subject": "What family engagement looks like when it's built into the curriculum",
     "url": "https://app.hubspot.com/email/4451852/details/575828240728/performance",
-    "delivered": 110,
+    "delivered": 111,
     "opened": 27,
-    "open_rate": 0.2455,
+    "open_rate": 0.2432,
     "clicks": 0,
     "unsubs": 1,
     "ctor": 0.0,
@@ -689,22 +689,9 @@
     "code": "NE-GF8-LT-4",
     "subject": "How Great First Eight aligns to your state's Pre-K standards",
     "url": "https://app.hubspot.com/email/4451852/details/575828301927/performance",
-    "delivered": 83,
-    "opened": 15,
-    "open_rate": 0.1807,
-    "clicks": 1,
-    "unsubs": 1,
-    "ctor": 0.0667,
-    "track": "LT"
-   },
-   {
-    "program": "gf8",
-    "code": "NE-GF8-LT-5",
-    "subject": "What one Pre-K program saw in its first year with Great First Eight",
-    "url": "https://app.hubspot.com/email/4451852/details/575828859741/performance",
-    "delivered": 73,
+    "delivered": 88,
     "opened": 16,
-    "open_rate": 0.2192,
+    "open_rate": 0.1818,
     "clicks": 1,
     "unsubs": 1,
     "ctor": 0.0625,
@@ -712,12 +699,25 @@
    },
    {
     "program": "gf8",
+    "code": "NE-GF8-LT-5",
+    "subject": "What one Pre-K program saw in its first year with Great First Eight",
+    "url": "https://app.hubspot.com/email/4451852/details/575828859741/performance",
+    "delivered": 77,
+    "opened": 17,
+    "open_rate": 0.2208,
+    "clicks": 1,
+    "unsubs": 1,
+    "ctor": 0.0588,
+    "track": "LT"
+   },
+   {
+    "program": "gf8",
     "code": "NE-GF8-LT-6",
     "subject": "How districts fund Great First Eight implementation",
     "url": "https://app.hubspot.com/email/4451852/details/575828241284/performance",
-    "delivered": 66,
+    "delivered": 69,
     "opened": 20,
-    "open_rate": 0.303,
+    "open_rate": 0.2899,
     "clicks": 1,
     "unsubs": 0,
     "ctor": 0.05,
@@ -728,45 +728,45 @@
     "code": "NE-AG-1",
     "subject": "Which inquirED curriculum fits?",
     "url": "https://app.hubspot.com/email/4451852/details/575322022658/performance",
-    "delivered": 480,
-    "opened": 139,
-    "open_rate": 0.2896,
+    "delivered": 492,
+    "opened": 146,
+    "open_rate": 0.2967,
     "clicks": 1,
     "unsubs": 1,
-    "ctor": 0.0072
+    "ctor": 0.0068
    },
    {
     "program": "agnostic",
     "code": "NE-AG-2",
     "subject": "What problem are you trying to solve? That determines which curriculum fits.",
     "url": "https://app.hubspot.com/email/4451852/details/575367881522/performance",
-    "delivered": 354,
-    "opened": 90,
-    "open_rate": 0.2542,
+    "delivered": 471,
+    "opened": 141,
+    "open_rate": 0.2994,
     "clicks": 1,
-    "unsubs": 3,
-    "ctor": 0.0111
+    "unsubs": 4,
+    "ctor": 0.0071
    },
    {
     "program": "agnostic",
     "code": "NE-AG-3",
     "subject": "A quick look at what inquirED makes and who it’s for",
     "url": "https://app.hubspot.com/email/4451852/details/575367758156/performance",
-    "delivered": 266,
-    "opened": 75,
-    "open_rate": 0.282,
+    "delivered": 286,
+    "opened": 88,
+    "open_rate": 0.3077,
     "clicks": 1,
     "unsubs": 1,
-    "ctor": 0.0133
+    "ctor": 0.0114
    },
    {
     "program": "agnostic",
     "code": "NE-AG-4",
     "subject": "What happens when the same design philosophy runs from Pre-K through fifth grade",
     "url": "https://app.hubspot.com/email/4451852/details/575367944040/performance",
-    "delivered": 181,
-    "opened": 55,
-    "open_rate": 0.3039,
+    "delivered": 248,
+    "opened": 83,
+    "open_rate": 0.3347,
     "clicks": 0,
     "unsubs": 1,
     "ctor": 0.0
@@ -776,9 +776,9 @@
     "code": "NE-AG-5",
     "subject": "Dr. Nell K. Duke: A new webinar series on literacy research",
     "url": "https://app.hubspot.com/email/4451852/details/575261229137/performance",
-    "delivered": 143,
-    "opened": 50,
-    "open_rate": 0.3497,
+    "delivered": 147,
+    "opened": 53,
+    "open_rate": 0.3605,
     "clicks": 0,
     "unsubs": 0,
     "ctor": 0.0
@@ -788,9 +788,9 @@
     "code": "NE-AG-6",
     "subject": "A resource worth reading before your next curriculum review",
     "url": "https://app.hubspot.com/email/4451852/details/575261168406/performance",
-    "delivered": 92,
-    "opened": 39,
-    "open_rate": 0.4239,
+    "delivered": 112,
+    "opened": 52,
+    "open_rate": 0.4643,
     "clicks": 0,
     "unsubs": 0,
     "ctor": 0.0
@@ -798,7 +798,7 @@
   ]
  },
  "top_content": {
-  "as_of_label": "Dec 8, 2026",
+  "as_of_label": "Dec 15, 2026",
   "note_html": "Best email per metric, per program. Bars are scaled per metric type (opened, clicked, exit each on their own scale) so they compare fairly against each other, not against raw percent. Only emails with at least 20 delivered are eligible, which excludes the 1 and 2 send test records that would otherwise show impossible rates like 100% open on a single send. Click \"Details\" on any tile for the preview text.",
   "caps": {
    "opened": 0.42,
@@ -815,30 +815,30 @@
     "metrics": [
      {
       "type": "opened",
-      "rate": 0.4093,
-      "n": 325,
-      "of": 794,
-      "subject": "What changes when a district shifts to inquiry-based social studies",
+      "rate": 0.4119,
+      "n": 332,
+      "of": 806,
+      "subject": "The district case: what changes when a district shifts to inquiry-based social studies",
       "url": "https://app.hubspot.com/email/4451852/details/575368271733/performance",
       "preview": "Teachers describe a specific change in student engagement once inquiry is in the room."
      },
      {
       "type": "clicked",
-      "rate": 0.0284,
+      "rate": 0.125,
       "n": 35,
-      "of": 1234,
+      "of": 280,
       "subject": "Social studies time and reading gains: what the research found",
       "url": "https://app.hubspot.com/email/4451852/details/575261181258/performance",
       "preview": "Fordham researchers found more social studies time was linked to fifth-grade reading gains."
      },
      {
       "type": "exit",
-      "rate": 0.0052,
-      "n": 7,
-      "of": 1349,
-      "subject": "What your students are building in social studies shows up in reading",
-      "url": "https://app.hubspot.com/email/4451852/details/575828298664/performance",
-      "preview": "Teachers in our nine district cohort started noticing it in their reading groups."
+      "rate": 0.0062,
+      "n": 5,
+      "of": 806,
+      "subject": "What students experience in an Inquiry Journeys classroom",
+      "url": "https://app.hubspot.com/email/4451852/details/575828423733/performance",
+      "preview": "Students ask more questions, discuss more deeply, and produce work that shows what they know."
      }
     ]
    },
@@ -851,27 +851,27 @@
     "metrics": [
      {
       "type": "opened",
-      "rate": 0.3675,
-      "n": 61,
-      "of": 166,
+      "rate": 0.3596,
+      "n": 64,
+      "of": 178,
       "subject": "What adoption actually looks like in the first year with Inkwell",
       "url": "https://app.hubspot.com/email/4451852/details/575261014654/performance",
       "preview": "Any curriculum adoption requires more than materials delivery. In K-2, where one block holds two subjects, that's especially true."
      },
      {
       "type": "clicked",
-      "rate": 0.0224,
+      "rate": 0.1209,
       "n": 22,
-      "of": 980,
-      "subject": "What it actually takes to improve ELA comprehension in K-2",
-      "url": "https://app.hubspot.com/email/4451852/details/575261008716/performance",
-      "preview": "Fluency and decoding improve with strong literacy instruction. Deeper comprehension is where outcomes tend to stall."
+      "of": 182,
+      "subject": "When social studies keeps getting pushed out of the K-2 day",
+      "url": "https://app.hubspot.com/email/4451852/details/574629478506/performance",
+      "preview": "There's too much to teach and not enough time. Something has to give, and it's usually social studies."
      },
      {
       "type": "exit",
-      "rate": 0.0181,
-      "n": 3,
-      "of": 166,
+      "rate": 0.0225,
+      "n": 4,
+      "of": 178,
       "same_as": "Opened"
      }
     ]
@@ -885,25 +885,27 @@
     "metrics": [
      {
       "type": "opened",
-      "rate": 0.303,
+      "rate": 0.2899,
       "n": 20,
-      "of": 66,
+      "of": 69,
       "subject": "How districts fund Great First Eight implementation",
       "url": "https://app.hubspot.com/email/4451852/details/575828241284/performance",
       "preview": "Great First Eight's core curriculum is open-access. The implementation costs most programs carry are kits, materials, and professional learning."
      },
      {
       "type": "clicked",
-      "rate": 0.0152,
+      "rate": 0.0625,
       "n": 1,
-      "of": 66,
-      "same_as": "Opened"
+      "of": 16,
+      "subject": "How Great First Eight aligns to your state's Pre-K standards",
+      "url": "https://app.hubspot.com/email/4451852/details/575828301927/performance",
+      "preview": "States vary widely in their Pre-K standards. Here's how Great First Eight was built to align regardless."
      },
      {
       "type": "exit",
-      "rate": 0.0276,
+      "rate": 0.0268,
       "n": 4,
-      "of": 145,
+      "of": 149,
       "subject": "The difference between a real Pre-K curriculum and a box of activities",
       "url": "https://app.hubspot.com/email/4451852/details/575849181295/performance",
       "preview": "In Great First Eight Pre-K/TK, joy and rigor are designed to work together."
@@ -919,18 +921,18 @@
     "metrics": [
      {
       "type": "opened",
-      "rate": 0.4239,
-      "n": 39,
-      "of": 92,
+      "rate": 0.4643,
+      "n": 52,
+      "of": 112,
       "subject": "A resource worth reading before your next curriculum review",
       "url": "https://app.hubspot.com/email/4451852/details/575261168406/performance",
       "preview": "The research on background knowledge and reading comprehension is the clearest case for what's missing in most elementary programs."
      },
      {
       "type": "clicked",
-      "rate": 0.0038,
+      "rate": 0.0114,
       "n": 1,
-      "of": 266,
+      "of": 88,
       "subject": "A quick look at what inquirED makes and who it's for",
       "url": "https://app.hubspot.com/email/4451852/details/575367758156/performance",
       "preview": "Three curricula, three grade bands, one design philosophy built around structured inquiry and knowledge-building."
@@ -938,8 +940,8 @@
      {
       "type": "exit",
       "rate": 0.0085,
-      "n": 3,
-      "of": 354,
+      "n": 4,
+      "of": 471,
       "subject": "What problem are you trying to solve? That determines which curriculum fits.",
       "url": "https://app.hubspot.com/email/4451852/details/575367881522/performance",
       "preview": "Most districts come to inquirED with one of three problems."
@@ -961,52 +963,52 @@
   "roles": [
    {
     "program": "Inquiry Journeys",
-    "n_label": "3,500 enrolled contacts",
-    "total": 3500,
+    "n_label": "3,528 enrolled contacts",
+    "total": 3528,
     "rows": [
      {
       "label": "Teacher",
-      "count": 1339,
+      "count": 1344,
       "cls": "teacher"
      },
      {
       "label": "Admin / Leadership",
-      "count": 1639,
+      "count": 1656,
       "cls": ""
      },
      {
       "label": "Other / Unassigned",
-      "count": 522,
+      "count": 528,
       "cls": "other"
      }
     ]
    },
    {
     "program": "Inkwell",
-    "n_label": "2,238 enrolled contacts",
-    "total": 2238,
+    "n_label": "2,259 enrolled contacts",
+    "total": 2259,
     "rows": [
      {
       "label": "Teacher",
-      "count": 414,
+      "count": 418,
       "cls": "teacher"
      },
      {
       "label": "Admin / Leadership",
-      "count": 1210,
+      "count": 1214,
       "cls": ""
      },
      {
       "label": "Other / Unassigned",
-      "count": 614,
+      "count": 627,
       "cls": "other"
      }
     ]
    },
    {
     "program": "Agnostic",
-    "n_label": "1,761 enrolled contacts",
-    "total": 1761,
+    "n_label": "1,822 enrolled contacts",
+    "total": 1822,
     "rows": [
      {
       "label": "Teacher",
@@ -1015,29 +1017,29 @@
      },
      {
       "label": "Admin / Leadership",
-      "count": 1114,
+      "count": 1131,
       "cls": ""
      },
      {
       "label": "Other / Unassigned",
-      "count": 645,
+      "count": 689,
       "cls": "other"
      }
     ]
    },
    {
     "program": "Great First Eight",
-    "n_label": "182 enrolled contacts",
-    "total": 182,
+    "n_label": "185 enrolled contacts",
+    "total": 185,
     "rows": [
      {
       "label": "Teacher",
-      "count": 92,
+      "count": 94,
       "cls": "teacher"
      },
      {
       "label": "Admin / Leadership",
-      "count": 69,
+      "count": 70,
       "cls": ""
      },
      {
@@ -1052,12 +1054,12 @@
   "sources": [
    {
     "program": "Inquiry Journeys",
-    "n_label": "3,500 enrolled",
-    "total": 3500,
+    "n_label": "3,528 enrolled",
+    "total": 3528,
     "rows": [
      {
       "label": "Direct Traffic",
-      "count": 991
+      "count": 1010
      },
      {
       "label": "Other Campaigns",
@@ -1065,7 +1067,7 @@
      },
      {
       "label": "Offline",
-      "count": 638
+      "count": 646
      },
      {
       "label": "Organic Search",
@@ -1077,7 +1079,7 @@
      },
      {
       "label": "Paid Search",
-      "count": 252
+      "count": 253
      },
      {
       "label": "Organic Social",
@@ -1095,16 +1097,16 @@
    },
    {
     "program": "Inkwell",
-    "n_label": "2,238 enrolled",
-    "total": 2238,
+    "n_label": "2,259 enrolled",
+    "total": 2259,
     "rows": [
      {
       "label": "Email Marketing",
-      "count": 634
+      "count": 635
      },
      {
       "label": "Offline",
-      "count": 446
+      "count": 451
      },
      {
       "label": "Organic Social",
@@ -1112,19 +1114,19 @@
      },
      {
       "label": "Direct Traffic",
-      "count": 355
+      "count": 357
      },
      {
       "label": "Other Campaigns",
-      "count": 201
+      "count": 202
      },
      {
       "label": "Paid Search",
-      "count": 118
+      "count": 129
      },
      {
       "label": "Organic Search",
-      "count": 69
+      "count": 70
      },
      {
       "label": "Referrals",
@@ -1138,20 +1140,20 @@
    },
    {
     "program": "Agnostic",
-    "n_label": "1,761 enrolled",
-    "total": 1761,
+    "n_label": "1,822 enrolled",
+    "total": 1822,
     "rows": [
      {
       "label": "Offline",
-      "count": 1698
+      "count": 1756
      },
      {
       "label": "Direct Traffic",
-      "count": 42
+      "count": 44
      },
      {
       "label": "Email Marketing",
-      "count": 10
+      "count": 11
      },
      {
       "label": "Organic Search",
@@ -1177,12 +1179,12 @@
    },
    {
     "program": "Great First Eight",
-    "n_label": "182 enrolled",
-    "total": 182,
+    "n_label": "185 enrolled",
+    "total": 185,
     "rows": [
      {
       "label": "Direct Traffic",
-      "count": 99
+      "count": 102
      },
      {
       "label": "Organic Search",
@@ -1213,25 +1215,25 @@
   ],
   "movement": {
    "value": 100,
-   "html": "<strong>Contacts enrolled in more than one workflow</strong>, counted from the four workflow history exports on Oct 13 (Inquiry Journeys and Inkwell share 92 of them). Cross-product re-routing is expected, so these contacts appear in more than one program above. This count is carried forward until a fresh set of history exports is supplied."
+   "html": "<strong>Contacts enrolled in more than one workflow</strong>, counted from the four workflow history exports on Oct 13 (Inquiry Journeys and Inkwell share 92 of them). Cross-product re-routing is expected, so these contacts appear in more than one program above. This count is carried forward unchanged this week; a fresh set of history exports would refresh it."
   }
  },
  "open_items": [
   {
    "level": "red",
-   "html": "<strong>Most of the enrolled base across every workflow moved out of active status this week.</strong> Inquiry Journeys's in progress count fell from 3,127 to 357 (out of 3,500 enrolled), Inkwell's from 1,929 to 1,612, Agnostic's from 1,510 to 1,009 and Great First Eight's from 22 to 20. This is consistent with the Aug 31 bulk cohort reaching about fourteen weeks since enrollment and finishing its run through the workflow, but whether these contacts completed the workflow or were removed by a suppression list is not confirmable through the API."
+   "html": "<strong>Agnostic still suppresses far more than it delivers, though the gap eased in ratio terms this week.</strong> Program wide, 5,950 suppressed against 1,756 delivered (339%, against 39.0% portfolio-wide), down from 353% last week even as the suppressed count kept growing. Module 6 remains the worst offender relative to its own delivery (730 suppressed, 112 delivered, about 6.5x). Worth checking that track's suppression lists and frequency caps immediately. The cause cannot be confirmed through the API."
   },
   {
    "level": "red",
-   "html": "<strong>Inkwell contacts now move to a new lifecycle stage after enrolling at a higher rate than Inquiry Journeys.</strong> 36 of Inkwell's 2,238 enrolled contacts (1.6%) moved, ahead of 44 of Inquiry Journeys's 3,500 (1.3%); Great First Eight has 1 of 182. This is not an email-performance problem: open and click rates are healthy. The open question is whether the content is moving contacts who were not already MQL."
+   "html": "<strong>Agnostic's enrolled base is aging out of active status faster than the rest of the portfolio.</strong> Its in progress count fell from 1,009 to 939 this week (883 of 1,822 enrolled, 48.5%, are now no longer active, up from 42.7% last week), while Inquiry Journeys, Inkwell and Great First Eight held roughly flat. Whether this reflects contacts completing the workflow or being removed by a suppression list is not confirmable through the API."
   },
   {
    "level": "red",
-   "html": "<strong>Agnostic still suppresses far more than it delivers, and the gap widened again this week.</strong> Program wide, 5,355 suppressed against 1,516 delivered (353%, against 38.0% portfolio-wide), up from 322% last week. Module 6 is now the worst offender relative to its own delivery (623 suppressed, 92 delivered, about 6.8x), overtaking module 5. Worth checking that track's suppression lists and frequency caps immediately. The cause cannot be confirmed through the API."
+   "html": "<strong>Inkwell and Inquiry Journeys both continue to move contacts to a new lifecycle stage after enrolling.</strong> 38 of Inkwell's 2,259 enrolled contacts (1.7%) moved, ahead of 46 of Inquiry Journeys's 3,528 (1.3%); Great First Eight has 1 of 185. This is not an email-performance problem: open and click rates are healthy. The open question is whether the content is moving contacts who were not already MQL."
   },
   {
    "level": "red",
-   "html": "<strong>World History's only enrolled contact from last week no longer appears in the ever enrolled list.</strong> Enrollment is back to 0, since the program launched on Aug 31. 0 delivered across all 4 emails, 0 contacts enrolled. Neither the removal nor the original enrollment is confirmable via API."
+   "html": "<strong>World History remains at zero enrollment and zero sends.</strong> 0 delivered across all 4 emails, 0 contacts enrolled, since the program launched on Aug 31. Neither cause is confirmable via API."
   },
   {
    "level": "amber",
@@ -1239,7 +1241,7 @@
   },
   {
    "level": "red",
-   "html": "<strong>Tim's reporting-structure rebuild is still open and is now the binding constraint.</strong> It was due Aug 17 and is sixteen weeks overdue in Asana as of Dec 8. This page is a workaround built from raw API pulls; the Tier 1/2/3 reporting it is standing in for is what the Dec 18 program end and Jan 11 postmortem are supposed to read from."
+   "html": "<strong>Tim's reporting-structure rebuild is still open and is now the binding constraint.</strong> It was due Aug 17 and is seventeen weeks overdue in Asana as of Dec 15. This page is a workaround built from raw API pulls; the Tier 1/2/3 reporting it is standing in for is what the Dec 18 program end and Jan 11 postmortem are supposed to read from."
   },
   {
    "level": "red",
@@ -1247,7 +1249,7 @@
   },
   {
    "level": "grey",
-   "html": "<strong>Query note for the next refresh:</strong> the <code>role</code> property stores internal values (<code>teacher</code>, <code>school leader</code>, <code>district leader</code>) that differ from its display labels, and the <code>nurture_track*</code> tag is written only when a workflow completes, so it is not used for counting. Count enrollment from the ever-enrolled and active lists listed in the workflow registry. Also: the <code>hs_crm_search.ilsListIds</code> SQL property name must be backtick-quoted in query_crm_data or the tool misreads it as a FROM clause."
+   "html": "<strong>Query note for the next refresh:</strong> the <code>role</code> property stores internal values (<code>teacher</code>, <code>school leader</code>, <code>district leader</code>) that differ from its display labels, and the <code>nurture_track*</code> tag is written only when a workflow completes, so it is not used for counting. Count enrollment from the ever-enrolled and active lists listed in the workflow registry. Also: the <code>hs_crm_search.ilsListIds</code> SQL property name must be backtick-quoted in query_crm_data, every time, including for a single-filter COUNT query; a run on Dec 15 found that omitting the backticks on a combined list-plus-stage-date filter can silently drop the stage-date condition and return the first N ever-enrolled contacts by object ID instead of the intended filtered set, with no error. Always add OFFSET paging past 500 rows for the MQL stage queries; Inkwell returned 509 rows this week."
   }
  ],
  "history": [
@@ -1430,12 +1432,30 @@
     "wh": 0
    },
    "open_rate": 0.2886
+  },
+  {
+   "date": "2026-12-15",
+   "delivered": {
+    "ij": 16429,
+    "inkwell": 11604,
+    "gf8": 634,
+    "agnostic": 1756,
+    "wh": 0
+   },
+   "moved": {
+    "ij": 46,
+    "inkwell": 38,
+    "gf8": 1,
+    "agnostic": 0,
+    "wh": 0
+   },
+   "open_rate": 0.2902
   }
  ],
- "footnote_html": "Source: HubSpot portal 4451852. CRM contact query API (<code>lifecyclestage</code> v2 stage-entry dates and the <code>Nurture Enrollment Date</code> property, read through each workflow&apos;s ever-enrolled and active lists, pulled Dec 8, 2026) and Marketing Email Analytics API (OVERVIEW, per-email, bots excluded, pulled Dec 8, 2026), scoped to the 5 confirmed Fall 2026 nurture programs via the <code>nurture</code> property on MARKETING_EMAIL. Lifecycle movement is measured from each contact&apos;s own enrollment date (the stage entry must fall after the enrollment day). Email window Jul 30 to Dec 8, 2026. Enrolled counts include contacts who have since been removed or completed. Workflow enabled/paused state is not available via API.",
+ "footnote_html": "Source: HubSpot portal 4451852. CRM contact query API (<code>lifecyclestage</code> v2 stage-entry dates and the <code>Nurture Enrollment Date</code> property, read through each workflow&apos;s ever-enrolled and active lists, pulled Dec 15, 2026) and Marketing Email Analytics API (OVERVIEW, per-email, bots excluded, pulled Dec 15, 2026), scoped to the 5 confirmed Fall 2026 nurture programs via the <code>nurture</code> property on MARKETING_EMAIL. Lifecycle movement is measured from each contact&apos;s own enrollment date (the stage entry must fall after the enrollment day). Email window Jul 30 to Dec 15, 2026. Enrolled counts include contacts who have since been removed or completed. Workflow enabled/paused state is not available via API.",
  "data_flags": [
   "34 enrolled contacts (Inquiry Journeys 4, Inkwell 29, Agnostic 1) have no Nurture Enrollment Date yet, so they are counted as enrolled but not as moved.",
-  "World History's single enrolled contact from last week no longer appears in its ever enrolled list this run; enrollment is reported as 0, cause unconfirmed.",
-  "Before-enrollment-only counts for Inquiry Journeys (about 175) and Inkwell (about 373) are approximate this run; built from the contacts returned by the stage-entry queries rather than every enrolled contact individually."
+  "Before-enrollment-only counts for Inquiry Journeys (about 187), Inkwell (about 386), Great First Eight (about 13) and Agnostic (6) are approximate this run, built from the contacts returned by the stage-entry queries rather than every enrolled contact individually.",
+  "audience.movement (contacts enrolled in more than one workflow) is carried forward unchanged from the Oct 13 history exports; no fresh exports were supplied this run."
  ]
 }
