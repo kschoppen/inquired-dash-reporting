@@ -1,50 +1,50 @@
 {
  "ok": true,
  "source": "snapshot",
- "updated": "2026-12-08",
- "fetched_at": "2026-12-08T12:38:41+00:00",
+ "updated": "2026-12-15",
+ "fetched_at": "2026-12-15T12:38:44+00:00",
  "stale_after_days": 8,
  "phases": {
   "awareness": {
-   "count": 18,
+   "count": 17,
    "segment_id": 40199920,
-   "cached_count": 18,
+   "cached_count": 17,
    "cached_as_of": "2026-09-24T17:48:02+00:00"
   },
   "discovery": {
-   "count": 15386,
+   "count": 15526,
    "segment_id": 40199921,
-   "cached_count": 15686,
+   "cached_count": 15830,
    "cached_as_of": "2026-09-24T17:48:04+00:00"
   },
   "adopt": {
-   "count": 372,
+   "count": 323,
    "segment_id": 40199922,
-   "cached_count": 376,
+   "cached_count": 326,
    "cached_as_of": "2026-09-24T17:48:06+00:00"
   },
   "sustained": {
-   "count": 2375,
+   "count": 2311,
    "segment_id": 40199923,
-   "cached_count": 2397,
+   "cached_count": 2332,
    "cached_as_of": "2026-09-24T17:48:08+00:00"
   },
   "holding": {
-   "count": 2684,
+   "count": 2713,
    "segment_id": 40199924,
-   "cached_count": 2733,
+   "cached_count": 2763,
    "cached_as_of": "2026-09-24T17:48:10+00:00"
   },
   "eligible": {
-   "count": 72154,
+   "count": 72318,
    "segment_id": 40199919,
-   "cached_count": 73693,
+   "cached_count": 73860,
    "cached_as_of": "2026-09-24T17:47:59+00:00"
   },
   "active_users": {
-   "count": 2828,
+   "count": 2706,
    "segment_id": 40199925,
-   "cached_count": 2857,
+   "cached_count": 2733,
    "cached_as_of": "2026-09-24T17:48:11+00:00"
   }
  },
@@ -171,11 +171,11 @@
    "web_id": 10349298,
    "type": "automation-email",
    "status": "sending",
-   "sent": 1551,
-   "opens": 391,
-   "open_rate": 0.25225806451612903,
+   "sent": 1553,
+   "opens": 392,
+   "open_rate": 0.25257731958762886,
    "clicks": 117,
-   "click_rate": 0.07548387096774194,
+   "click_rate": 0.07538659793814433,
    "unsubs": 0,
    "bounces": 1
   },
@@ -201,11 +201,11 @@
    "web_id": 10349300,
    "type": "automation-email",
    "status": "sending",
-   "sent": 1549,
-   "opens": 398,
-   "open_rate": 0.2571059431524548,
+   "sent": 1551,
+   "opens": 399,
+   "open_rate": 0.2574193548387097,
    "clicks": 105,
-   "click_rate": 0.06782945736434108,
+   "click_rate": 0.06774193548387097,
    "unsubs": 1,
    "bounces": 1
   },
@@ -246,7 +246,7 @@
    "web_id": 10349303,
    "type": "automation-email",
    "status": "sending",
-   "sent": 6,
+   "sent": 7,
    "opens": 0,
    "open_rate": 0,
    "clicks": 0,
@@ -276,7 +276,7 @@
    "web_id": 10349305,
    "type": "automation-email",
    "status": "sending",
-   "sent": 3,
+   "sent": 6,
    "opens": 0,
    "open_rate": 0,
    "clicks": 0,
@@ -291,11 +291,11 @@
    "web_id": 10349306,
    "type": "automation-email",
    "status": "sending",
-   "sent": 575,
+   "sent": 576,
    "opens": 84,
-   "open_rate": 0.14736842105263157,
+   "open_rate": 0.14711033274956217,
    "clicks": 11,
-   "click_rate": 0.01929824561403509,
+   "click_rate": 0.01926444833625219,
    "unsubs": 1,
    "bounces": 5
   },
@@ -321,11 +321,11 @@
    "web_id": 10349309,
    "type": "automation-email",
    "status": "sending",
-   "sent": 1594,
-   "opens": 374,
-   "open_rate": 0.23477715003138733,
-   "clicks": 106,
-   "click_rate": 0.06654111738857502,
+   "sent": 1596,
+   "opens": 375,
+   "open_rate": 0.23510971786833856,
+   "clicks": 107,
+   "click_rate": 0.0670846394984326,
    "unsubs": 0,
    "bounces": 1
   },
@@ -366,11 +366,11 @@
    "web_id": 10349312,
    "type": "automation-email",
    "status": "sending",
-   "sent": 1360,
-   "opens": 279,
-   "open_rate": 0.2052980132450331,
+   "sent": 1361,
+   "opens": 280,
+   "open_rate": 0.20588235294117646,
    "clicks": 76,
-   "click_rate": 0.05592347314201619,
+   "click_rate": 0.05588235294117647,
    "unsubs": 1,
    "bounces": 1
   },
@@ -381,11 +381,11 @@
    "web_id": 10349313,
    "type": "automation-email",
    "status": "sending",
-   "sent": 1122,
+   "sent": 1123,
    "opens": 229,
-   "open_rate": 0.20428189116859946,
+   "open_rate": 0.20409982174688057,
    "clicks": 69,
-   "click_rate": 0.06155218554861731,
+   "click_rate": 0.06149732620320856,
    "unsubs": 1,
    "bounces": 1
   },
@@ -426,11 +426,13 @@
    "web_id": 10349317,
    "type": "automation-email",
    "status": "sending",
-   "sent": 0,
-   "opens": 0,
-   "open_rate": 0,
-   "clicks": 0,
-   "click_rate": 0
+   "sent": 71,
+   "opens": 15,
+   "open_rate": 0.2112676056338028,
+   "clicks": 5,
+   "click_rate": 0.07042253521126761,
+   "unsubs": 0,
+   "bounces": 0
   },
   {
    "code": "T14b",
@@ -439,11 +441,13 @@
    "web_id": 10349318,
    "type": "automation-email",
    "status": "sending",
-   "sent": 0,
-   "opens": 0,
-   "open_rate": 0,
-   "clicks": 0,
-   "click_rate": 0
+   "sent": 867,
+   "opens": 151,
+   "open_rate": 0.1745664739884393,
+   "clicks": 54,
+   "click_rate": 0.06242774566473988,
+   "unsubs": 1,
+   "bounces": 2
   },
   {
    "code": "T15-3-5",
@@ -833,67 +837,105 @@
     "T19": 0,
     "T20": 0
    }
+  },
+  {
+   "date": "2026-12-15",
+   "phases": {
+    "awareness": 17,
+    "discovery": 15526,
+    "adopt": 323,
+    "sustained": 2311,
+    "holding": 2713,
+    "eligible": 72318,
+    "active_users": 2706
+   },
+   "sent_total": 42796,
+   "sent_by_code": {
+    "T2-3-5": 1,
+    "T2-K2": 0,
+    "T3": 0,
+    "T1": 8,
+    "T4": 12150,
+    "T5-3-5": 5732,
+    "T5-K2": 6290,
+    "T6-3-5": 1553,
+    "T6-K2": 1427,
+    "T7-3-5": 1551,
+    "T7-K2": 1427,
+    "T8": 2479,
+    "T21": 7,
+    "T22": 6,
+    "T23": 6,
+    "H2": 576,
+    "H3": 466,
+    "T9-3-5": 1596,
+    "T9-K2": 1465,
+    "T10": 1576,
+    "T11": 1361,
+    "T12": 1123,
+    "T13-3-5": 462,
+    "T13-K2": 596,
+    "T14a": 71,
+    "T14b": 867,
+    "T15-3-5": 0,
+    "T15-K2": 0,
+    "T16": 0,
+    "T17": 0,
+    "T18": 0,
+    "T19": 0,
+    "T20": 0
+   }
   }
  ],
  "flags": [
   {
    "level": "watch",
    "kind": "flat",
-   "text": "Awareness: no new sends since 2026-12-01."
-  },
-  {
-   "level": "watch",
-   "kind": "flat",
-   "text": "Activation: no new sends since 2026-12-01."
+   "text": "Awareness: no new sends since 2026-12-08."
   },
   {
    "level": "alert",
    "kind": "entry",
-   "text": "Sustained: 132 more teachers in its trigger population since 2026-12-01, but 0 first-email sends. The trigger may not be firing."
-  },
-  {
-   "level": "watch",
-   "kind": "flat",
-   "text": "Holding: no new sends since 2026-12-01."
+   "text": "Discovery: 140 more teachers in its trigger population since 2026-12-08, but 0 first-email sends. The trigger may not be firing."
   }
  ],
  "entry_check": [
   {
    "flow": "awareness",
-   "trigger_population_change": -27,
+   "trigger_population_change": -1,
    "first_email_sends": 0,
    "all_flow_sends": 0
   },
   {
    "flow": "discovery",
-   "trigger_population_change": -133,
-   "first_email_sends": 1,
-   "all_flow_sends": 2
+   "trigger_population_change": 140,
+   "first_email_sends": 0,
+   "all_flow_sends": 0
   },
   {
    "flow": "activation",
-   "trigger_population_change": 92,
-   "first_email_sends": 0,
-   "all_flow_sends": 0
+   "trigger_population_change": -113,
+   "first_email_sends": 2,
+   "all_flow_sends": 4
   },
   {
    "flow": "adopt",
-   "trigger_population_change": 83,
-   "first_email_sends": 0,
-   "all_flow_sends": 2
+   "trigger_population_change": -122,
+   "first_email_sends": 2,
+   "all_flow_sends": 942
   },
   {
    "flow": "sustained",
-   "trigger_population_change": 132,
-   "first_email_sends": 0,
-   "all_flow_sends": 1
+   "trigger_population_change": -64,
+   "first_email_sends": 1,
+   "all_flow_sends": 4
   },
   {
    "flow": "holding",
-   "trigger_population_change": 36,
-   "first_email_sends": 0,
-   "all_flow_sends": 0
+   "trigger_population_change": 29,
+   "first_email_sends": 1,
+   "all_flow_sends": 1
   }
  ],
- "checks_base_date": "2026-12-01"
+ "checks_base_date": "2026-12-08"
 }
