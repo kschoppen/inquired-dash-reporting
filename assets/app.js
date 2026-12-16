@@ -1433,6 +1433,29 @@ function renderSearch(d) {
   const yoy = o && o.nonbrand_clicks_last_year ? o.nonbrand_clicks / o.nonbrand_clicks_last_year - 1 : null;
   const c = d.crm, g = d.guide;
 
+  const gx = d.ga4, bw = p && p.brand_watch, kwd = p && p.keywords;
+  const bwDone = bw ? bw.filter((w) => w.complete) : [];
+  const bwLast = bwDone.length ? bwDone[bwDone.length - 1] : null, bwPrev = bwDone.length > 1 ? bwDone[bwDone.length - 2] : null;
+  const bwText = bwLast ? `In the week of ${bwLast.week}, brand search cost ${bwLast.cpc == null ? "n/a" : usd(bwLast.cpc)} per click and showed on ${bwLast.impression_share == null ? "an unknown share" : srPct(bwLast.impression_share)} of eligible searches${bwPrev && bwPrev.impression_share != null && bwLast.impression_share != null ? ` (${srPct(bwPrev.impression_share)} the week before)` : ""}. ${bwLast.rank_lost_is ? `${srPct(bwLast.rank_lost_is)} was lost to ad rank` : ""}${bwLast.rank_lost_is && bwLast.budget_lost_is ? " and " : ""}${bwLast.budget_lost_is ? `${srPct(bwLast.budget_lost_is)} to budget` : ""}${bwLast.rank_lost_is || bwLast.budget_lost_is ? "." : ""}` : "";
+  const brandPanel = bw && bw.length ? `<div class="panel"><h3>Brand search watch</h3>
+      <p class="insight">${bwText} Brand search is where competitors can bid on our name, so a falling impression share is the early warning.</p>
+      <canvas id="srBrandWatch" height="90"></canvas>
+      ${srSrc(`Google Ads API (campaign report, segments.week, Search campaigns named Brand). Impression share is weighted by impressions across brand campaigns. The latest week is partial until Sunday. Pulled ${d.paid_updated}.`)}</div>` : "";
+  const kwCols = [{ h: "Keyword", f: (r) => srEsc(r.keyword) }, { h: "Product", f: (r) => srEsc(r.product) }, { h: "Match", f: (r) => srEsc(r.match) },
+    { h: "Quality score", num: 1, f: (r) => r.quality_score == null ? "n/a" : r.quality_score }, { h: "Spend", num: 1, f: (r) => usd(r.spend) },
+    { h: "Clicks", num: 1, f: (r) => fmtN(r.clicks) }, { h: "Conv.", num: 1, f: (r) => r.conversions }, { h: "Cost/conv.", num: 1, f: (r) => r.cpa == null ? "none" : usd(r.cpa) }];
+  const kwPanel = kwd && kwd.rows.length ? `<div class="panel"><h3>Non-brand keywords, last ${p.window.days} days</h3>
+      <p class="insight">The top ${kwd.rows.length} of ${fmtN(kwd.total_keywords)} non-brand keywords by spend, ${usd(kwd.shown_spend)} of ${usd(kwd.total_spend)}. Brand keywords are left out.</p>
+      <table class="cp-tbl">${th(kwCols)}<tbody>${qRows(kwd.rows, kwCols)}</tbody></table>
+      ${srSrc(`Google Ads API (keyword report), ${pw}, pulled ${d.paid_updated}. Keywords with the same text in more than one campaign are combined; quality score is the average.`)}</div>` : "";
+  const ga4Panel = gx ? `<div class="panel"><h3>Site sessions: Inkwell and Inquiry Journeys pages</h3>
+      <p class="insight">${(() => { const t = Object.fromEntries(gx.section_totals.map((x) => [x.key, x])); return `Over ${gx.window.days} days, Inkwell pages had ${fmtN(t.ela.sessions)} sessions and Inquiry Journeys and social studies pages had ${fmtN(t.ss.sessions)}. Of the paid search sessions, ${gx.paid_by_product.filter((x) => x.product === "Inkwell" || x.product === "Inquiry Journeys").map((x) => `${fmtN(x.sessions)} were from ${x.product} campaigns (${x.engagement_rate == null ? "n/a" : srPct(x.engagement_rate)} engaged)`).join(" and ")}.`; })()}</p>
+      <canvas id="srSections" height="90"></canvas>
+      <h4>Paid search sessions by product</h4>
+      <table class="cp-tbl"><thead><tr><th>Product</th><th class="num">Sessions</th><th class="num">Engagement rate</th><th class="num">Key events</th></tr></thead><tbody>${gx.paid_by_product.map((x) => `<tr><td>${srEsc(x.product)}</td><td class="num">${fmtN(x.sessions)}</td><td class="num">${x.engagement_rate == null ? "n/a" : srPct(x.engagement_rate)}</td><td class="num">${fmtN(x.key_events)}</td></tr>`).join("")}</tbody></table>
+      <p class="muted">Read engagement rate with care: it runs high on pages where a key event fires as soon as the page loads (for example some Inkwell landing pages), so compare products by key events as well.</p>
+      ${srSrc(`Google Analytics 4 (property ${srEsc(gx.property)}), pages grouped by landing page path (Inkwell: /integrated-ela-curriculum and /learn/inkwell; Inquiry Journeys: /inquiry-based-social-studies, /learn/inquiry-journeys and the social studies implementation brief), paid sessions grouped by Google Ads campaign name. ${gx.window.start} to ${gx.window.end}, pulled ${d.ga4_updated}. The latest week is partial until Sunday.`)}</div>` : "";
+
   view.innerHTML = `
     <div class="panel insight"><strong>Where search stands:</strong> ${verdict}</div>
     ${(() => { const al = d.alerts || {}; const sec = (k, t) => (al[k] || []).length ? `<div class="sr-al sr-al-${k}"><h4>${t}</h4><ul>${al[k].map((x) => `<li>${srEsc(x)}</li>`).join("")}</ul></div>` : "";
@@ -1469,10 +1492,15 @@ function renderSearch(d) {
       <p class="muted">"Lost to budget" is the share of eligible ad impressions missed because the daily budget ran out (Search only). HubSpot imports into Google Ads (tracked, not bid on) over the same window: ${imp || "none"}.</p>
       ${srSrc(`Google Ads API (campaign report and conversion actions), ${pw}, pulled ${d.paid_updated}.`)}</div>
 
+    ${brandPanel}
+    ${kwPanel}
+
     <div class="panel"><h3>Audit findings</h3>
       <p class="insight">The advisor's checks, rerun every Monday. ${p.changes_30d} changes were made in the account in the last 30 days.</p>
       ${findRows}
       ${srSrc(`google-ads-advisor audit (growth-marketing plugin, scripts/gads.py), read-only, ${pw}, run ${d.paid_updated}.`)}</div>` : ""}
+
+    ${ga4Panel}
 
     ${o ? `<div class="panel"><h3>Organic search by week</h3><canvas id="srOrgWeeks" height="100"></canvas>
       ${srSrc(`Google Search Console (${o.site}, Search Analytics by date; brand = inquirED and product-name queries), pulled ${d.organic_updated}. Google finalizes the last 2–3 days late.`)}</div>
@@ -1506,6 +1534,14 @@ function renderSearch(d) {
     { label: "Non-brand conversions", data: p.weeks.map((w) => w.nonbrand_conv), backgroundColor: "#144745", stack: "c" },
     { label: "Brand conversions", data: p.weeks.map((w) => w.brand_conv), backgroundColor: "rgba(20,71,69,0.30)", stack: "c" },
   ] }, options: { plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: "Conversions" } }, y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Spend" } } } } });
+  if (bw && bw.length) mkChart("srBrandWatch", { type: "line", data: { labels: bw.map((w) => w.week + (w.complete ? "" : " (partial)")), datasets: [
+    { label: "Cost per click ($)", data: bw.map((w) => w.cpc), borderColor: "#5B5A9E", backgroundColor: "#5B5A9E", yAxisID: "y", tension: 0.2 },
+    { label: "Impression share", data: bw.map((w) => w.impression_share == null ? null : Math.round(w.impression_share * 1000) / 10), borderColor: "#144745", backgroundColor: "#144745", yAxisID: "y1", tension: 0.2 },
+  ] }, options: { plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, title: { display: true, text: "Cost per click ($)" } }, y1: { min: 0, max: 100, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Impression share (%)" } } } } });
+  if (gx) mkChart("srSections", { type: "bar", data: { labels: gx.weeks.map((w) => w.week + (w.complete ? "" : " (partial)")), datasets: [
+    { label: "Inkwell pages", data: gx.weeks.map((w) => w.ela), backgroundColor: "#144745" },
+    { label: "Inquiry Journeys and social studies pages", data: gx.weeks.map((w) => w.ss), backgroundColor: "#5B5A9E" },
+  ] }, options: { plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, title: { display: true, text: "Sessions" } } } } });
   if (o) mkChart("srOrgWeeks", { type: "bar", data: { labels: o.weeks.map((w) => w.week + (w.complete ? "" : " (partial)")), datasets: [
     { label: "Non-brand clicks", data: o.weeks.map((w) => w.nonbrand_clicks), backgroundColor: "#144745", stack: "o" },
     { label: "Brand clicks", data: o.weeks.map((w) => w.clicks - w.nonbrand_clicks), backgroundColor: "rgba(20,71,69,0.30)", stack: "o" },

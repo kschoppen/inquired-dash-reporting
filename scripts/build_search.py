@@ -71,6 +71,15 @@ def build_paid(g, start, end):
     wk_start = end - dt.timedelta(days=end.weekday()) - dt.timedelta(weeks=WEEKS)
     weekly = g.search("SELECT campaign.name, segments.week, metrics.cost_micros, metrics.conversions FROM campaign "
                       f"WHERE segments.date BETWEEN '{wk_start}' AND '{end}' AND metrics.impressions > 0")
+    brand_rows = []
+    try:
+        brand_rows = g.search("SELECT campaign.name, segments.week, metrics.cost_micros, metrics.clicks, metrics.impressions, "
+                              "metrics.search_impression_share, metrics.search_rank_lost_impression_share, "
+                              "metrics.search_budget_lost_impression_share FROM campaign "
+                              f"WHERE segments.date BETWEEN '{wk_start}' AND '{end}' "
+                              "AND campaign.advertising_channel_type = 'SEARCH' AND metrics.impressions > 0")
+    except RuntimeError as e:
+        flags.append(f"Google Ads brand watch: {str(e)[:160]}")
     cfg = json.load(open(g.CONFIG)); cfg["_days"] = DAYS
     res = g.checks(raw, cfg)
 
@@ -116,7 +125,8 @@ def build_paid(g, start, end):
                                           for f in findings if f["check"] == "search_term_waste"), None),
             "hubspot_imports": {k.replace("HubSpot - ", ""): round(v) for k, v in sorted(imports.items())},
             "changes_30d": len(raw["changes"]),
-            "campaigns": camps, "weeks": weeks, "findings": findings}
+            "campaigns": camps, "weeks": weeks, "findings": findings,
+            "brand_watch": build_brand_watch(brand_rows, end), "keywords": build_keywords(raw.get("keywords", []), g)}
     paid["_skip"] = [p for v in cfg.get("negative_candidate_patterns", {}).values() for p in v]
     return paid, terms
 
@@ -143,6 +153,55 @@ def tidy_findings(raw):
         out.append({"severity": "medium", "check": "budget_limited", "dollars": None, "evidence": budget,
                     "finding": f"{len(budget)} campaigns lose 20% or more of their impressions to budget. Cut waste before adding money."})
     return out
+
+
+def share(r, k):
+    """Impression-share metrics come back as strings; tiny shares can arrive as text like '< 0.1'. Skip what can't be read."""
+    try:
+        return float(r.get("metrics", {}).get(k))
+    except (TypeError, ValueError):
+        return None
+
+
+def build_brand_watch(rows, end):
+    """Weekly brand search: cost per click and impression share (weighted by impressions across brand campaigns)."""
+    keys = (("is", "searchImpressionShare"), ("rank", "searchRankLostImpressionShare"), ("bud", "searchBudgetLostImpressionShare"))
+    wk = defaultdict(lambda: defaultdict(float))
+    for r in rows:
+        if product_of(r["campaign"]["name"]) != "Brand": continue
+        w = wk[r["segments"]["week"]]; impr = m(r, "impressions", int)
+        w["cost"] += m(r, "costMicros") / 1e6; w["clicks"] += m(r, "clicks", int); w["impr"] += impr
+        for k, f in keys:
+            v = share(r, f)
+            if v is not None: w[k] += v * impr; w[k + "_w"] += impr
+    out = []
+    for k in sorted(wk):
+        w = wk[k]; avg = lambda key: round(w[key] / w[key + "_w"], 3) if w[key + "_w"] else None
+        out.append({"week": k, "spend": round(w["cost"], 2), "clicks": int(w["clicks"]), "impressions": int(w["impr"]),
+                    "cpc": round(w["cost"] / w["clicks"], 2) if w["clicks"] else None,
+                    "impression_share": avg("is"), "rank_lost_is": avg("rank"), "budget_lost_is": avg("bud"),
+                    "complete": dt.date.fromisoformat(k) + dt.timedelta(days=6) <= end})
+    return out
+
+
+def build_keywords(rows, g, limit=25):
+    """Non-brand Search keywords for the window, top by spend. Brand keywords and brand campaigns are left out."""
+    kw = defaultdict(lambda: {"cost": 0.0, "clicks": 0, "conv": 0.0, "qs": [], "match": set(), "campaigns": set(), "product": ""})
+    for r in rows:
+        crit = r["adGroupCriterion"]; text = crit["keyword"]["text"].lower(); camp = r["campaign"]["name"]
+        if product_of(camp) == "Brand" or BRAND_RE.search(text): continue
+        k = kw[text]
+        k["cost"] += m(r, "costMicros") / 1e6; k["clicks"] += m(r, "clicks", int); k["conv"] += m(r, "conversions")
+        qs = crit.get("qualityInfo", {}).get("qualityScore")
+        if qs: k["qs"].append(int(qs))
+        k["match"].add(crit["keyword"]["matchType"].lower()); k["campaigns"].add(g.short(camp)); k["product"] = product_of(camp)
+    ranked = sorted(kw.items(), key=lambda kv: -kv[1]["cost"])
+    rows_out = [{"keyword": t, "match": ", ".join(sorted(v["match"])), "campaigns": sorted(v["campaigns"]), "product": v["product"],
+                 "spend": round(v["cost"], 2), "clicks": v["clicks"], "conversions": round(v["conv"], 1),
+                 "cpa": round(v["cost"] / v["conv"], 2) if v["conv"] else None,
+                 "quality_score": round(sum(v["qs"]) / len(v["qs"])) if v["qs"] else None} for t, v in ranked[:limit]]
+    return {"rows": rows_out, "total_keywords": len(ranked), "total_spend": round(sum(v["cost"] for _, v in ranked), 2),
+            "shown_spend": round(sum(r["spend"] for r in rows_out), 2)}
 
 
 # ---------------------------------------------------------------- organic
@@ -252,6 +311,69 @@ def build_overlap(terms, queries, skip):
             "converting_without_rank": sorted(gaps, key=lambda x: -x["paid_conv"])[:15]}
 
 
+# ---------------------------------------------------------------- GA4 (site sections and paid sessions)
+
+GA4_PROPERTY = os.environ.get("GA4_PROPERTY_ID", "326695663")   # "InquirED GA4"; the property id is not a secret
+# Landing-page groups by URL path. Edit here when the site gains a new section.
+SECTIONS = [("ela", "Inkwell pages", r"^/integrated-ela-curriculum|^/learn/inkwell"),
+            ("ss", "Inquiry Journeys and social studies pages", r"^/inquiry-based-social-studies|^/learn/inquiry-journeys|^/learn/in-practice-social-studies"),
+            ("gf8", "Great First Eight pages", r"^/early-childhood-curriculum")]
+
+
+def ga4_token():
+    c = {k: os.environ.get(k) for k in ("GA4_CLIENT_ID", "GA4_CLIENT_SECRET", "GA4_REFRESH_TOKEN")}
+    if not all(c.values()):
+        raise RuntimeError("GA4 credentials not set (GA4_CLIENT_ID, GA4_CLIENT_SECRET, GA4_REFRESH_TOKEN)")
+    body = urllib.parse.urlencode({"client_id": c["GA4_CLIENT_ID"], "client_secret": c["GA4_CLIENT_SECRET"],
+                                   "refresh_token": c["GA4_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+    return json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", body, timeout=60))["access_token"]
+
+
+def ga4_report(tok, payload):
+    url = f"https://analyticsdata.googleapis.com/v1beta/properties/{GA4_PROPERTY}:runReport"
+    req = urllib.request.Request(url, json.dumps(payload).encode(), {"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+    for attempt in range(4):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=60)).get("rows", [])
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 3: raise
+            time.sleep(5 * (attempt + 1))
+
+
+def build_ga4():
+    tok = ga4_token()
+    end = dt.date.today() - dt.timedelta(days=1)
+    wk_start = end - dt.timedelta(days=end.weekday()) - dt.timedelta(weeks=WEEKS)
+    win_start = end - dt.timedelta(days=DAYS - 1)
+    num = lambda r, i: float(r["metricValues"][i]["value"])
+    weeks = defaultdict(lambda: {"days": set(), "sections": {k: {"sessions": 0, "engaged": 0} for k, _, _ in SECTIONS}})
+    totals = {}
+    for key, label, rx in SECTIONS:
+        flt = {"filter": {"fieldName": "landingPage", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": rx}}}
+        for r in ga4_report(tok, {"dateRanges": [{"startDate": str(wk_start), "endDate": str(end)}], "dimensions": [{"name": "date"}],
+                                  "metrics": [{"name": "sessions"}, {"name": "engagedSessions"}], "dimensionFilter": flt, "limit": 1000}):
+            d = dt.datetime.strptime(r["dimensionValues"][0]["value"], "%Y%m%d").date(); k = str(d - dt.timedelta(days=d.weekday()))
+            w = weeks[k]; w["days"].add(d); w["sections"][key]["sessions"] += int(num(r, 0)); w["sections"][key]["engaged"] += int(num(r, 1))
+            if d >= win_start:
+                t = totals.setdefault(key, {"sessions": 0, "engaged": 0}); t["sessions"] += int(num(r, 0)); t["engaged"] += int(num(r, 1))
+    sections = [{"key": k, "label": lab, "sessions": totals.get(k, {}).get("sessions", 0),
+                 "engagement_rate": round(totals[k]["engaged"] / totals[k]["sessions"], 3) if totals.get(k, {}).get("sessions") else None}
+                for k, lab, _ in SECTIONS]
+    by_prod = defaultdict(lambda: {"sessions": 0, "engaged": 0, "key_events": 0.0})
+    for r in ga4_report(tok, {"dateRanges": [{"startDate": str(win_start), "endDate": str(end)}],
+                              "dimensions": [{"name": "sessionGoogleAdsCampaignName"}],
+                              "metrics": [{"name": "sessions"}, {"name": "engagedSessions"}, {"name": "keyEvents"}], "limit": 200}):
+        name = r["dimensionValues"][0]["value"]
+        if name == "(not set)": continue
+        b = by_prod[product_of(name)]; b["sessions"] += int(num(r, 0)); b["engaged"] += int(num(r, 1)); b["key_events"] += num(r, 2)
+    paid = sorted([{"product": k, "sessions": v["sessions"], "engagement_rate": round(v["engaged"] / v["sessions"], 3) if v["sessions"] else None,
+                    "key_events": round(v["key_events"])} for k, v in by_prod.items()], key=lambda x: -x["sessions"])
+    return {"property": GA4_PROPERTY, "window": {"start": str(win_start), "end": str(end), "days": DAYS},
+            "section_totals": sections, "paid_by_product": paid,
+            "weeks": [{"week": k, "complete": len(v["days"]) == 7, **{s: v["sections"][s]["sessions"] for s, _, _ in SECTIONS}}
+                      for k, v in sorted(weeks.items())]}
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -271,6 +393,10 @@ def main():
         organic, queries = build_organic(); status["organic"] = "ok"
     except Exception as e:
         organic = prev.get("organic"); status["organic"] = "kept previous"; flags.append(f"Organic not refreshed: {str(e)[:200]}")
+    try:
+        ga4 = build_ga4(); status["ga4"] = "ok"
+    except Exception as e:
+        ga4 = prev.get("ga4"); status["ga4"] = "kept previous"; flags.append(f"GA4 not refreshed: {str(e)[:200]}")
     if paid is None and organic is None:
         print(json.dumps({"status": "error", "flags": flags})); sys.exit(1)
     skip = paid.pop("_skip", []) if status.get("paid") == "ok" else []
@@ -279,10 +405,11 @@ def main():
     guide_path = os.path.join(ROOT, "data", "search-guide.json")
     guide = json.load(open(guide_path)) if os.path.exists(guide_path) else None
     today = str(dt.date.today())
-    out = {"updated": today if "ok" in status.values() else prev.get("updated"),
+    out = {"updated": today if "ok" in (status["paid"], status["organic"]) else prev.get("updated"),
            "paid_updated": today if status["paid"] == "ok" else (prev.get("paid_updated")),
            "organic_updated": today if status["organic"] == "ok" else (prev.get("organic_updated")),
-           "paid": paid, "organic": organic, "overlap": overlap, "crm": prev.get("crm"), "plan": plan, "guide": guide,
+           "ga4_updated": today if status["ga4"] == "ok" else prev.get("ga4_updated"),
+           "paid": paid, "organic": organic, "ga4": ga4, "overlap": overlap, "crm": prev.get("crm"), "plan": plan, "guide": guide,
            "alerts": prev.get("alerts")}  # recomputed by search_alerts.py; keeps last week's baseline
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)

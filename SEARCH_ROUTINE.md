@@ -20,7 +20,7 @@ git config --global user.name 'Search Update (cloud routine)'
 [ -n "$HC_SEARCH_URL" ] && curl -fsS -m 10 --retry 3 ${HC_SEARCH_URL}/start || true
 ```
 
-Credentials come from the environment (never print them): `GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`, `GOOGLE_ADS_CUSTOMER_ID` (and `GOOGLE_ADS_LOGIN_CUSTOMER_ID` if set), plus `GSC_CLIENT_ID`, `GSC_CLIENT_SECRET`, `GSC_REFRESH_TOKEN`. See `PAID_ADS_SETUP.md` for Google Ads errors.
+Credentials come from the environment (never print them): `GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`, `GOOGLE_ADS_CUSTOMER_ID` (and `GOOGLE_ADS_LOGIN_CUSTOMER_ID` if set), plus `GSC_CLIENT_ID`, `GSC_CLIENT_SECRET`, `GSC_REFRESH_TOKEN`. For the Google Analytics 4 panels (site sessions by section, paid sessions by product) it also reads `GA4_CLIENT_ID`, `GA4_CLIENT_SECRET`, `GA4_REFRESH_TOKEN` (read-only, same as `scripts/ga4_monthly_backfill.py`). If they are missing, the GA4 block keeps last week's data and the build reports `GA4 not refreshed` in its flags; mention that in the run's report and carry on. See `PAID_ADS_SETUP.md` for Google Ads errors.
 
 ## STEP 1: Get the audit script
 
