@@ -368,8 +368,17 @@ def build_ga4():
         b = by_prod[product_of(name)]; b["sessions"] += int(num(r, 0)); b["engaged"] += int(num(r, 1)); b["key_events"] += num(r, 2)
     paid = sorted([{"product": k, "sessions": v["sessions"], "engagement_rate": round(v["engaged"] / v["sessions"], 3) if v["sessions"] else None,
                     "key_events": round(v["key_events"])} for k, v in by_prod.items()], key=lambda x: -x["sessions"])
+    kws = defaultdict(lambda: {"sessions": 0, "engaged": 0, "key_events": 0.0})
+    for r in ga4_report(tok, {"dateRanges": [{"startDate": str(win_start), "endDate": str(end)}],
+                              "dimensions": [{"name": "sessionGoogleAdsKeyword"}],
+                              "metrics": [{"name": "sessions"}, {"name": "engagedSessions"}, {"name": "keyEvents"}], "limit": 1000}):
+        text = r["dimensionValues"][0]["value"].strip().lower()
+        if text in ("", "(not set)"): continue
+        k = kws[text]; k["sessions"] += int(num(r, 0)); k["engaged"] += int(num(r, 1)); k["key_events"] += num(r, 2)
+    keywords = {t: {"sessions": v["sessions"], "engagement_rate": round(v["engaged"] / v["sessions"], 3) if v["sessions"] else None,
+                    "key_events": round(v["key_events"])} for t, v in kws.items()}
     return {"property": GA4_PROPERTY, "window": {"start": str(win_start), "end": str(end), "days": DAYS},
-            "section_totals": sections, "paid_by_product": paid,
+            "section_totals": sections, "paid_by_product": paid, "keywords": keywords,
             "weeks": [{"week": k, "complete": len(v["days"]) == 7, **{s: v["sections"][s]["sessions"] for s, _, _ in SECTIONS}}
                       for k, v in sorted(weeks.items())]}
 
@@ -410,7 +419,7 @@ def main():
            "organic_updated": today if status["organic"] == "ok" else (prev.get("organic_updated")),
            "ga4_updated": today if status["ga4"] == "ok" else prev.get("ga4_updated"),
            "paid": paid, "organic": organic, "ga4": ga4, "overlap": overlap, "crm": prev.get("crm"), "plan": plan, "guide": guide,
-           "alerts": prev.get("alerts")}  # recomputed by search_alerts.py; keeps last week's baseline
+           "alerts": prev.get("alerts"), "crm_keywords": prev.get("crm_keywords")}  # recomputed by search_alerts.py; keeps last week's baseline
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     print(json.dumps({"status": "written", **status, "flags": flags,

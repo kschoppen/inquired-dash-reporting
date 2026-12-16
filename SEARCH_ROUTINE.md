@@ -59,6 +59,22 @@ python3 -I scripts/search_crm.py /tmp/crm.json
 
 Exit 2 means a number failed validation: the panel keeps last week's funnel; mark ✗ in the DM. If the HubSpot connector is unavailable, skip this step, keep last week's funnel and mark ✗.
 
+## STEP 2b2: Keyword funnel (HubSpot connector, read-only)
+
+Powers the "Search keywords in HubSpot" panel and the contact columns of the keyword table. Same window and FILTER as STEP 2b. Three `query_crm_data` calls (verbosity LOW), each `SELECT hs_analytics_source_data_2, COUNT(*) FROM CONTACT WHERE <FILTER> [extra] GROUP BY hs_analytics_source_data_2 ORDER BY COUNT(*) DESC LIMIT 60`:
+
+1. no extra condition → `contacts`.
+2. `AND hs_v2_date_entered_marketingqualifiedlead IS NOT NULL` → `mql`.
+3. `AND hs_v2_date_entered_salesqualifiedlead IS NOT NULL` → `sql`.
+
+Write one row per keyword to `/tmp/kw.json` as `{"window": {"start": "<start>", "end": "<today>"}, "rows": [{"keyword", "contacts", "mql", "sql"}]}` (a keyword missing from query 2 or 3 has 0), then:
+
+```bash
+python3 -I scripts/search_keywords_crm.py /tmp/kw.json
+```
+
+The script relabels the ID-style and "unknown keywords" values as "(no keyword recorded)". Exit 2 means a number failed validation: the panel keeps last week's table; mark ✗ in the DM. If the HubSpot connector is unavailable, skip this step and mark ✗.
+
 ## STEP 2c: This week's alerts
 
 ```bash

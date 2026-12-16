@@ -1442,13 +1442,27 @@ function renderSearch(d) {
       <p class="insight">${bwText} Brand search is where competitors can bid on our name, so a falling impression share is the early warning.</p>
       <canvas id="srBrandWatch" height="90"></canvas>
       ${srSrc(`Google Ads API (campaign report, segments.week, Search campaigns named Brand). Impression share is weighted by impressions across brand campaigns. The latest week is partial until Sunday. Pulled ${d.paid_updated}.`)}</div>` : "";
+  const ck = d.crm_keywords, ckMap = ck ? Object.fromEntries(ck.rows.map((r) => [r.keyword, r])) : {};
+  const rate = (a, b) => (b ? srPct(a / b) : "n/a");
+  const ckCols = [{ h: "Keyword", f: (r) => srEsc(r.keyword) }, { h: "Contacts", num: 1, f: (r) => fmtN(r.contacts) }, { h: "MQL", num: 1, f: (r) => fmtN(r.mql) },
+    { h: "MQL rate", num: 1, f: (r) => rate(r.mql, r.contacts) }, { h: "SQL", num: 1, f: (r) => fmtN(r.sql) }, { h: "SQL rate", num: 1, f: (r) => rate(r.sql, r.contacts) },
+    ...(gx && gx.keywords ? [{ h: "Site engaged", num: 1, f: (r) => { const k = gx.keywords[r.keyword]; return k && k.engagement_rate != null ? srPct(k.engagement_rate) : "n/a"; } }] : [])];
   const kwCols = [{ h: "Keyword", f: (r) => srEsc(r.keyword) }, { h: "Product", f: (r) => srEsc(r.product) }, { h: "Match", f: (r) => srEsc(r.match) },
     { h: "Quality score", num: 1, f: (r) => r.quality_score == null ? "n/a" : r.quality_score }, { h: "Spend", num: 1, f: (r) => usd(r.spend) },
-    { h: "Clicks", num: 1, f: (r) => fmtN(r.clicks) }, { h: "Conv.", num: 1, f: (r) => r.conversions }, { h: "Cost/conv.", num: 1, f: (r) => r.cpa == null ? "none" : usd(r.cpa) }];
+    { h: "Clicks", num: 1, f: (r) => fmtN(r.clicks) }, { h: "Conv.", num: 1, f: (r) => r.conversions }, { h: "Cost/conv.", num: 1, f: (r) => r.cpa == null ? "none" : usd(r.cpa) },
+    ...(gx && gx.keywords ? [{ h: "Site sessions", num: 1, f: (r) => { const k = gx.keywords[r.keyword]; return k ? fmtN(k.sessions) : "n/a"; } },
+      { h: "Engaged", num: 1, f: (r) => { const k = gx.keywords[r.keyword]; return k && k.engagement_rate != null ? srPct(k.engagement_rate) : "n/a"; } }] : []),
+    ...(ck ? [{ h: "Contacts", num: 1, f: (r) => { const k = ckMap[r.keyword]; return k ? fmtN(k.contacts) : "0"; } },
+      { h: "MQL", num: 1, f: (r) => { const k = ckMap[r.keyword]; return k ? fmtN(k.mql) : "0"; } },
+      { h: "SQL", num: 1, f: (r) => { const k = ckMap[r.keyword]; return k ? fmtN(k.sql) : "0"; } }] : [])];
   const kwPanel = kwd && kwd.rows.length ? `<div class="panel"><h3>Non-brand keywords, last ${p.window.days} days</h3>
       <p class="insight">The top ${kwd.rows.length} of ${fmtN(kwd.total_keywords)} non-brand keywords by spend, ${usd(kwd.shown_spend)} of ${usd(kwd.total_spend)}. Brand keywords are left out.</p>
       <table class="cp-tbl">${th(kwCols)}<tbody>${qRows(kwd.rows, kwCols)}</tbody></table>
-      ${srSrc(`Google Ads API (keyword report), ${pw}, pulled ${d.paid_updated}. Keywords with the same text in more than one campaign are combined; quality score is the average.`)}</div>` : "";
+      ${srSrc(`Google Ads API (keyword report), ${pw}, pulled ${d.paid_updated}. Keywords with the same text in more than one campaign are combined; quality score is the average.${gx && gx.keywords ? ` Site sessions and engagement come from Google Analytics 4 (${gx.window.start} to ${gx.window.end}, matched on keyword text).` : ""}${ck ? ` Contacts, MQL and SQL come from HubSpot (original source drill-down 2, contacts created ${ck.window.start} to ${ck.window.end}, so a longer window than the spend), pulled ${ck.pulled}.` : ""}`)}</div>` : "";
+  const ckPanel = ck ? `<div class="panel"><h3>Search keywords in HubSpot</h3>
+      <p class="insight">${fmtN(ck.contacts)} contacts came in from Google Ads over the year, and ${fmtN(ck.mql)} reached MQL and ${fmtN(ck.sql)} reached SQL. ${(() => { const nk = ck.rows.find((r) => r.keyword === "(no keyword recorded)"); return nk ? `${fmtN(nk.contacts)} of them have no keyword recorded.` : ""; })()}</p>
+      <table class="cp-tbl">${th(ckCols)}<tbody>${qRows(ck.rows.slice(0, 25), ckCols)}</tbody></table>
+      ${srSrc(`HubSpot CRM (contacts by original source = paid search, grouped by original source drill-down 2, which carries the keyword; lifecycle "date entered" fields), contacts created ${ck.window.start} to ${ck.window.end}, pulled ${ck.pulled}. The top 25 of ${fmtN(ck.rows.length)} keywords by contacts. "Reached" counts anyone who ever entered the stage. The keyword is the one that brought the first visit, and a contact's school or district may already be a customer.`)}</div>` : "";
   const ga4Panel = gx ? `<div class="panel"><h3>Site sessions: Inkwell and Inquiry Journeys pages</h3>
       <p class="insight">${(() => { const t = Object.fromEntries(gx.section_totals.map((x) => [x.key, x])); return `Over ${gx.window.days} days, Inkwell pages had ${fmtN(t.ela.sessions)} sessions and Inquiry Journeys and social studies pages had ${fmtN(t.ss.sessions)}. Of the paid search sessions, ${gx.paid_by_product.filter((x) => x.product === "Inkwell" || x.product === "Inquiry Journeys").map((x) => `${fmtN(x.sessions)} were from ${x.product} campaigns (${x.engagement_rate == null ? "n/a" : srPct(x.engagement_rate)} engaged)`).join(" and ")}.`; })()}</p>
       <canvas id="srSections" height="90"></canvas>
@@ -1501,6 +1515,7 @@ function renderSearch(d) {
       ${findRows}
       ${srSrc(`google-ads-advisor audit (growth-marketing plugin, scripts/gads.py), read-only, ${pw}, run ${d.paid_updated}.`)}</div>` : ""}
 
+    ${ckPanel}
     ${ga4Panel}
 
     ${o ? `<div class="panel"><h3>Organic search by week</h3><canvas id="srOrgWeeks" height="100"></canvas>
